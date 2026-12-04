@@ -5,65 +5,160 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curso Soporte TI N1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday learning, serious and technical, like an operations team handbook
-   IDEA the course is a NOC/SOC route map: seven stations from zero to expert, the station light turns on as you finish it
-   PICTURE the route band at the top, a thick line with seven station rings that fill with your progress
-   COLOUR fixed night palette: graphite ground, teal from the job ad leads, signal red only for alerts and mistakes
-   TYPE IBM Plex Sans for everything, IBM Plex Mono only for commands
-   LAYOUT route band full width; below it lesson list left and lesson right on tablet/laptop; stacked under 760px */
-:root{color-scheme:dark;--bg:#0e1217;--sf:#151b22;--sf2:#1b232c;--ln:#27313c;--ink:#e8edf2;--mu:#9eabb8;--tl:#36c5b2;--tl2:#1f7f73;--rd:#ff5d52;--ok:#4cc38a;--yl:#e9c46a}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+/* VOICE playful but professional: a training app for a security operations job
+   IDEA a NOC route map you walk node by node; every node is a short drill with instant feedback
+   PICTURE the winding route of lesson nodes, each unit a station band; the lesson player is full screen
+   COLOUR fixed night palette: graphite ground, teal leads, signal red for errors and hearts, amber for streak and XP
+   TYPE IBM Plex Sans; IBM Plex Mono for the terminal drills and commands
+   LAYOUT app shell: stats bar on top, route centred up to 720px, tab bar at the bottom; player overlays everything */
+:root{color-scheme:dark;--bg:#0e1217;--sf:#151b22;--sf2:#1c242d;--ln:#2a3541;--ink:#e8edf2;--mu:#9eabb8;--tl:#36c5b2;--tld:#1d8a7c;--rd:#ff5d52;--rdd:#b3362e;--ok:#4cc38a;--okd:#2a8a5c;--yl:#f2b93b;--yld:#b9861b;--bl:#5aa8ff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
 a{color:var(--tl)}
 code,pre,kbd{font-family:"IBM Plex Mono",ui-monospace,monospace}
 code{background:var(--sf2);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-header.top{padding:22px 0 6px}
-header.top .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
-h1{font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance;font-weight:700}
-.sub{color:var(--mu);margin:6px 0 0;max-width:62ch}
-.tot{display:flex;align-items:center;gap:14px}
-.ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--tl) calc(var(--p)*1%),var(--ln) 0)}
-.ring b{width:58px;height:58px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:18px}
-.tot small{color:var(--mu);display:block;font-size:13px}
-.route{background:linear-gradient(180deg,#121920,#0e1217);border-block:1px solid var(--ln);margin-top:18px}
-.line{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:26px 0 18px;position:relative}
-.st{flex:1 0 118px;scroll-snap-align:start;position:relative;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;padding:0 6px;text-align:center;min-height:44px}
-.st::before{content:"";position:absolute;top:27px;left:0;right:0;height:8px;background:var(--ln)}
-.st.done::before,.st.half::before{background:var(--tl2)}
-.st:first-child::before{left:50%}.st:last-child::before{right:50%}
-.dot{position:relative;width:62px;height:62px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--tl) calc(var(--p)*1%),#2d3946 0);box-shadow:0 0 0 5px var(--bg)}
-.dot span{width:46px;height:46px;border-radius:50%;background:var(--sf);display:grid;place-items:center;font-weight:700;font-size:18px}
-.st.on .dot span{background:var(--tl);color:#06201c}
-.st em{display:block;font-style:normal;font-weight:600;font-size:14px;margin-top:10px;line-height:1.25}
-.st i{display:block;font-style:normal;color:var(--mu);font-size:13px}
-.st:focus-visible{outline:2px solid var(--tl);outline-offset:4px;border-radius:8px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 18px}
-.tab{background:var(--sf);border:1px solid var(--ln);color:var(--ink);font:inherit;font-size:15px;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px}
-.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tab:focus-visible,.btn:focus-visible,.ls button:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
-main{padding:28px 0 60px}
-.mh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:end;margin-bottom:22px}
-.mh h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0;letter-spacing:-.015em}
-.mh p{margin:6px 0 0;color:var(--mu);max-width:70ch}
-.lvl{font-size:14px;color:var(--tl);font-weight:600}
-.grid{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;align-items:start}
-.ls{position:sticky;top:14px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
-.ls button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:inherit;font-size:15px;padding:10px;border-radius:8px;cursor:pointer;min-height:44px;align-items:flex-start;line-height:1.35}
-.ls button:hover{background:var(--sf2)}
-.ls button.on{background:var(--sf2);box-shadow:inset 3px 0 0 var(--tl)}
-.ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #3a4756;display:grid;place-items:center;font-size:12px;margin-top:1px}
-.ck.y{background:var(--tl);border-color:var(--tl);color:#06201c}
-.ck.sq{border-radius:5px}
-article{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:clamp(18px,3vw,36px)}
-article h3{font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
-article h4{font-size:18px;margin:26px 0 8px}
-article p,article li{max-width:72ch}
-article ul,article ol{padding-left:22px}
-article li{margin:4px 0}
+svg.i{width:22px;height:22px;flex:none;fill:currentColor}
+/* barra superior */
+.bar{position:sticky;top:0;z-index:5;background:rgba(14,18,23,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.bar .in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:8px 18px;padding:10px max(4vw,16px);flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;margin-right:auto;line-height:1.2}
+.brand small{display:block;font-weight:400;color:var(--mu);font-size:13px}
+.stat{display:flex;align-items:center;gap:6px;font-weight:700;font-size:17px;white-space:nowrap}
+.stat.fl{color:var(--yl)}.stat.xp{color:var(--tl)}
+.goal{width:38px;height:38px;border-radius:50%;background:conic-gradient(var(--yl) calc(var(--p)*1%),var(--ln) 0);display:grid;place-items:center}
+.goal span{width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:11px;font-weight:700}
+.ib{background:none;border:0;cursor:pointer;color:var(--mu);width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
+.ib:hover{background:var(--sf2);color:var(--ink)}
+/* vista */
+main{max-width:760px;margin:0 auto;padding:20px max(4vw,16px) 120px}
+h1,h2{line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,34px);margin:4px 0 8px}
+.mu{color:var(--mu)}
+.btn3{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 22px;font-weight:700;font-size:16px;cursor:pointer;min-height:50px;background:var(--tl);color:#05211d;box-shadow:0 4px 0 var(--tld);transition:transform .08s}
+.btn3:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tld)}
+.btn3.gh{background:var(--sf2);color:var(--ink);box-shadow:0 4px 0 #0a0d11;border:1px solid var(--ln)}
+.btn3.rd{background:var(--rd);color:#fff;box-shadow:0 4px 0 var(--rdd)}
+.btn3.ok{background:var(--ok);color:#06210f;box-shadow:0 4px 0 var(--okd)}
+.btn3:disabled{background:var(--sf2);color:#5d6a77;box-shadow:0 4px 0 #0a0d11;cursor:default}
+.btn3:focus-visible,.opt:focus-visible,.chip:focus-visible,.node:focus-visible,.tb:focus-visible,.ib:focus-visible{outline:3px solid var(--bl);outline-offset:3px}
+/* continuar */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:center;background:linear-gradient(135deg,#123832,#151b22 70%);border:1px solid #23524a;border-radius:20px;padding:20px 22px;margin-bottom:26px}
+.hero p{margin:0}
+.hero b.t{display:block;font-size:20px;line-height:1.25;margin:2px 0}
+@media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr)}.hero .btn3{width:100%}}
+/* ruta */
+.unit{border-radius:18px;padding:16px 20px;margin:34px 0 22px;display:flex;align-items:center;gap:16px;background:var(--sf);border:1px solid var(--ln)}
+.unit .num{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:22px;background:var(--uc);color:#071a17}
+.unit h3{margin:0;font-size:19px;line-height:1.2}
+.unit p{margin:2px 0 0;color:var(--mu);font-size:14px}
+.unit .pc{margin-left:auto;font-weight:700;white-space:nowrap}
+.path{display:flex;flex-direction:column;align-items:center;gap:20px}
+.nw{display:flex;flex-direction:column;align-items:center;transform:translateX(calc(var(--x)*1px));max-width:220px;text-align:center}
+.node{width:76px;height:72px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--uc);color:#071a17;box-shadow:0 7px 0 color-mix(in srgb,var(--uc) 55%,#000);position:relative;transition:transform .08s}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--uc) 55%,#000)}
+.node svg{width:32px;height:32px;fill:currentColor}
+.node.lk{background:#2a3440;color:#56636f;box-shadow:0 7px 0 #1a2129}
+.node.dn{background:var(--yl);box-shadow:0 7px 0 var(--yld)}
+.node.cur::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:4px solid var(--uc);opacity:.55;animation:pu 1.6s ease-out infinite}
+@keyframes pu{0%{transform:scale(.95);opacity:.7}100%{transform:scale(1.18);opacity:0}}
+.nw span{font-size:14px;margin-top:12px;font-weight:600;line-height:1.3}
+.nw small{font-size:13px;color:var(--mu)}
+.start{background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:4px 10px;border-radius:8px;margin-bottom:10px;position:relative}
+.start::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+/* barra inferior */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(14,18,23,.96);border-top:1px solid var(--ln);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+.tb{flex:1;max-width:170px;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 10px;color:var(--mu);font-size:13px;font-weight:600;min-height:60px}
+.tb.on{color:var(--tl)}
+.tb svg{width:26px;height:26px;fill:currentColor}
+/* tarjetas, repaso, perfil */
+.panel{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.kpi b{font-size:22px;display:block;line-height:1.1}
+.kpi small{color:var(--mu);font-size:13px}
+.kpi svg{width:30px;height:30px}
+.prow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.track{height:12px;border-radius:99px;background:var(--sf2);overflow:hidden}
+.track i{display:block;height:100%;background:var(--tl);border-radius:99px}
+.prow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mu)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:12px}
+.bd{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;text-align:center;font-size:14px}
+.bd svg{width:36px;height:36px;fill:var(--yl);display:block;margin:0 auto 6px}
+.bd.off{opacity:.38}.bd.off svg{fill:var(--mu)}
+.bd b{display:block}
+.flip{perspective:1200px;margin:18px 0}
+.fc{position:relative;height:250px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.fc.f{transform:rotateY(180deg)}
+.fc>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:1px solid var(--ln);display:grid;place-items:center;text-align:center;padding:24px}
+.fc .fr{background:linear-gradient(160deg,#1a2d33,#151b22)}
+.fc .fr b{font-size:clamp(30px,6vw,44px);line-height:1.1}
+.fc .bk{background:var(--sf2);transform:rotateY(180deg);font-size:19px;line-height:1.45}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1}
+/* reproductor de lección */
+#ov{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
+#ov[hidden]{display:none}
+.ph{display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);max-width:900px;width:100%;margin:0 auto}
+.pb{flex:1;height:16px;border-radius:99px;background:var(--sf2);overflow:hidden}
+.pb i{display:block;height:100%;background:var(--tl);border-radius:99px;transition:width .3s;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.hearts{display:flex;align-items:center;gap:5px;color:var(--rd);font-weight:700;font-size:17px}
+.pbody{flex:1;overflow-y:auto;padding:10px max(4vw,16px) 30px}
+.pin{max-width:720px;margin:0 auto}
+.kind{color:var(--tl);font-weight:600;font-size:14px;margin:8px 0 4px}
+.qt{font-size:clamp(21px,3vw,27px);line-height:1.25;font-weight:700;margin:0 0 20px;letter-spacing:-.01em}
+.ctx{background:#0a0e12;border:1px solid var(--ln);border-radius:14px;padding:14px 16px;margin:0 0 18px;font-size:15px}
+.ctx .tg{display:inline-block;background:var(--rd);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;margin-bottom:6px}
+.ctx p{margin:4px 0}
+.opts{display:grid;gap:12px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;background:var(--sf);border:2px solid var(--ln);border-bottom-width:5px;border-radius:16px;padding:14px 16px;cursor:pointer;min-height:60px;font-size:17px;line-height:1.35}
+.opt:hover{background:var(--sf2)}
+.opt kbd{flex:none;width:30px;height:30px;border-radius:8px;border:2px solid var(--ln);display:grid;place-items:center;font-size:14px;color:var(--mu)}
+.opt.sel{border-color:var(--bl);background:rgba(90,168,255,.12)}
+.opt.sel kbd{border-color:var(--bl);color:var(--bl)}
+.opt.r{border-color:var(--ok);background:rgba(76,195,138,.14)}
+.opt.w{border-color:var(--rd);background:rgba(255,93,82,.12)}
+.opt.big{justify-content:center;font-size:20px;font-weight:700;min-height:110px}
+.tf{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.inp{width:100%;font:18px "IBM Plex Mono",monospace;background:var(--sf);color:var(--ink);border:2px solid var(--ln);border-radius:14px;padding:14px 16px}
+.inp:focus{outline:none;border-color:var(--bl)}
+.term{background:#05080b;border:1px solid #2b3946;border-radius:14px;overflow:hidden;font:15px/1.6 "IBM Plex Mono",monospace}
+.term .tt{background:#1b232c;padding:7px 12px;font-size:13px;color:var(--mu);display:flex;gap:7px;align-items:center}
+.term .tt i{width:11px;height:11px;border-radius:50%;background:#3a4756;display:inline-block}
+.term .tb2{padding:14px;min-height:150px}
+.term label{display:flex;gap:8px;align-items:baseline;color:#7fe0cf}
+.term input{flex:1;background:none;border:0;color:#e8edf2;font:inherit;outline:none;padding:0;min-width:0}
+.term pre{margin:8px 0 0;color:#c4d1dc;white-space:pre-wrap;font:inherit;background:none;border:0;padding:0}
+.slots{min-height:66px;border-bottom:2px solid var(--ln);display:flex;flex-wrap:wrap;gap:10px;padding:8px 0 14px;margin-bottom:18px;align-content:flex-start}
+.slots.v,.bank.v{flex-direction:column;align-items:stretch}
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{background:var(--sf);border:2px solid var(--ln);border-bottom-width:4px;border-radius:12px;padding:9px 14px;cursor:pointer;font-size:16px;min-height:46px;text-align:left}
+.chip.u{visibility:hidden}
+.chip.n{display:flex;gap:10px;align-items:center}
+.chip.n b{color:var(--tl);font-variant-numeric:tabular-nums}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mt div{display:grid;gap:10px;align-content:start}
+.chip.m{min-height:58px;text-align:center;justify-content:center;display:flex;align-items:center}
+.chip.s{border-color:var(--bl);background:rgba(90,168,255,.12)}
+.chip.d{border-color:var(--ok);background:rgba(76,195,138,.1);color:var(--mu);opacity:.55;cursor:default}
+.chip.x{border-color:var(--rd);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pf{border-top:2px solid var(--ln);padding:16px max(4vw,16px) calc(16px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.pf.good{background:#12291f;border-color:#1f5a3c}
+.pf.bad{background:#2c1513;border-color:#6a2a25}
+.pf .in{max-width:720px;margin:0 auto;display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}
+.fb{flex:1 1 300px}
+.fb b{font-size:20px;display:block}
+.pf.good .fb b{color:var(--ok)}.pf.bad .fb b{color:var(--rd)}
+.fb p{margin:4px 0 0;font-size:15px}
+.pf .btn3{min-width:170px;margin-left:auto}
+.theory h3{font-size:clamp(24px,3vw,30px);margin:0 0 14px;line-height:1.15}
+.theory h4{font-size:18px;margin:24px 0 8px}
+.theory ul,.theory ol{padding-left:22px}
 .tw{overflow-x:auto;margin:14px 0;border:1px solid var(--ln);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:9px 12px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
@@ -72,72 +167,54 @@ tr:last-child td{border-bottom:0}
 .cb{position:relative;margin:14px 0}
 pre{background:#0a0e12;border:1px solid var(--ln);border-radius:10px;padding:14px 16px;padding-right:84px;overflow-x:auto;font-size:14px;line-height:1.55;margin:0;color:#d6e2ec}
 pre .c{color:#7d8c99}
-.cp{position:absolute;top:8px;right:8px;background:var(--sf2);color:var(--ink);border:1px solid var(--ln);border-radius:6px;font:inherit;font-size:13px;padding:5px 10px;cursor:pointer;min-height:32px}
+.cp{position:absolute;top:8px;right:8px;background:var(--sf2);border:1px solid var(--ln);border-radius:6px;font-size:13px;padding:5px 10px;cursor:pointer;min-height:32px}
 .box{border-radius:10px;padding:14px 16px;margin:16px 0;border:1px solid var(--ln);background:var(--sf2)}
 .box b:first-child{display:block;margin-bottom:4px}
-.box.pr{border-left:4px solid var(--tl)}
-.box.wa{border-left:4px solid var(--rd)}
-.box.ex{border-left:4px solid var(--yl)}
+.box.pr{border-left:4px solid var(--tl)}.box.wa{border-left:4px solid var(--rd)}.box.ex{border-left:4px solid var(--yl)}
 .box p{margin:4px 0}
-.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:28px;padding-top:18px;border-top:1px solid var(--ln)}
-.btn{background:var(--sf2);color:var(--ink);border:1px solid var(--ln);border-radius:8px;font:inherit;font-weight:500;padding:10px 16px;cursor:pointer;min-height:44px}
-.btn.pri{background:var(--tl);color:#06201c;border-color:var(--tl);font-weight:600}
-.btn:disabled{opacity:.4;cursor:default}
-.q{border:1px solid var(--ln);border-radius:12px;padding:16px;margin:14px 0;background:var(--sf2)}
-.q p.t{margin:0 0 10px;font-weight:600}
-.q label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;cursor:pointer;min-height:44px}
-.q label:hover{background:#222c37}
-.q input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--tl);flex:none}
-.q label.r{background:rgba(76,195,138,.14);outline:1px solid var(--ok)}
-.q label.w{background:rgba(255,93,82,.12);outline:1px solid var(--rd)}
-.q .e{display:none;margin:10px 0 0;color:var(--mu);font-size:15px}
-.q.sh .e{display:block}
-.score{font-size:20px;font-weight:600;margin:12px 0}
-.ctx{background:#0a0e12;border:1px solid var(--ln);border-radius:12px;padding:16px;margin:10px 0 6px}
-.ctx .tg{display:inline-block;background:var(--rd);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.sub{color:var(--mu)}
 .tool{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;background:#0a0e12;border:1px solid var(--ln);border-radius:12px;padding:16px;margin:16px 0}
 .tool label{font-size:14px;color:var(--mu);display:block}
 .tool input{width:100%;font:16px "IBM Plex Mono",monospace;background:var(--sf);color:var(--ink);border:1px solid #3a4756;border-radius:8px;padding:10px;margin-top:4px}
-.tool input:focus{outline:2px solid var(--tl)}
 .out{font:15px/1.8 "IBM Plex Mono",monospace;white-space:pre-wrap}
 .out b{color:var(--tl);font-weight:500}
-.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
-.gl div{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px 14px}
-.gl b{display:block}
-.gl span{color:var(--mu);font-size:15px}
-#gs{width:100%;max-width:440px;font:16px inherit;font-family:inherit;background:var(--sf);color:var(--ink);border:1px solid #3a4756;border-radius:8px;padding:12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
-.card:hover{border-color:var(--tl)}
-.card b{display:block;font-size:17px;margin-bottom:4px}
-.card span{color:var(--mu);font-size:15px}
-.card i{display:block;font-style:normal;margin-top:10px;font-size:14px;color:var(--tl)}
-footer{border-top:1px solid var(--ln);padding:20px 0 34px;color:var(--mu);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-.tst{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none}
+.end{text-align:center;padding-top:6vh}
+.end h2{font-size:clamp(30px,5vw,44px);color:var(--yl)}
+.ek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:520px;margin:26px auto}
+.ek div{border:2px solid var(--ln);border-radius:16px;overflow:hidden}
+.ek small{display:block;font-weight:700;font-size:13px;padding:5px;color:#071a17}
+.ek b{display:block;font-size:24px;padding:12px 4px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
+.tst{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;max-width:90vw;text-align:center}
 .tst.v{opacity:1}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.ls{position:static;display:flex;overflow-x:auto;gap:4px}.ls button{flex:0 0 auto;max-width:220px}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px}pre{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px}.opt{font-size:16px}.mt{gap:8px}.chip{font-size:15px}.bar .in{gap:6px 12px}.brand small{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header class="top">
- <div class="wrap">
-  <div>
-   <h1>Analista de Soporte TI N1 · Ciberseguridad</h1>
-   <p class="sub">Curso de cero a experto con FortiGate, Bitdefender GravityZone, Windows Server, Linux, VPN, WAF y correo seguro.</p>
-  </div>
-  <div class="tot"><div class="ring" id="ring" style="--p:0"><b id="pct">0%</b></div><div><strong>Tu avance</strong><small id="cnt">0 de 0 lecciones</small><small id="qz">0 evaluaciones aprobadas</small></div></div>
- </div>
- <div class="route"><div class="wrap"><div class="line" id="line"></div><div class="tabs" id="tabs"></div></div></div>
-</header>
-<main><div class="wrap" id="view"><p>Cargando el curso…</p></div></main>
-<footer><div class="wrap"><span>Tu progreso se guarda en este navegador y en este dispositivo.</span><button class="btn" id="reset">Reiniciar progreso</button></div></footer>
+<div class="bar"><div class="in">
+ <div class="brand">Soporte TI N1<small>Ciberseguridad · de cero a experto</small></div>
+ <div class="stat fl" title="Racha de días"><svg class="i" viewBox="0 0 24 24"><path d="M12 2c.6 3.6 5.5 6 5.5 11.2A5.5 5.5 0 0 1 6.5 13c0-2.6 1.5-4 2.3-6 .9 1.2 1.4 2.4 1.5 3.8C11.7 8.6 12.3 5.6 12 2z"/></svg><span id="sStreak">0</span></div>
+ <div class="stat xp" title="Puntos de experiencia"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span id="sXp">0</span></div>
+ <div class="goal" id="sGoal" title="Meta diaria" style="--p:0"><span id="sGoalT">0</span></div>
+ <button class="ib" id="snd" aria-label="Sonido"></button>
+</div></div>
+<main id="view"><p>Cargando…</p></main>
+<nav class="tabs" id="tabs">
+ <button class="tb" data-tab="ruta"><svg viewBox="0 0 24 24"><path d="M6 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm12 12a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM7 10h7a4 4 0 0 1 0 8H11v-2h3a2 2 0 0 0 0-4H7a4 4 0 0 1 0-8h1v2H7a2 2 0 0 0 0 4z"/></svg>Ruta</button>
+ <button class="tb" data-tab="repaso"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 1 7.7 6H22l-3.5 4-3.5-4h2.6A6 6 0 1 0 12 18a6 6 0 0 0 4.2-1.7l1.4 1.4A8 8 0 1 1 12 4zm-1 4h2v4.4l3 1.8-1 1.7-4-2.4z"/></svg>Repaso</button>
+ <button class="tb" data-tab="tarjetas"><svg viewBox="0 0 24 24"><path d="M4 6h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm4-4h12a2 2 0 0 1 2 2v12h-2V4H8z"/></svg>Tarjetas</button>
+ <button class="tb" data-tab="perfil"><svg viewBox="0 0 24 24"><path d="M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 11c4.4 0 8 2.2 8 5v2H4v-2c0-2.8 3.6-5 8-5z"/></svg>Perfil</button>
+</nav>
+<div id="ov" hidden>
+ <div class="ph"><button class="ib" id="xClose" aria-label="Salir de la lección"><svg class="i" viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button><div class="pb"><i id="xBar" style="width:0"></i></div><div class="hearts" id="xHearts"></div></div>
+ <div class="pbody" id="xBody"></div>
+ <div class="pf" id="xFoot"></div>
+</div>
+<canvas id="cf"></canvas>
 <div class="tst" id="tst"></div>
 <script>
 {
-/* ========= CONTENIDO DEL CURSO ========= */
 const M=[
 {id:'m0',n:'Fundamentos',lv:'Nivel 0 · Desde cero',t:'Fundamentos de computación, redes y seguridad',g:'Entender cómo funcionan un computador, una red y los ataques más comunes. Sin esto, nada de lo que sigue tiene sentido.',L:[
 {t:'Cómo funciona un computador',h:`
@@ -738,66 +815,457 @@ const S=[
 /* ========= GLOSARIO ========= */
 const G=[['AD','Active Directory: directorio central de usuarios, equipos y grupos de Windows.'],['APIPA','IP 169.254.x.x que se asigna un equipo cuando el DHCP no responde.'],['BEST','Bitdefender Endpoint Security Tools, el agente de GravityZone.'],['CIA','Confidencialidad, integridad y disponibilidad.'],['CLI','Línea de comandos.'],['DC','Controlador de dominio.'],['DHCP','Servicio que asigna IP automáticamente.'],['DKIM','Firma digital de correos del dominio.'],['DMARC','Política para correos que fallan SPF o DKIM.'],['DMZ','Zona de red para servidores expuestos a internet.'],['DNS','Traduce nombres a direcciones IP.'],['DPD','Dead Peer Detection: detecta si el otro extremo de la VPN dejó de responder.'],['EDR','Detección y respuesta en endpoints: telemetría, investigación y respuesta.'],['Escalamiento','Pasar el caso a un nivel con más conocimiento o permisos.'],['Falso positivo','Alerta que no corresponde a una amenaza real.'],['FortiAnalyzer','Plataforma de logs y reportes de Fortinet.'],['FortiClient','Cliente VPN y de seguridad de Fortinet.'],['FortiOS','Sistema operativo del FortiGate.'],['Gateway','Puerta de enlace: router por el que se sale de la red.'],['GPO','Directiva de grupo de Windows.'],['GravityZone','Plataforma de seguridad de endpoints de Bitdefender.'],['Hash','Huella única de un archivo (MD5, SHA-256).'],['IKE','Protocolo que negocia la VPN IPsec (fase 1).'],['IPS','Sistema de prevención de intrusiones.'],['IPsec','Conjunto de protocolos para VPN cifradas.'],['ITIL','Marco de buenas prácticas de gestión de servicios TI.'],['ITSM','Gestión de servicios TI y sus herramientas de tickets.'],['MFA','Autenticación con más de un factor.'],['MTTR','Tiempo medio de reparación.'],['NAT','Traducción de direcciones IP.'],['NOC','Centro de operaciones de red.'],['NDR','Aviso de no entrega de un correo.'],['OLA','Acuerdo de nivel operativo entre equipos internos.'],['OSI','Modelo de 7 capas para entender las redes.'],['Phishing','Engaño por correo o mensaje para robar datos o instalar malware.'],['PSK','Clave precompartida de una VPN.'],['Ransomware','Malware que cifra datos y pide rescate.'],['Runbook','Procedimiento paso a paso para un caso conocido.'],['Selector','Redes que viajan por un túnel IPsec (fase 2).'],['SIEM','Plataforma que centraliza y correlaciona logs de seguridad.'],['SLA','Acuerdo de nivel de servicio con el cliente.'],['SOC','Centro de operaciones de seguridad.'],['SPF','Registro que lista los servidores autorizados a enviar correo del dominio.'],['SSL VPN','VPN de acceso remoto sobre TLS.'],['Ticket','Registro de un caso en la herramienta ITSM.'],['VIP','IP virtual que publica un servidor interno (DNAT).'],['VLAN','Red lógica separada dentro de un mismo switch.'],['WAF','Firewall de aplicaciones web.'],['XSS','Inyección de código script en una web.']];
 
-/* ========= ESTADO ========= */
-const KEY='cursoN1v1';let st={l:{},q:{},s:{},cur:{}};
-try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* ========= EJERCICIOS INTERACTIVOS POR LECCIÓN =========
+ k: c=elegir, tf=verdadero/falso, f=escribir, t=terminal, o=ordenar, m=emparejar */
+const PS='PS C:\\>',LX='analista@srv-web:~$',FG='FW-01 #';
+const X={
+'m0-0':[
+{k:'c',q:'¿Qué pieza guarda lo que el equipo está usando en este momento?',o:['CPU','RAM','Disco','Tarjeta de red'],a:1,e:'La RAM es la memoria de trabajo; el disco guarda de forma permanente.'},
+{k:'m',q:'Une cada pieza con su función',p:[['CPU','Ejecuta instrucciones'],['RAM','Memoria de trabajo'],['Disco','Almacena permanente'],['NIC','Conecta a la red']]},
+{k:'tf',q:'Un servicio es un proceso que corre en segundo plano, sin ventana.',a:true,e:'El agente del antivirus o el cliente VPN son servicios.'},
+{k:'c',q:'"El antivirus no funciona". ¿Qué revisas primero?',o:['Reinstalar Windows','Si el servicio del agente corre y si el equipo aparece en línea en la consola','Cambiar el disco','Formatear el equipo'],a:1,e:'Siempre lo más simple y verificable primero.'},
+{k:'tf',q:'El navegador web es un servidor.',a:false,e:'El navegador es un cliente: pide páginas a un servidor.'}],
+'m0-1':[
+{k:'m',q:'Une cada equipo con lo que hace',p:[['Switch','Une equipos de la misma LAN'],['Router','Conecta redes distintas'],['Firewall','Permite o bloquea tráfico'],['Access point','Da acceso Wi-Fi']]},
+{k:'o',q:'Ordena las capas OSI de la 1 (abajo) a la 7 (arriba)',t:['Física','Enlace','Red','Transporte','Sesión','Presentación','Aplicación'],e:'Truco: "Fíjate En Res Tus Sesiones Para Aprender".'},
+{k:'c',q:'¿En qué capa OSI vive la dirección IP?',o:['Capa 2','Capa 3','Capa 4','Capa 7'],a:1,e:'IP y rutas son capa 3, la de red.'},
+{k:'c',q:'Hay ping a 8.8.8.8, pero ninguna web abre por su nombre. ¿Qué revisas?',o:['El cable','El DNS','El switch','La tarjeta de red'],a:1,e:'Si las capas 1 a 3 funcionan, el siguiente sospechoso es la resolución de nombres.'},
+{k:'tf',q:'El modelo TCP/IP tiene 4 capas.',a:true,e:'Acceso a red, Internet, Transporte y Aplicación.'}],
+'m0-2':[
+{k:'c',q:'La máscara /24 equivale a…',o:['255.255.0.0','255.255.255.0','255.255.255.255','255.0.0.0'],a:1,e:'24 bits en 1: tres octetos completos.'},
+{k:'f',q:'Escribe la dirección de red de 192.168.10.77/24',a:['192.168.10.0'],ph:'0.0.0.0',e:'Con /24 el último octeto es del equipo: la red termina en .0.'},
+{k:'c',q:'¿Cuál de estas IP es privada?',o:['8.8.8.8','172.20.4.9','200.1.1.1','1.1.1.1'],a:1,e:'172.16.0.0/12 abarca de 172.16 a 172.31.'},
+{k:'tf',q:'Un equipo con IP 169.254.3.4 recibió bien su configuración del DHCP.',a:false,e:'169.254.x.x es APIPA: el DHCP no respondió.'},
+{k:'c',q:'El equipo ve su red local pero no sale a internet. ¿Qué dato sospechas?',o:['La máscara','La puerta de enlace','El nombre del equipo','La MAC'],a:1,e:'Sin gateway correcto no hay salida a otras redes.'},
+{k:'f',q:'¿Cuántos equipos útiles caben en una red /27?',a:['30'],ph:'número',e:'2^5 = 32 direcciones, menos red y broadcast: 30.'}],
+'m0-3':[
+{k:'m',q:'Une cada puerto con su servicio',p:[['22','SSH'],['53','DNS'],['443','HTTPS'],['3389','RDP'],['445','SMB']]},
+{k:'c',q:'¿Qué protocolo confirma cada entrega y hace un saludo de 3 pasos?',o:['UDP','TCP','ICMP','ARP'],a:1,e:'TCP es orientado a conexión.'},
+{k:'o',q:'Ordena el saludo de 3 pasos de TCP',t:['SYN','SYN-ACK','ACK'],e:'Cliente pide, servidor acepta, cliente confirma.'},
+{k:'tf',q:'Si un servidor responde a ping, su aplicación web funciona seguro.',a:false,e:'El ping usa ICMP; hay que probar el puerto del servicio.'},
+{k:'c',q:'La negociación IKE de las VPN usa…',o:['TCP 443','UDP 500','TCP 22','UDP 53'],a:1,e:'UDP 500, y UDP 4500 cuando hay NAT.'}],
+'m0-4':[
+{k:'m',q:'Une cada registro DNS con su uso',p:[['A','Nombre a IPv4'],['MX','Servidor de correo'],['TXT','SPF y DMARC'],['PTR','IP a nombre']]},
+{k:'o',q:'Ordena el proceso DORA del DHCP',t:['Discover','Offer','Request','Acknowledge']},
+{k:'t',sh:PS,q:'Limpia la caché DNS del equipo',a:['ipconfig /flushdns'],out:'Configuración IP de Windows\n\nSe vació correctamente la caché de resolución de DNS.',e:'Útil cuando un nombre cambió de IP y el equipo recuerda la antigua.'},
+{k:'t',sh:PS,q:'Pide al DHCP una IP nueva',a:['ipconfig /renew'],out:'Adaptador de Ethernet Ethernet0:\n   Dirección IPv4. . . . . . . . . . : 192.168.1.34\n   Máscara de subred . . . . . . . . : 255.255.255.0\n   Puerta de enlace predeterminada . : 192.168.1.1'},
+{k:'c',q:'Si un ámbito DHCP se queda sin direcciones libres, los equipos nuevos…',o:['Reciben 169.254.x.x','Pierden el DNS','Se bloquean en AD','Pierden la VPN'],a:0,e:'Sin oferta del DHCP, Windows se asigna APIPA.'}],
+'m0-5':[
+{k:'m',q:'Une la tríada CIA',p:[['Confidencialidad','Solo quien debe la ve'],['Integridad','Nadie la altera sin permiso'],['Disponibilidad','Accesible cuando se necesita']]},
+{k:'c',q:'Muchos eventos 4625 seguidos sobre la misma cuenta indican…',o:['Phishing','Fuerza bruta','DDoS','XSS'],a:1,e:'4625 = login fallido. Muchos seguidos = intentos de adivinar la contraseña.'},
+{k:'tf',q:'El phishing es la principal puerta de entrada de los ataques.',a:true},
+{k:'c',q:'¿Qué malware cifra archivos y pide un rescate?',o:['Spyware','Adware','Ransomware','Keylogger'],a:2},
+{k:'m',q:'Une cada término con su significado',p:[['Vulnerabilidad','Debilidad'],['Amenaza','Lo que puede aprovecharla'],['Riesgo','Probabilidad × impacto'],['Incidente','Algo que ya ocurrió']]}],
+'m1-0':[
+{k:'m',q:'Une cada nivel con su función',p:[['N1','Registra, diagnostica y escala'],['N2','Análisis profundo y cambios'],['N3','Ingeniería o fabricante']]},
+{k:'c',q:'¿Cuál es un motivo válido para escalar?',o:['El usuario es amable','Requiere un cambio de configuración no permitido a N1','Es viernes','El ticket es corto'],a:1},
+{k:'tf',q:'Escalar a tiempo es parte del trabajo, no un fracaso.',a:true},
+{k:'c',q:'Lo realmente grave al escalar es…',o:['Hacerlo con evidencia','Hacerlo tarde o sin información','Usar una plantilla','Avisar al usuario'],a:1}],
+'m1-1':[
+{k:'m',q:'Clasifica cada caso según ITIL',p:[['Incidente','La VPN no conecta'],['Solicitud','Crear un usuario'],['Problema','Causa raíz de fallas repetidas'],['Cambio','Agregar una regla al firewall']]},
+{k:'c',q:'Impacto alto + urgencia alta =',o:['P1','P2','P3','P4'],a:0},
+{k:'c',q:'Impacto bajo + urgencia media = (según la matriz del curso)',o:['P1','P2','P3','P4'],a:3},
+{k:'tf',q:'Las herramientas ITSM, como ServiceNow o GLPI, aplican ITIL en el día a día.',a:true},
+{k:'f',q:'¿Qué tipo de registro abres para investigar la causa raíz de 10 incidentes iguales?',a:['problema','un problema'],ph:'una palabra'}],
+'m1-2':[
+{k:'o',q:'Ordena el ciclo de vida del ticket',t:['Registro','Clasificación','Priorización','Diagnóstico','Resolución o escalamiento','Confirmación','Cierre'],v:1},
+{k:'m',q:'Une cada sigla',p:[['SLA','Acuerdo con el cliente'],['OLA','Acuerdo entre equipos internos'],['MTTR','Tiempo medio de reparación']]},
+{k:'c',q:'El tiempo de respuesta termina cuando…',o:['Se resuelve','Alguien toma el caso','El usuario confirma','Se cierra'],a:1},
+{k:'tf',q:'Puedes poner "En espera de usuario" para parar el reloj del SLA aunque no estés esperando nada.',a:false,e:'Es una falta grave: el estado debe ser real y justificado.'}],
+'m1-3':[
+{k:'c',q:'¿Qué NO va nunca en un ticket?',o:['Hora de inicio','Pruebas realizadas','Código MFA del usuario','Mensaje de error'],a:2},
+{k:'o',q:'Ordena la estructura de un buen ticket',t:['Resumen','Usuario y sede','Síntoma','Pruebas realizadas','Acción','Resultado','Estado y causa'],v:1},
+{k:'c',q:'¿Cuál es la mejor descripción del síntoma?',o:['No funciona nada','FortiClient se queda en 98% con error -7200 desde las 08:40','Usuario molesto','La VPN está mala'],a:1,e:'Concreto, con mensaje exacto y hora.'},
+{k:'tf',q:'Puedes adjuntar una captura si tapas los datos sensibles.',a:true}],
+'m1-4':[
+{k:'c',q:'¿Qué es un runbook?',o:['Un informe mensual','Una receta paso a paso para un caso conocido','Un tipo de malware','Un SLA'],a:1},
+{k:'tf',q:'Si el runbook es lento, es buena idea improvisar cambios en producción.',a:false},
+{k:'o',q:'Ordena el runbook "Endpoint desconectado"',t:['Ver última conexión en la consola','Probar ping al equipo','Revisar el servicio del agente','Revisar salida por 443','Confirmar que aparece en línea'],v:1},
+{k:'c',q:'Tu caso no aparece en ningún runbook. ¿Qué haces?',o:['Improvisas','Escalas con la evidencia','Cierras el ticket','Esperas'],a:1}],
+'m1-5':[
+{k:'c',q:'¿Cuál es la mejor pregunta inicial al usuario?',o:['¿Usted tocó algo?','¿Desde cuándo pasa y qué mensaje exacto aparece?','¿Sabe qué es el DNS?','¿Puede esperar a mañana?'],a:1},
+{k:'tf',q:'Conviene prometer una hora exacta de solución aunque dependa de N2.',a:false,e:'Promete solo lo que controlas: cuándo darás noticias.'},
+{k:'o',q:'Ordena la plantilla de escalamiento',t:['Título y prioridad','Desde cuándo e impacto','Evidencia','Lo ya revisado','Lo que necesitas de N2'],v:1},
+{k:'c',q:'Con el usuario final debes…',o:['Usar muchas siglas','Hablar simple y decir los próximos pasos','Evitar contestar','Culpar al proveedor'],a:1}],
+'m2-0':[
+{k:'t',sh:PS,q:'Muestra la configuración IP completa',a:['ipconfig /all'],out:'   Nombre de host. . . . . . . . . . : PC-FIN-07\n   Descripción . . . . . . . . . . . : Intel(R) Ethernet I219-V\n   DHCP habilitado . . . . . . . . . : sí\n   Dirección IPv4. . . . . . . . . . : 10.1.20.57\n   Puerta de enlace predeterminada . : 10.1.20.1\n   Servidores DNS. . . . . . . . . . : 10.1.0.10'},
+{k:'t',sh:PS,q:'Prueba si el puerto 443 de srv-erp responde',a:['test-netconnection srv-erp -port 443','tnc srv-erp -port 443','test-netconnection -computername srv-erp -port 443'],out:'ComputerName     : srv-erp\nRemoteAddress    : 10.2.0.15\nRemotePort       : 443\nTcpTestSucceeded : True'},
+{k:'m',q:'Une cada comando con su uso',p:[['ping','Conectividad ICMP'],['tracert','Ruta salto a salto'],['nslookup','Resolver un nombre'],['netstat -ano','Conexiones y PID']]},
+{k:'t',sh:PS,q:'Reinicia el servicio de impresión Spooler',a:['restart-service spooler','restart-service -name spooler'],out:'(sin salida: el servicio se reinició correctamente)'},
+{k:'c',q:'TcpTestSucceeded : False significa…',o:['El puerto no respondió','El DNS funciona','Todo está bien','Falta el cable'],a:0,e:'Puede ser un firewall, el servicio caído o la ruta.'}],
+'m2-1':[
+{k:'t',sh:PS,q:'Desbloquea la cuenta de AD jperez',a:['unlock-adaccount -identity jperez','unlock-adaccount jperez'],out:'(sin salida: la cuenta quedó desbloqueada)'},
+{k:'t',sh:PS,q:'Fuerza la aplicación de las políticas de grupo',a:['gpupdate /force'],out:'Actualizando directiva...\n\nLa actualización de la directiva de equipo se completó correctamente.\nLa actualización de la directiva de usuario se completó correctamente.'},
+{k:'c',q:'Una cuenta se bloquea cada 10 minutos. ¿Qué haces?',o:['Desbloquear y listo','Buscar el equipo de origen con el evento 4740','Borrar la cuenta','Desactivar el bloqueo'],a:1,e:'Suele ser un dispositivo con la contraseña vieja guardada, o un ataque.'},
+{k:'m',q:'Une cada consola con su función',p:[['dsa.msc','Usuarios y equipos de AD'],['gpmc.msc','Directivas de grupo'],['eventvwr.msc','Visor de eventos'],['dhcpmgmt.msc','Consola DHCP']]},
+{k:'tf',q:'Es mejor dar permisos a grupos que a personas.',a:true}],
+'m2-2':[
+{k:'m',q:'Une cada ID de evento',p:[['4624','Login correcto'],['4625','Login fallido'],['4740','Cuenta bloqueada'],['6008','Apagado inesperado'],['7036','Servicio cambió de estado']]},
+{k:'c',q:'¿Qué evento revisas si agregaron a alguien a un grupo local de administradores?',o:['4624','4732','7036','1074'],a:1},
+{k:'f',q:'¿Qué ID registra el controlador de dominio cuando se bloquea una cuenta?',a:['4740'],ph:'número'},
+{k:'tf',q:'Los inicios de sesión se registran en el registro de Seguridad.',a:true}],
+'m2-3':[
+{k:'t',sh:LX,q:'Muestra en qué carpeta estás',a:['pwd'],out:'/home/analista'},
+{k:'t',sh:LX,q:'Lista los archivos con permisos y ocultos',a:['ls -lah','ls -la','ls -al','ls -alh','ls -lha'],out:'drwxr-x--- 4 analista analista 4.0K dic  4 09:12 .\n-rw-r--r-- 1 analista analista  220 dic  1 08:00 .bashrc\n-rw-r----- 1 analista analista  12K dic  4 09:10 app.log'},
+{k:'f',q:'Escribe en número los permisos rwxr-x---',a:['750'],ph:'tres dígitos',e:'rwx=7, r-x=5, ---=0.'},
+{k:'m',q:'Une cada ruta con su contenido',p:[['/etc','Configuración'],['/var/log','Logs'],['/home','Carpetas de usuarios'],['/opt','Software de terceros']]},
+{k:'t',sh:LX,q:'Busca "error" sin importar mayúsculas en app.log',a:['grep -i error app.log','grep -i "error" app.log',"grep -i 'error' app.log"],out:'2026-12-04 09:10:02 ERROR db: connection refused (10.2.0.20:5432)\n2026-12-04 09:10:07 Error retrying in 5s'}],
+'m2-4':[
+{k:'t',sh:LX,q:'Mira el estado del servicio nginx',a:['systemctl status nginx','sudo systemctl status nginx'],out:'● nginx.service - A high performance web server\n     Active: failed (Result: exit-code) since Fri 2026-12-04 09:10:11\n   nginx: [emerg] write() to "/var/log/nginx/error.log" failed (28: No space left on device)'},
+{k:'t',sh:LX,q:'Revisa el espacio en disco en formato legible',a:['df -h','sudo df -h'],out:'Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        40G   40G     0 100% /\ntmpfs           2.0G     0  2.0G   0% /dev/shm'},
+{k:'c',q:'El disco / está al 100% y nginx no arranca. Lo correcto es…',o:['Reinstalar nginx','Liberar espacio según el runbook o escalar','Reiniciar el switch','Cambiar la IP'],a:1},
+{k:'m',q:'Une cada comando',p:[['ss -tulpn','Puertos en escucha'],['ip r','Tabla de rutas'],['journalctl -u','Log de un servicio'],['free -h','Memoria']]},
+{k:'t',sh:LX,q:'Muestra los puertos en escucha con su proceso',a:['ss -tulpn','sudo ss -tulpn','ss -tlpn','sudo ss -tlpn','ss -lntup','ss -ltnp'],out:'Netid State  Local Address:Port  Process\ntcp   LISTEN 0.0.0.0:22          users:(("sshd",pid=812))\ntcp   LISTEN 0.0.0.0:443         users:(("nginx",pid=1290))'}],
+'m3-0':[
+{k:'o',q:'Ordena el método de diagnóstico de red',t:['Alcance','Capa 1-2','Capa 3: IP y gateway','DNS','Puerto','Ruta','Firewall','Aplicación'],v:1},
+{k:'c',q:'Falla para todos los usuarios de una sede. ¿Dónde miras?',o:['El equipo de una persona','La red, el firewall o el servicio','El teclado','Su contraseña'],a:1},
+{k:'tf',q:'Si solo falla para un usuario, el problema suele estar en su equipo o su cuenta.',a:true},
+{k:'c',q:'¿Cuál es el primer ping que haces?',o:['A google.com','Al gateway','Al servidor de correo','A un sitio externo cualquiera'],a:1,e:'Si no llegas al gateway, el problema es local.'}],
+'m3-1':[
+{k:'c',ctx:'<div class="tw"><table><tr><th>ID</th><th>Origen</th><th>Destino</th><th>Servicio</th><th>Acción</th></tr><tr><td>10</td><td>Red_Usuarios</td><td>all</td><td>HTTP, HTTPS, DNS</td><td>ACCEPT</td></tr><tr><td>11</td><td>Red_Usuarios</td><td>SRV_ERP</td><td>TCP_8443</td><td>ACCEPT</td></tr><tr><td>0</td><td>all</td><td>all</td><td>ALL</td><td>DENY</td></tr></table></div>',q:'Un usuario va a SRV_ERP por TCP 8443. ¿Qué regla aplica?',o:['10','11','0'],a:1,e:'La 10 no incluye el puerto 8443; la 11 sí coincide.'},
+{k:'c',ctx:'<div class="tw"><table><tr><th>ID</th><th>Origen</th><th>Destino</th><th>Servicio</th><th>Acción</th></tr><tr><td>10</td><td>Red_Usuarios</td><td>all</td><td>HTTP, HTTPS, DNS</td><td>ACCEPT</td></tr><tr><td>11</td><td>Red_Usuarios</td><td>SRV_ERP</td><td>TCP_8443</td><td>ACCEPT</td></tr><tr><td>0</td><td>all</td><td>all</td><td>ALL</td><td>DENY</td></tr></table></div>',q:'El mismo usuario intenta RDP (3389) a SRV_ERP. ¿Qué pasa?',o:['Lo permite la 10','Lo permite la 11','Lo bloquea la denegación implícita (0)'],a:2},
+{k:'m',q:'Une cada concepto',p:[['SNAT','Salir con la IP pública'],['VIP / DNAT','Publicar un servidor interno'],['Deny implícito','Bloquea lo no permitido']]},
+{k:'tf',q:'Como N1 puedes crear una regla si el usuario la necesita urgente.',a:false,e:'Toda regla nueva pasa por gestión de cambios y N2.'}],
+'m3-2':[
+{k:'o',q:'Ordena cómo se levanta un túnel IPsec',t:['Contacto con el peer por UDP 500','Fase 1: autenticación y cifrado','Fase 2: selectores de red','Tráfico cifrado por el túnel'],v:1},
+{k:'m',q:'Une cada síntoma con su causa probable',p:[['Fase 1 no sube','Clave o propuestas distintas'],['Fase 2 no sube','Selectores distintos'],['Túnel arriba sin tráfico','Falta ruta o regla'],['Error -7200','Credenciales del usuario']]},
+{k:'c',q:'Un teletrabajador se conecta con…',o:['VPN sitio a sitio','Acceso remoto con FortiClient','Un WAF','La DMZ'],a:1},
+{k:'f',q:'¿Qué puerto UDP usa IKE cuando hay NAT de por medio?',a:['4500','udp 4500'],ph:'número'}],
+'m3-3':[
+{k:'t',sh:PS,q:'Traza la ruta a 203.0.113.10 sin resolver nombres',a:['tracert -d 203.0.113.10'],out:'  1    <1 ms    <1 ms    <1 ms  10.1.20.1\n  2     3 ms     2 ms     3 ms  192.0.2.1\n  3     9 ms     8 ms     9 ms  198.51.100.254\n  4     *        *        *     Tiempo de espera agotado.\n  5     *        *        *     Tiempo de espera agotado.'},
+{k:'c',q:'En ese tracert aparecen asteriscos desde el salto 4. ¿Qué indica?',o:['Todo funciona','El tráfico se pierde o se filtra a partir de ese punto','Falla el DNS','Falla el cable del usuario'],a:1,e:'Ojo: algunos routers no responden a tracert y aun así reenvían. Confírmalo probando el puerto del destino.'},
+{k:'f',q:'Escribe el filtro de Wireshark para ver solo tráfico DNS',a:['dns'],ph:'filtro'},
+{k:'f',q:'Filtro de Wireshark para todo el tráfico de la IP 10.1.1.50',a:['ip.addr == 10.1.1.50'],ph:'ip.addr == …'},
+{k:'m',q:'Une lo que ves en la captura con su significado',p:[['SYN sin respuesta','Algo descarta en el camino'],['RST','El destino rechaza la conexión'],['SYN-ACK','El puerto está abierto']]}],
+'m4-0':[
+{k:'m',q:'Une cada función de Fortinet',p:[['Log & Report','Tráfico permitido y denegado'],['Policy Lookup','Qué regla aplica'],['Security Profiles','IPS, filtro web, antivirus'],['FortiAnalyzer','Logs centralizados']]},
+{k:'c',q:'¿Qué perfil detecta ataques conocidos dentro del tráfico?',o:['Web Filter','IPS','DNS Filter','Traffic Shaping'],a:1},
+{k:'tf',q:'FortiOS es el sistema operativo del FortiGate.',a:true},
+{k:'c',q:'Para administrar muchos FortiGate desde un solo punto se usa…',o:['FortiManager','FortiClient','FortiWeb','FortiMail'],a:0}],
+'m4-1':[
+{k:'t',sh:FG,q:'Muestra el estado del sistema',a:['get system status','get sys status'],out:'Version: FortiGate-100F v7.4 (ejemplo)\nSerial-Number: FG100FTK0000000\nHostname: FW-01\nOperation Mode: NAT\nCurrent HA mode: a-p, primary\nSystem time: Fri Dec  4 10:02:11 2026'},
+{k:'t',sh:FG,q:'Muestra el resumen de túneles IPsec',a:['get vpn ipsec tunnel summary'],out:"'SEDE-NORTE' 203.0.113.10:0  selectors(total,up): 1/0  rx(pkt,err): 0/0  tx(pkt,err): 12/3\n'SEDE-SUR' 198.51.100.20:0  selectors(total,up): 1/1  rx(pkt,err): 8541/0  tx(pkt,err): 9120/0"},
+{k:'c',ctx:"<pre>'SEDE-NORTE' 203.0.113.10:0  selectors(total,up): 1/0\n'SEDE-SUR'   198.51.100.20:0 selectors(total,up): 1/1</pre>",q:'¿Qué túnel está caído?',o:['SEDE-NORTE','SEDE-SUR','Ambos','Ninguno'],a:0,e:'1/0 = un selector configurado, cero arriba.'},
+{k:'o',q:'Ordena un debug flow seguro',t:['diagnose debug reset','diagnose debug flow filter addr 10.1.1.50','diagnose debug flow trace start 20','diagnose debug enable','diagnose debug disable'],v:1,e:'Filtro y límite antes de habilitar; siempre deshabilitar al final.'},
+{k:'c',q:'La salida dice "Allowed by Policy-11: SNAT". Significa que…',o:['La regla 11 permitió el tráfico y aplicó NAT de origen','El tráfico fue negado','La VPN está caída','El IPS lo bloqueó'],a:0},
+{k:'t',sh:FG,q:'Haz ping a 8.8.8.8 desde el firewall',a:['execute ping 8.8.8.8','exec ping 8.8.8.8'],out:'PING 8.8.8.8 (8.8.8.8): 56 data bytes\n64 bytes from 8.8.8.8: icmp_seq=0 ttl=117 time=12.4 ms\n--- 8.8.8.8 ping statistics ---\n5 packets transmitted, 5 packets received, 0% packet loss'}],
+'m4-2':[
+{k:'m',q:'Une cada sección de GravityZone',p:[['Red','Inventario y estado de equipos'],['Políticas','Configuración de protección'],['Incidentes','Detecciones EDR'],['Cuarentena','Archivos aislados']]},
+{k:'t',sh:PS,q:'Consulta el estado del servicio del agente Bitdefender',a:['sc query epsecurityservice','sc.exe query epsecurityservice'],out:'SERVICE_NAME: EPSecurityService\n        TYPE               : 10  WIN32_OWN_PROCESS\n        STATE              : 4  RUNNING'},
+{k:'c',q:'BEST es…',o:['El agente de GravityZone en cada equipo','Un firewall','Un SIEM','Un tipo de VPN'],a:0},
+{k:'c',q:'Un equipo aparece como "Desactualizado". Significa…',o:['Firmas o producto antiguos','Que está infectado','Que no tiene licencia de Windows','Que está apagado'],a:0},
+{k:'tf',q:'Un N1 puede cambiar libremente las políticas de protección.',a:false}],
+'m4-3':[
+{k:'o',q:'Ordena la respuesta a una alerta EDR',t:['Leer la alerta','Ver si se bloqueó','Contener según runbook','Revisar contexto y alcance','Documentar y escalar'],v:1},
+{k:'m',q:'Une cada situación con la acción N1',p:[['Adware bloqueado','Documentar y analizar'],['Ransomware solo reportado','Aislar y escalar P1'],['Piden restaurar cuarentena','Pedir aprobación']]},
+{k:'tf',q:'Ante sospecha de ransomware hay que apagar el equipo de inmediato.',a:false,e:'Se aísla de la red; apagar destruye evidencia en memoria.'},
+{k:'c',q:'Para consultar la reputación en VirusTotal envías…',o:['El archivo de la empresa','Solo el hash','La contraseña del usuario','El correo completo'],a:1}],
+'m4-4':[
+{k:'m',q:'Une cada petición con el ataque',p:[["' OR 1=1--",'Inyección SQL'],['<script>','XSS'],['../../etc/passwd','Path traversal'],['900 logins por minuto','Fuerza bruta']]},
+{k:'c',q:'¿Qué diferencia al WAF de un firewall de red?',o:['Inspecciona el contenido HTTP','Solo mira puertos','Son lo mismo','Reemplaza al antivirus'],a:0},
+{k:'c',q:'Un evento WAF dice Action: DETECT (no BLOCK). Significa que…',o:['La petición pasó y solo se registró','Se bloqueó','Se cayó el sitio','Es un falso positivo seguro'],a:0},
+{k:'tf',q:'El N1 crea excepciones en el WAF ante un falso positivo.',a:false}],
+'m4-5':[
+{k:'m',q:'Une cada mecanismo de correo',p:[['SPF','Servidores autorizados'],['DKIM','Firma del mensaje'],['DMARC','Política si fallan'],['MX','Quién recibe el correo']]},
+{k:'t',sh:PS,q:'Consulta el registro DMARC de empresa.com',a:['nslookup -type=txt _dmarc.empresa.com','nslookup -q=txt _dmarc.empresa.com'],out:'_dmarc.empresa.com   text =\n        "v=DMARC1; p=quarantine; rua=mailto:dmarc@empresa.com"'},
+{k:'m',q:'Une cada estado del Message Trace',p:[['Delivered','Llegó al buzón'],['FilteredAsSpam','Retenido por antispam'],['Failed','No se entregó: ver NDR'],['Sin resultados','Nunca llegó a tu plataforma']]},
+{k:'c',q:'Un correo "del banco" trae spf=fail y dmarc=fail. Es…',o:['Confiable','Sospechoso','Spam interno','Un error de tu DNS'],a:1},
+{k:'c',q:'El NDR 550 5.1.1 significa…',o:['Buzón lleno','El destinatario no existe','Spam','Adjunto muy grande'],a:1}],
+'m5-0':[
+{k:'c',q:'Un SLA de 99,99% mensual permite aproximadamente…',o:['4,4 minutos de caída','44 minutos','7 horas','1 día'],a:0},
+{k:'m',q:'Une cada métrica con su categoría',p:[['Ping','Disponibilidad'],['CPU y memoria','Rendimiento'],['Eventos IPS','Seguridad'],['Certificados','Vencimientos']]},
+{k:'tf',q:'Cada "nueve" adicional reduce unas 10 veces la caída permitida.',a:true},
+{k:'c',q:'¿Cuál de estas herramientas es un SIEM?',o:['Wazuh','Wireshark','FortiClient','GPO'],a:0}],
+'m5-1':[
+{k:'m',q:'Une cada clasificación',p:[['Verdadero positivo','Amenaza real'],['Falso positivo','Alerta sin amenaza'],['VP benigno','Real pero autorizado'],['Falso negativo','Ataque sin alerta']]},
+{k:'o',q:'Ordena el checklist de validación de alertas',t:['Plataforma y severidad','Activo afectado','¿Bloqueado o detectado?','Repetición y correlación','¿Cambio programado?','Runbook','Ticket y escalamiento'],v:1},
+{k:'c',q:'Phishing entregado 9:02, alerta EDR 9:10 y login desde otro país 9:30, todo de la misma persona. Es…',o:['Tres casos aparte','Un solo incidente correlacionado','Ruido','Falsos positivos'],a:1},
+{k:'tf',q:'Una alerta que coincide con un mantenimiento programado igual se documenta.',a:true}],
+'m5-2':[
+{k:'o',q:'Ordena las fases de respuesta a incidentes (NIST)',t:['Preparación','Detección y análisis','Contención','Erradicación y recuperación','Lecciones aprendidas'],v:1},
+{k:'c',q:'Aislar un equipo infectado es parte de…',o:['Preparación','Contención','Lecciones aprendidas','Erradicación'],a:1},
+{k:'tf',q:'Reiniciar un servidor comprometido ayuda a preservar la evidencia.',a:false},
+{k:'c',q:'Además de qué hiciste, ¿qué anotas en cada acción?',o:['La hora exacta con zona horaria','Tu opinión','El clima','Nada más'],a:0}],
+'m5-3':[
+{k:'o',q:'Ordena una entrega de turno',t:['Estado general','Casos abiertos','Alertas a vigilar','Cambios programados','Pendientes'],v:1},
+{k:'tf',q:'La bitácora se escribe durante el turno, no al final.',a:true},
+{k:'c',q:'Un caso escalado sigue abierto al terminar tu turno. Tú…',o:['No lo mencionas','Lo incluyes con estado, responsable y próximo paso','Lo cierras','Lo reasignas sin avisar'],a:1}],
+'m6-0':[
+{k:'m',q:'Une cada término en inglés',p:[['Outage','Caída de servicio'],['Workaround','Solución temporal'],['Root cause','Causa raíz'],['Handover','Entrega de turno'],['Flapping','Cae y sube seguido']]},
+{k:'o',q:'Arma en inglés: "Estoy escalando este caso a Nivel 2"',t:['I am','escalating','this case','to Level 2'],d:['downing','the outage']},
+{k:'c',q:'"Pending vendor" significa…',o:['En espera del proveedor','El proveedor ya resolvió','Pago pendiente','Cancelado'],a:0},
+{k:'f',q:'Traduce al inglés: cuarentena',a:['quarantine'],ph:'en inglés'}],
+'m6-1':[
+{k:'o',q:'Ordena el método STAR',t:['Situación','Tarea','Acción','Resultado']},
+{k:'c',q:'Llega una alerta crítica y tres tickets a la vez. Lo correcto es…',o:['Atender en orden de llegada','Priorizar la alerta crítica y registrar los tickets','Ignorar los tickets','Pedir que esperen sin registrarlos'],a:1},
+{k:'tf',q:'En la entrevista conviene dar ejemplos concretos de tu laboratorio.',a:true}],
+'m6-2':[
+{k:'m',q:'Une cada certificación con su tema',p:[['FCA','Fortinet asociado'],['ITIL 4 Foundation','Gestión de servicios'],['Security+','Fundamentos de seguridad'],['CCNA','Redes']]},
+{k:'c',q:'¿Qué certificación de Fortinet te acerca a N2?',o:['FCP FortiGate Administrator','PMP','AWS Cloud Practitioner','Scrum Master'],a:0},
+{k:'o',q:'Ordena la ruta típica de carrera',t:['Analista N1','Analista N2','Analista SOC','Ingeniero de seguridad']}],
+'m6-3':[
+{k:'m',q:'Une cada herramienta del laboratorio',p:[['VirtualBox','Virtualizar'],['FortiGate VM','Practicar firewall'],['Wazuh','SIEM y alertas'],['Wireshark','Capturar paquetes']]},
+{k:'tf',q:'Windows Server tiene una versión de evaluación gratuita de 180 días.',a:true},
+{k:'c',q:'Para practicar el diagnóstico de fase 2 de IPsec…',o:['Rompe a propósito los selectores en tu laboratorio','Pruébalo en producción','No se puede practicar','Solo lee la teoría'],a:0}]
+};
+/* casos al final de los módulos de redes y seguridad */
+const CASEAT={m3:['s1','s3'],m4:['s2','s4']};
+
+/* ========= UTILIDADES ========= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const toast=m=>{const t=$('#tst');t.textContent=m;t.classList.add('v');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('v'),1800)};
-const PASS=.8;
-const modPct=m=>{const tot=m.L.length+1;let d=m.L.filter((_,i)=>st.l[m.id+'-'+i]).length;if((st.q[m.id]||0)>=PASS)d++;return Math.round(d/tot*100)};
+const shuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dstr(new Date());
+const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
+const norm=s=>String(s).toLowerCase().replace(/\s*==\s*/g,' == ').replace(/\s+/g,' ').trim().replace(/[.;]$/,'');
+const toast=m=>{const t=$('#tst');t.textContent=m;t.classList.add('v');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('v'),2000)};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IC={
+ book:'<path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4z"/>',
+ star:'<path d="m12 2 3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.6l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/>',
+ check:'<path d="M9.5 16.2 4.8 11.5 3.4 12.9l6.1 6.1L21 7.5l-1.4-1.4z"/>',
+ lock:'<path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10zm2.2 0h5.6V7a2.8 2.8 0 0 0-5.6 0z"/>',
+ trophy:'<path d="M7 3h10v2h4v3a4 4 0 0 1-4.3 4A5 5 0 0 1 13 14.9V17h3v4H8v-4h3v-2.1A5 5 0 0 1 7.3 12 4 4 0 0 1 3 8V5h4zm10 4v3a2 2 0 0 0 2-2V7zM5 7v1a2 2 0 0 0 2 2V7z"/>',
+ shield:'<path d="M12 2 20 5v6c0 5.2-3.5 9.4-8 11-4.5-1.6-8-5.8-8-11V5zm-1 5v6h2V7zm0 8v2h2v-2z"/>',
+ heart:'<path d="M12 21s-8.5-5.2-8.5-11.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 3.1C20.5 15.8 12 21 12 21z"/>',
+ on:'<path d="M4 9h4l5-4v14l-5-4H4zm12.5 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5zm-2-7.8v2.1a7 7 0 0 1 0 11.4v2.1a9 9 0 0 0 0-15.6z"/>',
+ off:'<path d="M4 9h4l5-4v14l-5-4H4zm12.6.2 1.4-1.4 2 2 2-2 1.4 1.4-2 2 2 2-1.4 1.4-2-2-2 2-1.4-1.4 2-2z"/>'};
+const svg=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24">${IC[n]}</svg>`;
+const UC=['#36c5b2','#5aa8ff','#a58cf5','#4cc38a','#ff7a6b','#f2b93b','#4dd4f0'];
 
-function header(){
- const totL=M.reduce((a,m)=>a+m.L.length,0),doneL=Object.keys(st.l).filter(k=>st.l[k]).length;
- const qp=M.filter(m=>(st.q[m.id]||0)>=PASS).length;
- const p=Math.round((doneL+qp)/(totL+M.length)*100);
- $('#ring').style.setProperty('--p',p);$('#pct').textContent=p+'%';
- $('#cnt').textContent=doneL+' de '+totL+' lecciones';$('#qz').textContent=qp+' de '+M.length+' evaluaciones aprobadas';
- const h=location.hash.slice(1)||'m0';
- $('#line').innerHTML=M.map((m,i)=>{const pc=modPct(m);return `<button class="st ${pc===100?'done':pc>0?'half':''} ${h===m.id?'on':''}" data-go="${m.id}" aria-label="Módulo ${i}: ${m.n}, ${pc}%"><div class="dot" style="--p:${pc}"><span>${i}</span></div><em>${m.n}</em><i>${pc}%</i></button>`}).join('');
- $('#tabs').innerHTML=M.map((m,i)=>`<button class="tab ${h===m.id?'on':''}" data-go="${m.id}">${i} · ${m.n}</button>`).join('')+`<button class="tab ${h.startsWith('simulador')?'on':''}" data-go="simulador">Simulador de casos</button><button class="tab ${h==='glosario'?'on':''}" data-go="glosario">Glosario</button>`;
+/* ========= ESTADO ========= */
+const KEY='cursoN1v2';
+const blank=()=>({done:{},xp:0,streak:0,last:'',day:'',dxp:0,miss:[],cards:{},snd:1,ok:0,tot:0});
+let st=blank();
+try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(blank(),JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const GOAL=30;
+const RANKS=[[0,'Aprendiz'],[60,'Practicante'],[180,'Analista N1 en formación'],[350,'Analista N1'],[550,'Analista N1 avanzado'],[800,'Listo para N2']];
+const rank=()=>{let i=0;RANKS.forEach((r,j)=>{if(st.xp>=r[0])i=j});return i};
+const streakNow=()=>(st.last===today()||st.last===yday())?st.streak:0;
+const dayXp=()=>st.day===today()?st.dxp:0;
+function addXp(n){
+ if(n<=0)return;const t=today();
+ if(st.day!==t){st.day=t;st.dxp=0}
+ if(st.last!==t){st.streak=st.last===yday()?st.streak+1:1;st.last=t}
+ st.xp+=n;st.dxp+=n;save();
 }
 
-function quizHTML(id,Q,saved){
- return Q.map((x,i)=>`<div class="q" data-i="${i}"><p class="t">${i+1}. ${x.q}</p>${x.o.map((o,j)=>`<label><input type="radio" name="${id}-${i}" value="${j}">${esc(o)}</label>`).join('')}<p class="e">${x.e}</p></div>`).join('')+
- `<div class="nav"><span class="score" id="sc">${saved!=null?'Mejor resultado: '+Math.round(saved*100)+'%':'Aprueba con 80% o más.'}</span><span><button class="btn" data-act="retry">Reintentar</button> <button class="btn pri" data-act="grade" data-id="${id}">Calificar</button></span></div>`;
+/* ========= RUTA: NODOS ========= */
+const NODES=[];
+M.forEach((m,mi)=>{
+ m.L.forEach((l,li)=>NODES.push({id:m.id+'-'+li,type:'les',m,mi,li,t:l.t}));
+ (CASEAT[m.id]||[]).forEach(sid=>{const s=S.find(x=>x.id===sid);NODES.push({id:sid,type:'case',m,mi,s,t:'Caso: '+s.n})});
+ NODES.push({id:m.id+'-x',type:'exam',m,mi,t:'Examen: '+m.n});
+});
+const isDone=id=>!!st.done[id];
+const unlocked=i=>i===0||isDone(NODES[i-1].id);
+const nextIdx=()=>{const i=NODES.findIndex((n,k)=>!isDone(n.id)&&unlocked(k));return i};
+const modPct=mi=>{const ns=NODES.filter(n=>n.mi===mi);return Math.round(ns.filter(n=>isDone(n.id)).length/ns.length*100)};
+const asC=(q,ctx)=>({k:'c',q:q.q,o:q.o,a:q.a,e:q.e,ctx});
+function exByKey(key){
+ const [id,i]=key.split('|');
+ if(X[id])return X[id][+i];
+ if(id.endsWith('-x')){const m=M.find(x=>x.id===id.slice(0,-2));return m&&m.Q[+i]?asC(m.Q[+i]):null}
+ const s=S.find(x=>x.id===id);return s&&s.Q[+i]?asC(s.Q[+i],caseCtx(s)):null;
 }
-function grade(id,Q,store){
- let ok=0;document.querySelectorAll('.q[data-i]').forEach((el,i)=>{const sel=el.querySelector('input:checked');el.classList.add('sh');el.querySelectorAll('label').forEach((lb,j)=>{lb.classList.toggle('r',j===Q[i].a);lb.classList.toggle('w',!!sel&&+sel.value===j&&j!==Q[i].a)});if(sel&&+sel.value===Q[i].a)ok++});
- const r=ok/Q.length;store[id]=Math.max(store[id]||0,r);save();header();
- $('#sc').textContent=`Resultado: ${ok} de ${Q.length} (${Math.round(r*100)}%) · ${r>=PASS?'Aprobado':'Repasa las explicaciones e inténtalo de nuevo'}`;
- toast(r>=PASS?'Evaluación aprobada':'Aún no: necesitas 80%');
+const caseCtx=s=>`<span class="tg">Alerta</span><p><b>${esc(s.d)}</b></p><p>${esc(s.c)}</p>`;
+
+/* ========= BARRA SUPERIOR ========= */
+function top(){
+ $('#sStreak').textContent=streakNow();$('#sXp').textContent=st.xp;
+ const d=dayXp();$('#sGoal').style.setProperty('--p',Math.min(100,d/GOAL*100));$('#sGoalT').textContent=Math.min(d,GOAL)===GOAL?'OK':d;
+ $('#sGoal').title=`Meta diaria: ${d} de ${GOAL} XP`;
+ $('#snd').innerHTML=svg(st.snd?'on':'off');$('#snd').setAttribute('aria-label',st.snd?'Silenciar':'Activar sonido');
 }
 
-function modView(m){
- let c=st.cur[m.id]??0;const n=m.L.length;
- const list=m.L.map((l,i)=>`<button class="${c===i?'on':''}" data-les="${i}"><span class="ck ${st.l[m.id+'-'+i]?'y':''}">${st.l[m.id+'-'+i]?'✓':''}</span>${esc(l.t)}</button>`).join('')+
-  `<button class="${c===n?'on':''}" data-les="${n}"><span class="ck sq ${(st.q[m.id]||0)>=PASS?'y':''}">${(st.q[m.id]||0)>=PASS?'✓':''}</span>Evaluación del módulo</button>`;
- let body;
- if(c<n){const l=m.L[c],done=st.l[m.id+'-'+c];
-  body=`<p class="lvl">Lección ${c+1} de ${n}</p><h3>${esc(l.t)}</h3>${l.h}<div class="nav"><button class="btn" data-les="${c-1}" ${c===0?'disabled':''}>← Anterior</button><span><button class="btn ${done?'':'pri'}" data-act="done">${done?'Completada ✓':'Marcar como completada'}</button> <button class="btn" data-les="${c+1}">${c===n-1?'Ir a la evaluación':'Siguiente'} →</button></span></div>`}
- else body=`<p class="lvl">Evaluación</p><h3>Evaluación: ${esc(m.n)}</h3><p>${m.Q.length} preguntas. Necesitas 80% para aprobar el módulo. Puedes repetirla las veces que quieras.</p>`+quizHTML(m.id,m.Q,st.q[m.id]);
- $('#view').innerHTML=`<div class="mh"><div><p class="lvl">${m.lv}</p><h2>${esc(m.t)}</h2><p>${m.g}</p></div><strong>${modPct(m)}% del módulo</strong></div><div class="grid"><nav class="ls" aria-label="Lecciones">${list}</nav><article>${body}</article></div>`;
- decorate();
+/* ========= VISTAS ========= */
+function vRuta(){
+ const ni=nextIdx(),n=NODES[ni];
+ const off=[0,52,82,52,0,-52,-82,-52];let k=0;
+ let h=n?`<div class="hero"><div><p class="mu">${esc(n.m.lv)} · ${esc(n.m.n)}</p><b class="t">${esc(n.t)}</b><p class="mu">${n.type==='les'?'Teoría breve + práctica interactiva':n.type==='exam'?'Necesitas 80% para aprobar':'Toma decisiones en un turno real'}</p></div><button class="btn3" data-open="${n.id}">${Object.keys(st.done).length?'Continuar':'Empezar'}</button></div>`
+  :`<div class="hero"><div><b class="t">Completaste toda la ruta</b><p class="mu">Sigue practicando en Repaso y Tarjetas para no perder ritmo.</p></div><button class="btn3" data-tab="repaso">Ir a Repaso</button></div>`;
+ M.forEach((m,mi)=>{
+  h+=`<div class="unit" style="--uc:${UC[mi]}"><div class="num">${mi}</div><div><h3>${esc(m.n)}</h3><p>${esc(m.lv)}</p></div><span class="pc">${modPct(mi)}%</span></div><div class="path" style="--uc:${UC[mi]}">`;
+  NODES.forEach((nd,i)=>{if(nd.mi!==mi)return;
+   const dn=isDone(nd.id),ul=unlocked(i),cur=i===ni;
+   const ic=!ul?'lock':dn?(nd.type==='les'?'check':'star'):nd.type==='exam'?'trophy':nd.type==='case'?'shield':'book';
+   const sub=dn?(st.done[nd.id].perf?'Perfecta':'Completada'):ul?'Disponible':'Bloqueada';
+   h+=`<div class="nw" style="--x:${off[k++%8]}">${cur?'<div class="start">Empieza aquí</div>':''}<button class="node ${!ul?'lk':dn?'dn':''} ${cur?'cur':''}" data-open="${nd.id}" aria-label="${esc(nd.t)}: ${sub}">${svg(ic,'')}</button><span>${esc(nd.t)}</span><small>${sub}</small></div>`});
+  h+='</div>';
+ });
+ $('#view').innerHTML=h;
+}
+function vRepaso(){
+ const doneL=NODES.filter(n=>n.type==='les'&&isDone(n.id));
+ const lib=NODES.map((n,i)=>({n,i})).filter(x=>x.n.type==='les'&&unlocked(x.i));
+ $('#view').innerHTML=`<h2>Repaso</h2><p class="mu">Practica lo que fallaste y refuerza lo aprendido. Cada acierto suma XP.</p>
+ <div class="grid2"><div class="panel"><b style="font-size:19px">Tus errores</b><p class="mu">${st.miss.length?st.miss.length+' ejercicios por corregir.':'No tienes errores pendientes.'}</p><button class="btn3 rd" data-rev="miss" ${st.miss.length?'':'disabled'}>Corregir errores</button></div>
+ <div class="panel"><b style="font-size:19px">Práctica rápida</b><p class="mu">8 ejercicios al azar de lecciones que ya completaste.</p><button class="btn3" data-rev="quick" ${doneL.length?'':'disabled'}>Practicar</button></div></div>
+ <h3 style="margin-top:28px">Biblioteca de teoría</h3><p class="mu">Relee cualquier lección desbloqueada, con sus comandos y calculadoras.</p>
+ <div class="opts">${lib.map(x=>`<button class="opt" data-theory="${x.n.id}"><kbd>${x.n.mi}</kbd>${esc(x.n.t)}</button>`).join('')}</div>`;
+}
+let fcI=0,fcOnlyNew=true;
+function vTarjetas(){
+ const list=fcOnlyNew?G.filter(g=>!st.cards[g[0]]):G;
+ const known=G.filter(g=>st.cards[g[0]]).length;
+ if(fcI>=list.length)fcI=0;
+ const g=list[fcI];
+ $('#view').innerHTML=`<h2>Tarjetas de memoria</h2><p class="mu">Toca la tarjeta para girarla. Dominas ${known} de ${G.length} términos.</p>
+ <div class="track" style="margin:12px 0"><i style="width:${known/G.length*100}%"></i></div>
+ <div class="row" style="margin:14px 0"><button class="btn3 ${fcOnlyNew?'':'gh'}" data-fc="new">Por aprender</button><button class="btn3 ${fcOnlyNew?'gh':''}" data-fc="all">Todas</button></div>
+ ${g?`<div class="flip"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Girar tarjeta"><div class="fr"><div><b>${esc(g[0])}</b><p class="mu">Tarjeta ${fcI+1} de ${list.length}</p></div></div><div class="bk">${esc(g[1])}</div></div></div>
+ <div class="row"><button class="btn3 gh" data-fc="no">Repasar otra vez</button><button class="btn3 ok" data-fc="yes">La sé</button></div>`
+ :`<div class="panel"><b>Dominas todas las tarjetas.</b><p class="mu">Cambia a "Todas" para seguir repasando.</p></div>`}`;
+}
+function vPerfil(){
+ const r=rank(),nx=RANKS[r+1],acc=st.tot?Math.round(st.ok/st.tot*100):0;
+ const les=NODES.filter(n=>n.type==='les'),ld=les.filter(n=>isDone(n.id)).length;
+ const perf=Object.values(st.done).filter(d=>d.perf).length;
+ const B=[['Primer paso','Completa tu primera lección',ld>=1],['Constancia','Racha de 3 días',st.streak>=3],['Precisión','5 lecciones perfectas',perf>=5],['Fortinet','Domina los comandos del FortiGate',isDone('m4-1')],['GravityZone','Responde alertas EDR',isDone('m4-3')],['Primer examen','Aprueba un examen',M.some(m=>isDone(m.id+'-x'))],['Analista de turno','Resuelve los 4 casos',S.every(s=>isDone(s.id))],['De cero a experto','Completa toda la ruta',nextIdx()===-1]];
+ $('#view').innerHTML=`<h2>${esc(RANKS[r][1])}</h2><p class="mu">${nx?`${nx[0]-st.xp} XP para llegar a ${esc(nx[1])}`:'Alcanzaste el rango más alto del curso.'}</p>
+ <div class="track"><i style="width:${nx?(st.xp-RANKS[r][0])/(nx[0]-RANKS[r][0])*100:100}%"></i></div>
+ <div class="grid2"><div class="kpi" style="color:var(--yl)"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.6 3.6 5.5 6 5.5 11.2A5.5 5.5 0 0 1 6.5 13c0-2.6 1.5-4 2.3-6 .9 1.2 1.4 2.4 1.5 3.8C11.7 8.6 12.3 5.6 12 2z"/></svg><div><b>${streakNow()}</b><small>días de racha</small></div></div>
+ <div class="kpi" style="color:var(--tl)"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><b>${st.xp}</b><small>XP total</small></div></div>
+ <div class="kpi"><div><b>${acc}%</b><small>precisión</small></div></div><div class="kpi"><div><b>${ld}/${les.length}</b><small>lecciones</small></div></div></div>
+ <h3>Avance por módulo</h3>${M.map((m,i)=>`<div class="prow"><span>${i} · ${esc(m.n)}</span><div class="track"><i style="width:${modPct(i)}%;background:${UC[i]}"></i></div><em>${modPct(i)}%</em></div>`).join('')}
+ <h3 style="margin-top:26px">Logros</h3><div class="badges">${B.map(b=>`<div class="bd ${b[2]?'':'off'}">${svg(b[2]?'star':'lock','')}<b>${b[0]}</b><span class="mu">${b[1]}</span></div>`).join('')}</div>
+ <p class="mu" style="margin-top:28px">Tu progreso se guarda en este navegador y dispositivo.</p><button class="btn3 gh" id="reset">Reiniciar progreso</button>`;
+}
+const TABS={ruta:vRuta,repaso:vRepaso,tarjetas:vTarjetas,perfil:vPerfil};
+function route(){
+ let t=location.hash.slice(1);if(!TABS[t])t='ruta';
+ document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+ top();TABS[t]();
 }
 
-function simView(sid){
- const s=S.find(x=>x.id===sid);
- if(!s){$('#view').innerHTML=`<div class="mh"><div><p class="lvl">Práctica</p><h2>Simulador de casos reales</h2><p>Situaciones como las de un turno N1. Elige qué harías en cada paso y lee por qué. Ideal después de los módulos 3 y 4.</p></div></div><div class="cards">${S.map(x=>`<button class="card" data-go="simulador-${x.id}"><b>${esc(x.n)}</b><span>${esc(x.d)}</span><i>${st.s[x.id]!=null?'Mejor resultado: '+Math.round(st.s[x.id]*100)+'%':'Sin intentar'} →</i></button>`).join('')}</div>`;return}
- $('#view').innerHTML=`<div class="mh"><div><p class="lvl"><a href="#simulador">← Simulador</a></p><h2>${esc(s.n)}</h2></div></div><article><div class="ctx"><span class="tg">Alerta</span><p><b>${esc(s.d)}</b></p><p>${esc(s.c)}</p></div>${quizHTML(s.id,s.Q,st.s[s.id])}</article>`;
+/* ========= SONIDO Y CONFETI ========= */
+let AC=null;
+function tone(seq){if(!st.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;seq.forEach(([f,d,ty])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.8})}catch(e){}}
+const sGood=()=>tone([[660,.12],[990,.22]]),sBad=()=>tone([[200,.25,'square']]),sWin=()=>tone([[523,.14],[659,.14],[784,.14],[1046,.35]]);
+function confetti(){
+ if(RM)return;const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const P=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:Math.random()*-13-3,s:Math.random()*7+4,c:UC[Math.floor(Math.random()*UC.length)],r:Math.random()*6}));
+ const t0=performance.now(),id=(confetti.n=(confetti.n||0)+1);const step=now=>{if(id!==confetti.n)return;x.clearRect(0,0,c.width,c.height);if(now-t0>1800)return;P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.38;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});requestAnimationFrame(step)};requestAnimationFrame(step);
 }
 
-function gloView(){
- $('#view').innerHTML=`<div class="mh"><div><p class="lvl">Referencia</p><h2>Glosario</h2><p>${G.length} términos que vas a escuchar en la operación.</p></div></div><label for="gs" class="sub">Buscar término</label><br><input id="gs" type="search" placeholder="Ej.: DMARC, selector, EDR" autocomplete="off"><div class="gl" id="gll"></div>`;
- const draw=f=>{const r=G.filter(g=>(g[0]+' '+g[1]).toLowerCase().includes(f.toLowerCase()));$('#gll').innerHTML=r.length?r.map(g=>`<div><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div>`).join(''):'<p class="sub">Sin resultados.</p>'};
- draw('');$('#gs').addEventListener('input',e=>draw(e.target.value));
+/* ========= REPRODUCTOR DE LECCIONES ========= */
+let P=null;
+const ov=$('#ov'),xb=$('#xBody'),xf=$('#xFoot');
+function openNode(id,theoryOnly){
+ const i=NODES.findIndex(n=>n.id===id);if(i<0)return;const n=NODES[i];
+ if(!unlocked(i)){toast('Completa primero el nodo anterior');return}
+ P={n,mode:n.type,q:[],i:0,hearts:n.type==='les'?5:0,ok:0,bad:0,t0:Date.now(),fb:false,theoryOnly};
+ if(n.type==='les')P.q=X[n.id].map((e,j)=>({e,key:n.id+'|'+j}));
+ if(n.type==='exam')P.q=n.m.Q.map((q,j)=>({e:asC(q),key:n.id+'|'+j}));
+ if(n.type==='case')P.q=n.s.Q.map((q,j)=>({e:asC(q,caseCtx(n.s)),key:n.id+'|'+j}));
+ P.total=P.q.length;ov.hidden=false;document.body.style.overflow='hidden';
+ if(n.type==='les')showTheory();else if(n.type==='case')showIntro();else showEx();
 }
+function openRev(kind){
+ let keys;
+ if(kind==='miss')keys=st.miss.slice(0,10);
+ else{const pool=[];NODES.forEach(n=>{if(n.type==='les'&&isDone(n.id))X[n.id].forEach((_,j)=>pool.push(n.id+'|'+j))});keys=shuf(pool).slice(0,8)}
+ const q=keys.map(k=>({e:exByKey(k),key:k})).filter(x=>x.e);if(!q.length)return;
+ P={n:null,mode:kind==='miss'?'rev':'quick',q:shuf(q),i:0,hearts:0,ok:0,bad:0,t0:Date.now(),fb:false,total:q.length};
+ ov.hidden=false;document.body.style.overflow='hidden';showEx();
+}
+function hearts(){$('#xHearts').innerHTML=P&&P.mode==='les'?svg('heart')+P.hearts:'';}
+function bar(){$('#xBar').style.width=(P.total?P.ok/P.total*100:0)+'%'}
+function foot(html,cls){xf.className='pf '+(cls||'');xf.innerHTML=`<div class="in">${html}</div>`}
+function showTheory(){
+ const l=P.n.m.L[P.n.li];P.stage='theory';hearts();bar();
+ xb.innerHTML=`<div class="pin theory"><p class="kind">${esc(P.n.m.lv)} · Lección ${P.n.li+1} de ${P.n.m.L.length}</p><h3>${esc(l.t)}</h3>${l.h}</div>`;
+ xb.scrollTop=0;decorate(xb);
+ foot(P.theoryOnly?`<div class="fb"><b style="color:var(--ink)">Modo lectura</b><p class="mu">Para ganar XP, haz la práctica desde la ruta.</p></div><button class="btn3" data-p="close">Cerrar</button>`
+  :`<div class="fb"><b style="color:var(--ink)">${X[P.n.id].length} ejercicios te esperan</b><p class="mu">Lee con calma: la práctica usa lo que está aquí.</p></div><button class="btn3" data-p="start">Empezar práctica</button>`);
+}
+function showIntro(){
+ P.stage='intro';hearts();bar();
+ xb.innerHTML=`<div class="pin"><p class="kind">Simulador de turno</p><p class="qt">${esc(P.n.s.n)}</p><div class="ctx">${caseCtx(P.n.s)}</div><p class="mu">Vas a tomar ${P.total} decisiones. Necesitas 75% para superar el caso.</p></div>`;
+ foot(`<div class="fb"></div><button class="btn3" data-p="start">Atender el caso</button>`);
+}
+const KIND={c:'Elige la respuesta',tf:'Verdadero o falso',f:'Escribe la respuesta',t:'Escribe el comando',o:'Ordena',m:'Empareja'};
+function showEx(){
+ P.stage='ex';P.fb=false;P.ans=null;hearts();bar();
+ const {e}=P.q[P.i];let h=`<div class="pin"><p class="kind">${KIND[e.k]}${P.mode==='rev'?' · Corrige tu error':''}</p>`;
+ if(e.ctx)h+=`<div class="ctx">${e.ctx}</div>`;
+ h+=`<p class="qt">${esc(e.q)}</p>`;
+ if(e.k==='c'){P.ord=shuf(e.o.map((_,j)=>j));h+=`<div class="opts">${P.ord.map((j,n)=>`<button class="opt" data-a="${j}"><kbd>${n+1}</kbd><span>${esc(e.o[j])}</span></button>`).join('')}</div>`}
+ if(e.k==='tf')h+=`<div class="tf"><button class="opt big" data-a="1">Verdadero</button><button class="opt big" data-a="0">Falso</button></div>`;
+ if(e.k==='f')h+=`<input class="inp" id="xIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(e.ph||'Tu respuesta')}">`;
+ if(e.k==='t')h+=`<div class="term"><div class="tt"><i></i><i></i><i></i>&nbsp;${e.sh===FG?'Consola CLI · FortiGate':e.sh===LX?'Terminal SSH · Linux':'PowerShell · Windows'}</div><div class="tb2"><label><span>${esc(e.sh)}</span><input id="xIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Comando"></label><pre id="xOut"></pre></div></div>`;
+ if(e.k==='o'){P.bank=shuf(e.t.concat(e.d||[]));P.sel=[];h+=`<div class="slots ${e.v?'v':''}" id="xSlots"></div><div class="bank ${e.v?'v':''}" id="xBank"></div>`}
+ if(e.k==='m'){P.L=shuf(e.p.map((_,j)=>j));P.R=shuf(e.p.map((_,j)=>j));P.mdone=0;P.mmiss=0;P.pick=null;
+  h+=`<div class="mt"><div>${P.L.map(j=>`<button class="chip m" data-ml="${j}">${esc(e.p[j][0])}</button>`).join('')}</div><div>${P.R.map(j=>`<button class="chip m" data-mr="${j}">${esc(e.p[j][1])}</button>`).join('')}</div></div>`}
+ xb.innerHTML=h+'</div>';xb.scrollTop=0;
+ if(e.k==='o')drawOrder();
+ const inp=$('#xIn');if(inp){inp.addEventListener('input',()=>{P.ans=inp.value.trim()||null;checkBtn()});setTimeout(()=>inp.focus(),60)}
+ if(e.k==='m')foot(`<div class="fb"><p class="mu">Toca un elemento de cada columna para unirlos.</p></div>`);
+ else{foot(`<div class="fb"></div><button class="btn3" data-p="check" disabled>Comprobar</button>`)}
+}
+function drawOrder(){
+ const e=P.q[P.i].e;
+ $('#xSlots').innerHTML=P.sel.map((b,n)=>`<button class="chip ${e.v?'n':''}" data-os="${n}">${e.v?`<b>${n+1}</b>`:''}${esc(P.bank[b])}</button>`).join('');
+ $('#xBank').innerHTML=P.bank.map((t,b)=>`<button class="chip ${P.sel.includes(b)?'u':''}" data-ob="${b}">${esc(t)}</button>`).join('');
+ P.ans=P.sel.length?1:null;checkBtn();
+}
+function checkBtn(){const b=xf.querySelector('[data-p="check"]');if(b)b.disabled=P.ans==null}
+function grade(){
+ const it=P.q[P.i],e=it.e;let good=false,right='';
+ if(e.k==='c'){good=+P.ans===e.a;right=e.o[e.a];
+  xb.querySelectorAll('.opt').forEach(o=>{const j=+o.dataset.a;if(j===e.a)o.classList.add('r');else if(o.classList.contains('sel'))o.classList.add('w')})}
+ if(e.k==='tf'){good=(P.ans==='1')===e.a;right=e.a?'Verdadero':'Falso';
+  xb.querySelectorAll('.opt').forEach(o=>{const v=o.dataset.a==='1';if(v===e.a)o.classList.add('r');else if(o.classList.contains('sel'))o.classList.add('w')})}
+ if(e.k==='f'||e.k==='t'){good=e.a.some(a=>norm(a)===norm(P.ans));right=e.a[0];const inp=$('#xIn');inp.disabled=true;
+  if(e.k==='t'){$('#xOut').textContent=good?e.out:'"'+P.ans+'" no es el comando esperado.'}}
+ if(e.k==='o'){good=P.sel.map(b=>P.bank[b]).join('\u0001')===e.t.join('\u0001');right=e.t.join(e.v?'  →  ':' ')}
+ settle(good,right,e);
+}
+function settle(good,right,e){
+ const it=P.q[P.i];P.fb=true;st.tot++;
+ if(good){P.ok++;st.ok++;sGood();if(P.mode==='rev')st.miss=st.miss.filter(k=>k!==it.key)}
+ else{P.bad++;sBad();if(!st.miss.includes(it.key))st.miss.push(it.key);
+  if(P.mode==='les'){P.hearts--;P.q.push(it)}}
+ save();hearts();bar();
+ const ex=e.e?`<p>${esc(e.e)}</p>`:'';
+ foot(good?`<div class="fb"><b>${['¡Correcto!','¡Excelente!','¡Muy bien!','¡Así se hace!'][Math.floor(Math.random()*4)]}</b>${ex}</div><button class="btn3 ok" data-p="next">Continuar</button>`
+  :`<div class="fb"><b>Respuesta correcta:</b><p><b style="font-size:16px;color:var(--ink);display:inline">${esc(right)}</b></p>${ex}</div><button class="btn3 rd" data-p="next">Entendido</button>`,good?'good':'bad');
+ const nb=xf.querySelector('[data-p="next"]');if(nb)nb.focus({preventScroll:true});
+}
+function next(){
+ if(P.mode==='les'&&P.hearts<=0)return failScreen();
+ P.i++;if(P.i>=P.q.length)return finish();showEx();
+}
+function failScreen(){
+ P.stage='end';tone([[300,.2],[220,.35]]);
+ xb.innerHTML=`<div class="pin end"><h2 style="color:var(--rd)">Te quedaste sin vidas</h2><p class="mu">No pasa nada: relee la teoría y vuelve a intentarlo. Tus errores quedaron guardados en Repaso.</p></div>`;
+ foot(`<button class="btn3 gh" data-p="close">Salir</button><button class="btn3" data-p="retry">Reintentar la lección</button>`);
+}
+function finish(){
+ P.stage='end';const n=P.n,acc=Math.round(P.ok/Math.max(1,P.ok+P.bad)*100),secs=Math.round((Date.now()-P.t0)/1000);
+ let xp=0,ok=true,title='¡Lección completada!';
+ if(P.mode==='les'){xp=10+(P.bad===0?5:0);st.done[n.id]={acc,perf:P.bad===0};if(P.bad===0)title='¡Lección perfecta!'}
+ if(P.mode==='exam'){const sc=P.ok/P.total;ok=sc>=.8;xp=ok?20:5;title=ok?'¡Examen aprobado!':'Aún no apruebas';if(ok)st.done[n.id]={acc,perf:P.bad===0}}
+ if(P.mode==='case'){const sc=P.ok/P.total;ok=sc>=.75;xp=ok?15:5;title=ok?'¡Caso resuelto!':'Caso sin resolver';if(ok)st.done[n.id]={acc,perf:P.bad===0}}
+ if(P.mode==='rev'){xp=P.ok*2;title='¡Repaso terminado!'}
+ if(P.mode==='quick'){xp=P.ok;title='¡Práctica terminada!'}
+ addXp(xp);save();top();
+ if(ok){sWin();confetti()}else sBad();
+ const sub=P.mode==='exam'||P.mode==='case'?`${P.ok} de ${P.total} correctas · ${ok?'superado':'necesitas '+(P.mode==='exam'?'80%':'75%')}`:'';
+ xb.innerHTML=`<div class="pin end"><h2 style="${ok?'':'color:var(--rd)'}">${title}</h2><p class="mu">${sub}</p><div class="ek"><div style="border-color:var(--yl)"><small style="background:var(--yl)">XP</small><b>+${xp}</b></div><div style="border-color:var(--ok)"><small style="background:var(--ok)">Precisión</small><b>${acc}%</b></div><div style="border-color:var(--bl)"><small style="background:var(--bl)">Tiempo</small><b>${Math.floor(secs/60)}:${pad(secs%60)}</b></div></div><p class="mu">Meta diaria: ${Math.min(dayXp(),GOAL)} de ${GOAL} XP · Racha: ${streakNow()} ${streakNow()===1?'día':'días'}</p></div>`;
+ foot(ok?`<div class="fb"></div><button class="btn3" data-p="close">Continuar</button>`:`<button class="btn3 gh" data-p="close">Salir</button><button class="btn3" data-p="retry">Reintentar</button>`);
+}
+function closeP(){ov.hidden=true;document.body.style.overflow='';P=null;route()}
+let exitArm=0;
 
-function decorate(){
- document.querySelectorAll('article pre').forEach(p=>{if(p.parentNode.querySelector('.cp'))return;const b=document.createElement('button');b.className='cp';b.textContent='Copiar';b.type='button';b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(p.innerText);toast('Copiado')}catch(e){toast('No se pudo copiar')}});p.parentNode.appendChild(b)});
- const ip=$('#ipc');if(ip){const f=()=>{$('#ipo').innerHTML=subnet(ip.value)};ip.addEventListener('input',f);f()}
- const up=$('#upi');if(up){const f=()=>{$('#upo').innerHTML=uptime(up.value)};up.addEventListener('input',f);f()}
+/* ========= TEORÍA: COPIAR Y CALCULADORAS ========= */
+function decorate(root){
+ root.querySelectorAll('pre').forEach(p=>{if(!p.parentNode.classList.contains('cb')||p.parentNode.querySelector('.cp'))return;const b=document.createElement('button');b.className='cp';b.textContent='Copiar';b.type='button';b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(p.innerText);toast('Copiado')}catch(e){toast('No se pudo copiar')}});p.parentNode.appendChild(b)});
+ const ip=root.querySelector('#ipc');if(ip){const f=()=>{root.querySelector('#ipo').innerHTML=subnet(ip.value)};ip.addEventListener('input',f);f()}
+ const up=root.querySelector('#upi');if(up){const f=()=>{root.querySelector('#upo').innerHTML=uptime(up.value)};up.addEventListener('input',f);f()}
 }
 function subnet(v){
  const m=v.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
@@ -810,28 +1278,50 @@ function subnet(v){
 }
 function uptime(v){
  const a=parseFloat(String(v).replace(',','.'));if(!(a>0&&a<=100))return 'Escribe un valor entre 0 y 100';
- const d=1-a/100,mes=d*30.44*24*60,ano=d*365.25*24*60;
- const f=x=>x>=1440?(x/1440).toFixed(2)+' días':x>=60?(x/60).toFixed(1)+' h':x.toFixed(1)+' min';
- return `Caída máxima al mes:    <b>${f(mes)}</b>\nCaída máxima al año:    <b>${f(ano)}</b>\nCaída máxima a la semana: <b>${f(d*7*24*60)}</b>`;
+ const d=1-a/100,f=x=>x>=1440?(x/1440).toFixed(2)+' días':x>=60?(x/60).toFixed(1)+' h':x.toFixed(1)+' min';
+ return `Caída máxima al mes:      <b>${f(d*30.44*1440)}</b>\nCaída máxima al año:      <b>${f(d*365.25*1440)}</b>\nCaída máxima a la semana: <b>${f(d*7*1440)}</b>`;
 }
 
-function route(){
- const h=location.hash.slice(1)||'m0';header();
- const m=M.find(x=>x.id===h);
- if(m)modView(m);else if(h.startsWith('simulador'))simView(h.split('-')[1]);else if(h==='glosario')gloView();else modView(M[0]);
-}
-
+/* ========= EVENTOS ========= */
 document.addEventListener('click',e=>{
- const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
- const h=location.hash.slice(1)||'m0',m=M.find(x=>x.id===h);
- const l=e.target.closest('[data-les]');
- if(l&&m&&!l.disabled){st.cur[m.id]=Math.max(0,Math.min(m.L.length,+l.dataset.les));save();modView(m);$('main').scrollIntoView({block:'start'});return}
- const a=e.target.closest('[data-act]');if(!a)return;
- if(a.dataset.act==='done'&&m){const k=m.id+'-'+(st.cur[m.id]??0);st.l[k]=!st.l[k];save();header();modView(m);if(st.l[k])toast('Lección completada')}
- if(a.dataset.act==='grade'){if(m)grade(m.id,m.Q,st.q);else{const s=S.find(x=>x.id===a.dataset.id);if(s)grade(s.id,s.Q,st.s)}}
- if(a.dataset.act==='retry'){document.querySelectorAll('.q[data-i]').forEach(q=>{q.classList.remove('sh');q.querySelectorAll('input').forEach(i=>i.checked=false);q.querySelectorAll('label').forEach(lb=>lb.classList.remove('r','w'))})}
+ const T=e.target;
+ const tab=T.closest('[data-tab]');if(tab){location.hash=tab.dataset.tab;return}
+ const op=T.closest('[data-open]');if(op){openNode(op.dataset.open);return}
+ const th=T.closest('[data-theory]');if(th){openNode(th.dataset.theory,true);return}
+ const rv=T.closest('[data-rev]');if(rv&&!rv.disabled){openRev(rv.dataset.rev);return}
+ if(T.closest('#snd')){st.snd=st.snd?0:1;save();top();if(st.snd)sGood();return}
+ if(T.closest('#reset')){const b=T.closest('#reset');if(b.dataset.c){st=blank();save();route();toast('Progreso reiniciado')}else{b.dataset.c=1;b.textContent='Pulsa otra vez para confirmar';setTimeout(()=>{if(b.isConnected){b.textContent='Reiniciar progreso';delete b.dataset.c}},4000)}return}
+ const fc=T.closest('[data-fc]');if(fc){const a=fc.dataset.fc,list=fcOnlyNew?G.filter(g=>!st.cards[g[0]]):G,g=list[fcI];
+  if(a==='new'){fcOnlyNew=true;fcI=0}else if(a==='all'){fcOnlyNew=false;fcI=0}
+  else if(g){if(a==='yes'){st.cards[g[0]]=1;addXp(1);top();if(!fcOnlyNew)fcI++}else{delete st.cards[g[0]];fcI++}save()}
+  vTarjetas();return}
+ if(T.closest('#fc')){$('#fc').classList.toggle('f');return}
+ if(!P)return;
+ if(T.closest('#xClose')){if(P.stage==='end'||P.theoryOnly||Date.now()-exitArm<3000)closeP();else{exitArm=Date.now();toast('Pulsa la X otra vez para salir. Perderás el avance de esta lección.')}return}
+ const pb=T.closest('[data-p]');
+ if(pb){const a=pb.dataset.p;if(pb.disabled)return;
+  if(a==='start')showEx();if(a==='check')grade();if(a==='next')next();if(a==='close')closeP();
+  if(a==='retry'){const id=P.n.id;openNode(id)}return}
+ if(P.fb||P.stage!=='ex')return;
+ const ex=P.q[P.i].e;
+ const o=T.closest('.opt[data-a]');if(o){xb.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');P.ans=o.dataset.a;checkBtn();return}
+ const ob=T.closest('[data-ob]');if(ob&&!ob.classList.contains('u')){P.sel.push(+ob.dataset.ob);drawOrder();return}
+ const os=T.closest('[data-os]');if(os){P.sel.splice(+os.dataset.os,1);drawOrder();return}
+ const mc=T.closest('[data-ml],[data-mr]');if(mc&&!mc.classList.contains('d')){
+  const side=mc.dataset.ml!=null?'l':'r',v=+(mc.dataset.ml??mc.dataset.mr);
+  if(!P.pick||P.pick.side===side){xb.querySelectorAll('.chip.s').forEach(c=>c.classList.remove('s'));mc.classList.add('s');P.pick={side,v,el:mc};return}
+  const other=P.pick.el;other.classList.remove('s');
+  if(P.pick.v===v){mc.classList.add('d');other.classList.add('d');P.mdone++;tone([[700+P.mdone*80,.1]]);
+   if(P.mdone===ex.p.length)settle(P.mmiss<2,ex.p.map(x=>x[0]+' = '+x[1]).join(' · '),{e:P.mmiss?`Lo completaste con ${P.mmiss} ${P.mmiss===1?'error':'errores'}.`:'Emparejaste todo sin errores.'});}
+  else{P.mmiss++;sBad();[mc,other].forEach(c=>{c.classList.remove('x');void c.offsetWidth;c.classList.add('x')})}
+  P.pick=null;return}
 });
-$('#reset').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.c){st={l:{},q:{},s:{},cur:{}};save();route();b.textContent='Reiniciar progreso';delete b.dataset.c;toast('Progreso reiniciado')}else{b.dataset.c=1;b.textContent='Pulsa otra vez para confirmar';setTimeout(()=>{b.textContent='Reiniciar progreso';delete b.dataset.c},4000)}});
+document.addEventListener('keydown',e=>{
+ if(e.target.id==='fc'&&(e.key===' '||e.key==='Enter')){e.preventDefault();$('#fc').classList.toggle('f');return}
+ if(!P)return;
+ if(e.key==='Enter'){if(e.target.tagName==='BUTTON')return;const bs=xf.querySelectorAll('.btn3[data-p]:not([disabled])'),b=bs[bs.length-1];if(b){e.preventDefault();b.click()}return}
+ if(P.stage==='ex'&&!P.fb&&/^[1-9]$/.test(e.key)&&e.target.tagName!=='INPUT'){const o=xb.querySelectorAll('.opt')[+e.key-1];if(o)o.click()}
+});
 window.addEventListener('hashchange',route);
 route();
 }
