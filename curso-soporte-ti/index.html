@@ -193,7 +193,7 @@ pre .c{color:#7d8c99}
 </head>
 <body>
 <div class="bar"><div class="in">
- <div class="brand">Soporte TI N1<small>Ciberseguridad · de cero a experto</small></div>
+ <div class="brand">Soporte TI N1<small>Ciberseguridad · de N1 a experto</small></div>
  <div class="stat fl" title="Racha de días"><svg class="i" viewBox="0 0 24 24"><path d="M12 2c.6 3.6 5.5 6 5.5 11.2A5.5 5.5 0 0 1 6.5 13c0-2.6 1.5-4 2.3-6 .9 1.2 1.4 2.4 1.5 3.8C11.7 8.6 12.3 5.6 12 2z"/></svg><span id="sStreak">0</span></div>
  <div class="stat xp" title="Puntos de experiencia"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span id="sXp">0</span></div>
  <div class="goal" id="sGoal" title="Meta diaria" style="--p:0"><span id="sGoalT">0</span></div>
@@ -215,7 +215,7 @@ pre .c{color:#7d8c99}
 <div class="tst" id="tst"></div>
 <script>
 {
-const M=[
+const OLDM=[
 {id:'m0',n:'Fundamentos',lv:'Nivel 0 · Desde cero',t:'Fundamentos de computación, redes y seguridad',g:'Entender cómo funcionan un computador, una red y los ataques más comunes. Sin esto, nada de lo que sigue tiene sentido.',L:[
 {t:'Cómo funciona un computador',h:`
 <p>Un computador tiene <b>hardware</b> (las piezas físicas) y <b>software</b> (los programas). Entre ambos está el <b>sistema operativo</b> (Windows, Linux, macOS), que reparte la memoria, el procesador y el disco entre los programas.</p>
@@ -1008,8 +1008,553 @@ const X={
 {k:'tf',q:'Windows Server tiene una versión de evaluación gratuita de 180 días.',a:true},
 {k:'c',q:'Para practicar el diagnóstico de fase 2 de IPsec…',o:['Rompe a propósito los selectores en tu laboratorio','Pruébalo en producción','No se puede practicar','Solo lee la teoría'],a:0}]
 };
-/* casos al final de los módulos de redes y seguridad */
-const CASEAT={m3:['s1','s3'],m4:['s2','s4']};
+
+
+/* ========= TEMARIO ORIENTADO AL ROL (v3) ========= */
+const OL=id=>{const [m,i]=id.split('-');const mm=OLDM.find(x=>x.id===m);return Object.assign({},mm.L[+i],{x:id})};
+const OQ=(id,idx)=>{const mm=OLDM.find(x=>x.id===id);return idx.map(i=>mm.Q[i])};
+
+/* ---- Lecciones nuevas ---- */
+const NL={
+A0:{t:'La mente del analista y quién nos ataca',h:`
+<p>Un analista N1 de ciberseguridad no es "soporte con antivirus": es la <b>primera línea de detección</b>. Lo que tú notes en los primeros 15 minutos decide si un ataque se queda en un equipo o termina en toda la empresa cifrada.</p>
+<h4>Tres preguntas que te haces ante todo</h4>
+<ol><li><b>¿Qué está pasando realmente?</b> No lo que dice el título de la alerta: lo que dicen los datos.</li><li><b>¿Qué tan lejos llegó?</b> Un equipo, una cuenta, una sede.</li><li><b>¿Qué hago ahora y a quién aviso?</b> Runbook, contención autorizada, escalamiento.</li></ol>
+<h4>Quién ataca y qué busca</h4>
+<div class="tw"><table><tr><th>Actor</th><th>Objetivo</th><th>Cómo se ve en tu operación</th></tr>
+<tr><td>Cibercriminales (ransomware)</td><td>Dinero: cifrar y extorsionar</td><td>Phishing, accesos VPN robados, explotación de firewalls sin parche, luego movimiento lateral</td></tr>
+<tr><td>Brokers de acceso inicial</td><td>Vender accesos a otros grupos</td><td>Logins VPN raros, cuentas válidas usadas fuera de horario</td></tr>
+<tr><td>Fraude BEC</td><td>Desviar pagos</td><td>Buzón comprometido, reglas de reenvío ocultas, correos de "cambio de cuenta bancaria"</td></tr>
+<tr><td>Hacktivistas</td><td>Ruido, desfiguración, DDoS</td><td>Picos en el WAF, ataques al sitio web</td></tr>
+<tr><td>Grupos avanzados (APT)</td><td>Espionaje, persistencia larga</td><td>Muy poco ruido: herramientas legítimas del sistema, tráfico que parece normal</td></tr>
+<tr><td>Insider</td><td>Robo o sabotaje desde dentro</td><td>Descargas masivas, uso de USB, accesos fuera de su función</td></tr></table></div>
+<div class="box pr"><b>En la práctica</b><p>La mayoría de los ataques que verás no son sofisticados: son <b>credenciales robadas, phishing y equipos sin parchear</b>. Si dominas esos tres, ya detienes la mayor parte.</p></div>`},
+A1:{t:'Cyber Kill Chain: las etapas de un ataque',h:`
+<p>Todo ataque serio sigue etapas. Si lo detectas en una etapa temprana, el daño es mínimo. Tu trabajo es <b>romper la cadena lo antes posible</b>.</p>
+<div class="tw"><table><tr><th>Etapa</th><th>Qué hace el atacante</th><th>Qué lo detecta o frena en tu operación</th></tr>
+<tr><td>1. Reconocimiento</td><td>Escanea IP públicas, busca correos de empleados, versiones de VPN</td><td>IPS del FortiGate (escaneos), geobloqueo, WAF</td></tr>
+<tr><td>2. Preparación</td><td>Arma el malware o la página falsa</td><td>(fuera de tu red) inteligencia de amenazas</td></tr>
+<tr><td>3. Entrega</td><td>Envía el phishing o ataca el servicio expuesto</td><td>Antispam, filtro web, WAF, IPS</td></tr>
+<tr><td>4. Explotación</td><td>El usuario abre el adjunto o se explota la vulnerabilidad</td><td>GravityZone: anti-exploit, HyperDetect, parches</td></tr>
+<tr><td>5. Instalación</td><td>Deja persistencia: servicios, tareas programadas</td><td>EDR de GravityZone, eventos 4697/7045/4698</td></tr>
+<tr><td>6. Comando y control (C2)</td><td>El equipo infectado "llama a casa"</td><td>Filtro DNS y botnet del FortiGate, tráfico periódico raro</td></tr>
+<tr><td>7. Acciones sobre el objetivo</td><td>Movimiento lateral, robo de datos, cifrado</td><td>EDR, eventos de AD, volumen de salida anómalo, Ransomware Mitigation</td></tr></table></div>
+<div class="box ex"><b>Ejercicio mental</b><p>Por cada alerta que veas esta semana, pregúntate: ¿en qué etapa de la cadena está? Cuanto más abajo de la tabla, más urgente.</p></div>`},
+A2:{t:'MITRE ATT&CK: el idioma común',h:`
+<p><b>MITRE ATT&amp;CK</b> es un catálogo público de las técnicas reales que usan los atacantes, organizado en <b>tácticas</b> (el objetivo: "acceso inicial", "persistencia"…) y <b>técnicas</b> (el cómo, con un código como T1566).</p>
+<p>GravityZone, FortiAnalyzer y casi todos los SIEM etiquetan sus detecciones con estos códigos. Saber leerlos te dice de inmediato qué tan grave es una alerta.</p>
+<div class="tw"><table><tr><th>Táctica</th><th>Técnica frecuente</th><th>Código</th></tr>
+<tr><td>Acceso inicial</td><td>Phishing</td><td>T1566</td></tr>
+<tr><td>Acceso inicial</td><td>Explotar una aplicación expuesta (VPN, web)</td><td>T1190</td></tr>
+<tr><td>Acceso inicial / persistencia</td><td>Cuentas válidas robadas</td><td>T1078</td></tr>
+<tr><td>Ejecución</td><td>PowerShell</td><td>T1059.001</td></tr>
+<tr><td>Persistencia</td><td>Tarea programada</td><td>T1053.005</td></tr>
+<tr><td>Acceso a credenciales</td><td>Fuerza bruta / password spraying</td><td>T1110 / T1110.003</td></tr>
+<tr><td>Acceso a credenciales</td><td>Volcado de memoria de LSASS (Mimikatz)</td><td>T1003.001</td></tr>
+<tr><td>Movimiento lateral</td><td>RDP / recursos compartidos de administración</td><td>T1021.001 / T1021.002</td></tr>
+<tr><td>Comando y control</td><td>Protocolo de aplicación (HTTPS, DNS)</td><td>T1071</td></tr>
+<tr><td>Exfiltración</td><td>Subir datos a un servicio web</td><td>T1567</td></tr>
+<tr><td>Impacto</td><td>Cifrar datos (ransomware)</td><td>T1486</td></tr>
+<tr><td>Impacto</td><td>Borrar copias de sombra</td><td>T1490</td></tr></table></div>
+<div class="box pr"><b>En la práctica</b><p>Una alerta con T1003 (robo de credenciales) o T1490 (borrado de copias) es casi siempre señal de un ataque humano en curso: escálala como prioridad máxima.</p></div>
+<p>Consulta la matriz completa en <a href="https://attack.mitre.org">attack.mitre.org</a> (en inglés).</p>`},
+A3:{t:'IOC, IOA y la pirámide del dolor',h:`
+<ul><li><b>IOC (indicador de compromiso):</b> evidencia de que algo malo <i>ya pasó</i>: un hash de malware, una IP de C2, un dominio malicioso.</li>
+<li><b>IOA (indicador de ataque):</b> un <i>comportamiento</i> sospechoso mientras ocurre: Word lanzando PowerShell, un proceso leyendo la memoria de LSASS, borrado de copias de sombra.</li></ul>
+<h4>La pirámide del dolor</h4>
+<p>Cuanto más arriba bloqueas, más le cuesta al atacante cambiar.</p>
+<div class="tw"><table><tr><th>Nivel</th><th>Ejemplo</th><th>Dificultad para el atacante de cambiarlo</th></tr>
+<tr><td>TTP (comportamiento)</td><td>Usa PsExec para moverse</td><td>Muy alta: tiene que cambiar su forma de trabajar</td></tr>
+<tr><td>Herramientas</td><td>Mimikatz, Cobalt Strike</td><td>Alta</td></tr>
+<tr><td>Artefactos</td><td>Nombre de tarea programada, user-agent</td><td>Media</td></tr>
+<tr><td>Dominios</td><td>update-office365.xyz</td><td>Baja</td></tr>
+<tr><td>Direcciones IP</td><td>45.x.x.x</td><td>Muy baja</td></tr>
+<tr><td>Hashes</td><td>SHA-256 del archivo</td><td>Trivial: cambia un byte y cambia el hash</td></tr></table></div>
+<div class="box pr"><b>En la práctica</b><p>Bloquear un hash o una IP está bien como contención inmediata, pero la defensa real son los módulos de <b>comportamiento</b>: Advanced Threat Control y EDR en GravityZone, IPS en FortiGate.</p></div>`},
+A4:{t:'Superficie de ataque y defensa en profundidad',h:`
+<p>La <b>superficie de ataque</b> es todo lo que un atacante puede tocar: IP públicas, VPN, portales web, correos de los empleados, equipos sin agente, cuentas sin MFA.</p>
+<h4>Tu mapa de defensa</h4>
+<div class="tw"><table><tr><th>Capa</th><th>Herramienta</th><th>Qué frena</th></tr>
+<tr><td>Perímetro</td><td>FortiGate (políticas, IPS, geo-IP)</td><td>Escaneos, exploits, accesos no autorizados</td></tr>
+<tr><td>Acceso remoto</td><td>FortiClient VPN + MFA</td><td>Uso de contraseñas robadas</td></tr>
+<tr><td>Navegación</td><td>Filtro web y DNS del FortiGate</td><td>Phishing, malware, C2</td></tr>
+<tr><td>Aplicaciones web</td><td>WAF</td><td>Inyección SQL, XSS, bots</td></tr>
+<tr><td>Correo</td><td>Antispam, SPF/DKIM/DMARC</td><td>Phishing, suplantación</td></tr>
+<tr><td>Endpoint</td><td>Bitdefender GravityZone</td><td>Malware, ransomware, exploits, movimiento lateral</td></tr>
+<tr><td>Identidad</td><td>Active Directory, MFA</td><td>Abuso de cuentas</td></tr>
+<tr><td>Personas</td><td>Concienciación</td><td>Que hagan clic</td></tr></table></div>
+<h4>Cómo reduces la superficie como N1</h4>
+<ul><li>Reportas equipos <b>sin agente</b> o desconectados de GravityZone.</li><li>Reportas firmas o firmware <b>desactualizados</b>.</li>
+<li>Señalas servicios expuestos que nadie recuerda haber publicado.</li><li>Detectas cuentas sin MFA o de personas que ya no trabajan.</li></ul>`},
+C8:{t:'Tráfico anómalo: qué buscar',h:`
+<p>El tráfico malicioso casi nunca dice "soy malicioso". Se reconoce por <b>patrones</b> que no encajan con lo normal.</p>
+<div class="tw"><table><tr><th>Patrón</th><th>Qué puede ser</th><th>Dónde lo ves</th></tr>
+<tr><td>Una IP prueba cientos de puertos en segundos</td><td>Escaneo de puertos (reconocimiento)</td><td>IPS / Forward Traffic del FortiGate</td></tr>
+<tr><td>Conexiones a la misma IP cada 60 s exactos</td><td>Beaconing de C2</td><td>FortiAnalyzer, logs de tráfico</td></tr>
+<tr><td>Muchas consultas DNS a subdominios largos y aleatorios</td><td>Túnel DNS o malware con DGA</td><td>Filtro DNS, logs DNS</td></tr>
+<tr><td>Un equipo sube gigas fuera de horario</td><td>Exfiltración</td><td>Ancho de banda por IP, FortiView</td></tr>
+<tr><td>Logins VPN desde países donde no hay empleados</td><td>Credenciales robadas</td><td>VPN Events, geo-IP</td></tr>
+<tr><td>Un PC de usuario conecta por SMB (445) o RDP (3389) a muchos equipos</td><td>Movimiento lateral</td><td>Tráfico este-oeste, EDR</td></tr>
+<tr><td>Herramientas de acceso remoto no aprobadas (AnyDesk, TeamViewer)</td><td>Acceso del atacante o fraude de soporte</td><td>Application Control</td></tr></table></div>
+<div class="box wa"><b>Cuidado</b><p>"Normal" depende de cada empresa. Aprende la línea base: qué volúmenes, horarios y destinos son habituales en tu operación. Sin línea base no hay anomalía.</p></div>`},
+D0:{t:'Phishing y fraude BEC',h:`
+<p>El phishing es la puerta de entrada número uno. Tiene variantes que debes reconocer:</p>
+<ul><li><b>Robo de credenciales:</b> enlace a un login falso de Microsoft 365, del banco o de la VPN.</li><li><b>Adjunto malicioso:</b> ISO, ZIP con contraseña, HTML, documentos con macros, accesos directos .LNK.</li>
+<li><b>BEC (Business Email Compromise):</b> sin malware; alguien se hace pasar por un proveedor o un gerente para desviar un pago.</li><li><b>Callback / vishing:</b> te piden llamar a un "soporte" que instala una herramienta de acceso remoto.</li>
+<li><b>Ataques de fatiga de MFA:</b> el atacante ya tiene la contraseña y envía notificaciones push hasta que el usuario acepta (T1621).</li></ul>
+<h4>Cómo se ve en tus herramientas</h4>
+<ul><li>Antispam: muchos destinatarios internos del mismo remitente o asunto.</li><li>FortiGate: visitas a dominios recién registrados (categoría <i>Newly Registered Domains</i>).</li>
+<li>GravityZone: Outlook o el navegador lanzando procesos raros, archivos .iso o .lnk ejecutándose desde Descargas.</li><li>Identidad: inicio de sesión exitoso desde otro país minutos después del clic.</li></ul>
+<h4>Prevención</h4>
+<ul><li>DMARC en <i>quarantine</i> o <i>reject</i>; etiquetar correos externos.</li><li>Filtro web bloqueando phishing y dominios nuevos.</li><li>MFA resistente (número coincidente, FIDO2) en vez de "aprobar o rechazar".</li>
+<li>GravityZone con Content Control (antiphishing) y bloqueo de ejecución desde carpetas temporales.</li><li>Botón de "reportar phishing" para los usuarios.</li></ul>`},
+D1:{t:'Ransomware: anatomía de un ataque',h:`
+<p>Hoy el ransomware es una operación humana que dura días o semanas. El cifrado es <b>el último paso</b>; todo lo anterior es tu oportunidad de detenerlo.</p>
+<ol><li><b>Acceso inicial:</b> phishing, VPN sin MFA o firewall sin parchear.</li><li><b>Reconocimiento interno:</b> <code>net group "Domain Admins" /domain</code>, escáneres de red (Advanced IP Scanner, nmap), AdFind.</li>
+<li><b>Robo de credenciales:</b> volcado de LSASS con Mimikatz o herramientas similares.</li><li><b>Movimiento lateral:</b> RDP, PsExec, WMI hacia servidores.</li>
+<li><b>Desactivar defensas:</b> intentan desinstalar o matar el antivirus, a veces con drivers vulnerables (BYOVD).</li><li><b>Exfiltración:</b> suben datos con rclone, MEGA o FTP para la doble extorsión.</li>
+<li><b>Impacto:</b> borran copias de sombra (<code>vssadmin delete shadows /all /quiet</code>), detienen servicios de backup y cifran.</li></ol>
+<div class="box wa"><b>Señales de alarma máxima</b><p>Borrado de copias de sombra, intentos de desinstalar el agente de GravityZone, herramientas de escaneo de red en un equipo de usuario, rclone o MEGA, cuentas de administrador usadas a las 3 a.m. Cualquiera de estas es P1.</p></div>
+<h4>Prevención con tus herramientas</h4>
+<ul><li>GravityZone: Ransomware Mitigation, Advanced Threat Control, contraseña de desinstalación, EDR.</li><li>FortiGate: parches al día, VPN con MFA, IPS, application control bloqueando herramientas de transferencia no aprobadas.</li>
+<li>Backups inmutables o desconectados, probados.</li><li>Cuentas de administrador separadas, sin uso diario.</li></ul>`},
+D2:{t:'Ataques a credenciales',h:`
+<div class="tw"><table><tr><th>Técnica</th><th>Cómo funciona</th><th>Firma típica</th></tr>
+<tr><td>Fuerza bruta</td><td>Muchas contraseñas contra una cuenta</td><td>Muchos 4625 en una cuenta, luego bloqueo 4740</td></tr>
+<tr><td>Password spraying</td><td>Una o dos contraseñas comunes contra muchas cuentas, lento para no bloquear</td><td>Pocos fallos por cuenta pero en muchas cuentas, desde la misma IP</td></tr>
+<tr><td>Credential stuffing</td><td>Usuario y contraseña filtrados de otro sitio</td><td>Logins correctos desde IP o países nuevos</td></tr>
+<tr><td>Fatiga de MFA</td><td>Bombardeo de notificaciones push</td><td>Muchas solicitudes MFA rechazadas y luego una aprobada</td></tr>
+<tr><td>Robo de sesión / token</td><td>Phishing con proxy (AiTM) que roba la cookie</td><td>Sesión válida desde otra IP sin nuevo MFA</td></tr></table></div>
+<h4>Dónde mirar</h4>
+<ul><li><b>FortiGate:</b> Log &amp; Report › Events › VPN Events: fallos de login SSL VPN o IPsec por IP de origen.</li><li><b>Active Directory:</b> eventos 4625 (con código de estado) y 4740.</li>
+<li><b>Microsoft 365 / Entra ID:</b> registros de inicio de sesión con ubicación y resultado de MFA.</li></ul>
+<h4>Códigos de 4625 que debes reconocer</h4>
+<div class="tw"><table><tr><th>Código</th><th>Significado</th></tr><tr><td>0xC000006A</td><td>Contraseña incorrecta (el usuario existe)</td></tr>
+<tr><td>0xC0000064</td><td>El usuario no existe (alguien adivina nombres)</td></tr><tr><td>0xC0000234</td><td>Cuenta bloqueada</td></tr><tr><td>0xC0000072</td><td>Cuenta deshabilitada</td></tr></table></div>
+<div class="box pr"><b>Prevención</b><p>MFA en VPN y correo, bloqueo por geo-IP en la VPN, política de bloqueo de cuentas razonable, contraseñas largas, y deshabilitar cuentas de ex empleados el mismo día.</p></div>`},
+D3:{t:'Explotación de servicios expuestos',h:`
+<p>Los equipos perimetrales (firewalls, VPN, correo, portales web) son objetivos prioritarios porque están en internet. Cuando sale una vulnerabilidad crítica, los atacantes la explotan masivamente en días u horas.</p>
+<h4>Ejemplos reales en el ecosistema Fortinet</h4>
+<p>Fortinet ha publicado vulnerabilidades críticas de SSL VPN y de la interfaz de administración que fueron explotadas activamente, por ejemplo <b>CVE-2018-13379</b> (lectura de credenciales de SSL VPN), <b>CVE-2022-42475</b> y <b>CVE-2023-27997</b> (ejecución de código en SSL VPN) y <b>CVE-2024-21762</b>. La lección: <b>un firewall sin parchear es una puerta abierta</b>, aunque las reglas estén perfectas.</p>
+<h4>Qué vigilas como N1</h4>
+<ul><li>Avisos de <b>Fortinet PSIRT</b> (fortiguard.com/psirt) y el catálogo <b>CISA KEV</b> de vulnerabilidades explotadas.</li><li>La versión de FortiOS: <code>get system status</code>.</li>
+<li>Que las firmas de IPS y antivirus estén al día: <code>diagnose autoupdate versions</code>.</li><li>Accesos de administración inusuales, nuevos administradores o cambios de configuración no planificados.</li></ul>
+<div class="box wa"><b>Cuidado</b><p>Si sale una vulnerabilidad crítica explotada que afecta tu versión, no esperes al ciclo normal: informa a N2 de inmediato con el aviso del fabricante y la versión instalada.</p></div>`},
+D4:{t:'Movimiento lateral y escalada de privilegios',h:`
+<p>Tras entrar en un equipo, el atacante busca credenciales de más valor y salta a otros equipos hasta llegar a los servidores y al controlador de dominio.</p>
+<div class="tw"><table><tr><th>Técnica</th><th>Herramienta típica</th><th>Rastro</th></tr>
+<tr><td>Volcar credenciales de memoria</td><td>Mimikatz, procdump sobre lsass.exe</td><td>Alerta EDR de acceso a LSASS</td></tr>
+<tr><td>Ejecutar en otro equipo</td><td>PsExec, WMI, WinRM</td><td>Servicio nuevo (7045 / 4697), logon tipo 3 desde un PC de usuario</td></tr>
+<tr><td>Escritorio remoto</td><td>RDP</td><td>Logon tipo 10 (4624), conexiones 3389 entre equipos de usuario</td></tr>
+<tr><td>Usar herramientas del sistema (LOLBins)</td><td>powershell, certutil, rundll32, mshta</td><td>Procesos legítimos con argumentos raros, por ejemplo <code>certutil -urlcache -f http://…</code></td></tr>
+<tr><td>Escalar a administrador del dominio</td><td>Kerberoasting, abuso de grupos</td><td>4769 con cifrado RC4 en masa, 4728/4732 a grupos privilegiados</td></tr></table></div>
+<h4>Prevención</h4>
+<ul><li>LAPS: contraseña de administrador local distinta en cada equipo.</li><li>Bloquear RDP y SMB entre equipos de usuario (firewall de GravityZone o de Windows).</li>
+<li>Credential Guard y protección de LSASS (RunAsPPL) en Windows.</li><li>Cuentas privilegiadas separadas y solo en equipos de administración.</li></ul>`},
+D5:{t:'Comando y control y exfiltración',h:`
+<p>Un equipo infectado necesita comunicarse con el atacante (<b>C2</b>) para recibir órdenes y sacar datos. Ese tráfico es una de las mejores oportunidades de detección, porque <b>pasa por tu FortiGate</b>.</p>
+<ul><li><b>Beaconing:</b> conexiones periódicas, del mismo tamaño, al mismo destino.</li><li><b>Dominios nuevos o de mala reputación:</b> registrados hace pocos días.</li>
+<li><b>DNS tunneling:</b> datos escondidos en subdominios largos y aleatorios.</li><li><b>Servicios legítimos abusados:</b> Telegram, Discord, Pastebin, almacenamiento en la nube.</li></ul>
+<h4>Cómo lo cortas</h4>
+<ul><li>FortiGate: <b>DNS Filter</b> con bloqueo de dominios de botnet C&amp;C, <b>IPS</b> con escaneo de conexiones salientes a sitios de botnet, filtro web bloqueando <i>Malicious Websites</i> y <i>Newly Observed Domains</i>.</li>
+<li>Application Control para bloquear proxies, Tor y transferencias no aprobadas.</li><li>Alerta por volumen de subida anómalo por IP.</li><li>GravityZone: Network Attack Defense y el EDR correlacionando proceso y conexión.</li></ul>
+<div class="box pr"><b>En la práctica</b><p>Una detección "Botnet C&amp;C" en el FortiGate apunta a un equipo concreto ya infectado. No basta con bloquear: abre incidente, identifica el equipo por IP y revísalo en GravityZone.</p></div>`},
+E2:{t:'Perfiles de seguridad bien configurados',h:`
+<p>Un FortiGate solo con reglas "permitir" es un router caro. El valor está en los <b>perfiles de seguridad</b> aplicados en cada política. Revisa que estén así:</p>
+<div class="tw"><table><tr><th>Perfil</th><th>Configuración recomendada</th></tr>
+<tr><td>IPS</td><td>En políticas de entrada y de salida a internet. Bloquear severidad crítica y alta. Activar el escaneo de conexiones salientes a sitios de botnet.</td></tr>
+<tr><td>Antivirus</td><td>Activo en web, correo y FTP. Prevención de brotes (outbreak prevention) y, si hay licencia, envío a FortiSandbox.</td></tr>
+<tr><td>Web Filter</td><td>Bloquear Malicious Websites, Phishing, Spam URLs, Newly Observed y Newly Registered Domains.</td></tr>
+<tr><td>DNS Filter</td><td>Bloquear dominios de botnet C&amp;C y categorías maliciosas. Muy eficaz y con poco costo de rendimiento.</td></tr>
+<tr><td>Application Control</td><td>Bloquear P2P, proxies, Tor y herramientas de acceso remoto no aprobadas.</td></tr>
+<tr><td>Inspección SSL/SSH</td><td>Sin inspección profunda, el antivirus y el IPS no ven dentro de HTTPS. Inspección profunda donde se pueda, con excepciones para banca y salud.</td></tr></table></div>
+<div class="cb"><pre><span class="c"># ¿Qué perfiles tiene la política 11?</span>
+show firewall policy 11
+<span class="c"># Versión de firmas FortiGuard (IPS, AV, filtro web)</span>
+diagnose autoupdate versions
+<span class="c"># Estado de la conexión con FortiGuard</span>
+diagnose debug rating</pre></div>
+<div class="box wa"><b>Cuidado</b><p>Una política sin perfiles, o con el IPS en modo solo monitoreo, es una oportunidad de mejora que debes reportar. Tú la detectas; N2 la cambia.</p></div>`},
+E3:{t:'Hardening del propio FortiGate',h:`
+<p>El firewall también es un objetivo. Esta lista de control sale de las guías de buenas prácticas de Fortinet; úsala para revisar y proponer mejoras:</p>
+<ul><li><b>Sin administración desde internet:</b> HTTPS, SSH y ping de administración apagados en las interfaces WAN.</li>
+<li><b>Hosts de confianza</b> (trusted hosts) en cada administrador: solo desde la red de gestión.</li>
+<li><b>MFA</b> para administradores (FortiToken) y cuentas nominales, nada de un "admin" compartido.</li>
+<li><b>Bloqueo por intentos fallidos</b> y cierre de sesión por inactividad.</li><li><b>Firmware al día</b>, siguiendo la ruta de actualización oficial.</li>
+<li><b>SSL VPN apagada</b> si no se usa; si se usa, con MFA y geo-IP restringido.</li><li><b>Políticas local-in</b> para limitar quién llega a la VPN y a la gestión.</li>
+<li><b>Logs</b> enviados a FortiAnalyzer o al SIEM, hora sincronizada por NTP y backups de configuración.</li></ul>
+<div class="cb"><pre><span class="c"># Revisar (no cambiar) la configuración de acceso</span>
+show system admin
+show system global | grep -i admin
+show system interface wan1 | grep allowaccess
+<span class="c"># Ejemplo de configuración endurecida (la aplica N2)</span>
+config system global
+    set admintimeout 10
+    set admin-lockout-threshold 3
+    set admin-lockout-duration 300
+end</pre></div>
+<div class="box pr"><b>En la práctica</b><p>Si en <code>allowaccess</code> de la WAN ves <code>https</code> o <code>ssh</code>, la administración está expuesta a internet: es un hallazgo importante para reportar.</p></div>`},
+E4:{t:'Eventos del FortiGate que debes vigilar',h:`
+<div class="tw"><table><tr><th>Evento</th><th>Dónde</th><th>Por qué importa</th></tr>
+<tr><td>Fallos de login de administrador</td><td>Events › System</td><td>Ataque contra la gestión del firewall</td></tr>
+<tr><td>Nuevo administrador o cambio de configuración fuera de una ventana de cambio</td><td>Events › System</td><td>Posible compromiso del firewall</td></tr>
+<tr><td>Muchos fallos de login VPN desde una IP</td><td>Events › VPN</td><td>Fuerza bruta o spraying</td></tr>
+<tr><td>Login VPN correcto desde un país inusual</td><td>Events › VPN + geo-IP</td><td>Credenciales robadas</td></tr>
+<tr><td>Detección IPS crítica hacia un servidor</td><td>Security Events › Intrusion Prevention</td><td>Explotación en curso</td></tr>
+<tr><td>Botnet C&amp;C</td><td>Security Events › IPS / DNS Filter</td><td>Equipo interno infectado</td></tr>
+<tr><td>Caída de túnel, enlace SD-WAN o HA</td><td>Events › VPN / SD-WAN / HA</td><td>Disponibilidad</td></tr>
+<tr><td>Licencia o FortiGuard vencidos</td><td>Dashboard, System › FortiGuard</td><td>Firmas sin actualizar</td></tr></table></div>
+<h4>Automatización (Security Fabric › Automation)</h4>
+<p>Los <b>automation stitches</b> unen un disparador (por ejemplo, "host comprometido" reportado por FortiAnalyzer o un evento de login fallido de administrador) con acciones (correo, notificación, cuarentena del equipo, bloqueo de IP). Pregunta cuáles existen en tu operación: te dicen qué alertas llegan solas.</p>
+<div class="box pr"><b>En la práctica</b><p>En FortiAnalyzer, <b>FortiView › Threats</b> y <b>Compromised Hosts</b> (con licencia de IOC) te dan en una pantalla los equipos internos que más amenazas generan. Es un buen punto de partida para cada ronda de monitoreo.</p></div>`},
+E5:{t:'VPN segura: lo que los atacantes buscan',h:`
+<p>La VPN es la puerta más atacada de la empresa. Una VPN segura tiene:</p>
+<ul><li><b>MFA obligatorio</b> (FortiToken, o un proveedor externo vía RADIUS o SAML).</li><li><b>Grupos específicos:</b> solo quien necesita VPN la tiene, y cada grupo solo llega a lo que necesita.</li>
+<li><b>Geo-IP:</b> solo países donde realmente trabajan los empleados.</li><li><b>Firmware al día:</b> las vulnerabilidades de SSL VPN han sido de las más explotadas.</li>
+<li><b>Verificación del equipo</b> (posture check con FortiClient EMS): solo equipos corporativos con antivirus activo.</li><li><b>Sin túnel dividido</b> (split tunnel) donde la política lo exija, para que el tráfico pase por la inspección.</li></ul>
+<h4>Cómo investigar un login sospechoso</h4>
+<div class="cb"><pre><span class="c"># Usuarios conectados ahora por SSL VPN, con IP de origen</span>
+get vpn ssl monitor
+<span class="c"># Gateways IPsec de acceso remoto (dial-up) y sus clientes</span>
+diagnose vpn ike gateway list</pre></div>
+<ol><li>¿El usuario confirma que es él? Contacta por un canal distinto al correo.</li><li>¿La IP es de su país y proveedor habitual? Revisa en AbuseIPDB.</li>
+<li>¿Hubo fallos previos o solicitudes MFA rechazadas?</li><li>Si no lo reconoce: es un incidente. Escala para cortar la sesión, bloquear la cuenta y restablecer credenciales.</li></ol>`},
+F2:{t:'Los módulos de GravityZone y qué hace cada uno',h:`
+<p>El agente BEST no es "un antivirus": es un conjunto de módulos. Conocerlos te dice qué te protege y qué significa cada alerta.</p>
+<div class="tw"><table><tr><th>Módulo</th><th>Qué hace</th><th>Etapa del ataque</th></tr>
+<tr><td>Antimalware (acceso, ejecución, demanda)</td><td>Firmas, heurística y aprendizaje automático sobre archivos</td><td>Entrega, instalación</td></tr>
+<tr><td>HyperDetect</td><td>Aprendizaje automático ajustable, antes de la ejecución</td><td>Explotación</td></tr>
+<tr><td>Advanced Threat Control (ATC)</td><td>Vigila el comportamiento de los procesos en ejecución</td><td>Instalación, acciones</td></tr>
+<tr><td>Anti-exploit avanzado</td><td>Detecta técnicas de explotación en navegadores, Office, lectores PDF</td><td>Explotación</td></tr>
+<tr><td>Network Attack Defense</td><td>Detecta ataques de red: fuerza bruta, exploits de red, movimiento lateral</td><td>Explotación, movimiento lateral</td></tr>
+<tr><td>Firewall</td><td>Firewall del equipo administrado por política</td><td>Movimiento lateral</td></tr>
+<tr><td>Content Control</td><td>Análisis de tráfico web, antiphishing, control de aplicaciones</td><td>Entrega, C2</td></tr>
+<tr><td>Device Control</td><td>Controla USB y otros dispositivos</td><td>Entrega, exfiltración</td></tr>
+<tr><td>Ransomware Mitigation</td><td>Detecta cifrado masivo y recupera archivos</td><td>Impacto</td></tr>
+<tr><td>Sandbox Analyzer</td><td>Detona archivos sospechosos en la nube</td><td>Entrega</td></tr>
+<tr><td>EDR / XDR</td><td>Telemetría, incidentes correlacionados, respuesta</td><td>Todas</td></tr>
+<tr><td>Risk Management y Patch Management</td><td>Configuraciones débiles, vulnerabilidades, parches</td><td>Antes del ataque</td></tr></table></div>
+<p class="sub">Varios módulos dependen de la licencia contratada. Revisa en Licencias o en las políticas cuáles tienes activos.</p>`},
+F3:{t:'Políticas sólidas y hardening del agente',h:`
+<p>Una política débil anula la herramienta. Revisa estos puntos y reporta las desviaciones a N2:</p>
+<ul><li><b>Contraseña de desinstalación</b> definida: impide que un atacante, o un usuario, quite el agente.</li><li><b>Protección contra manipulación</b> (antitamper) activa, incluido el bloqueo de drivers vulnerables cuando esté disponible.</li>
+<li><b>Modo de usuario avanzado (Power User) desactivado</b> para usuarios normales.</li><li><b>ATC y Ransomware Mitigation</b> activos y en modo de bloqueo, no solo de reporte.</li>
+<li><b>Análisis completo programado</b> semanal, fuera del horario laboral.</li><li><b>Actualizaciones</b> de firmas cada hora y del producto según un anillo de prueba.</li>
+<li><b>Políticas por función</b> mediante reglas de asignación: servidores, usuarios, equipos críticos.</li></ul>
+<h4>Exclusiones: la puerta trasera más común</h4>
+<div class="tw"><table><tr><th>Exclusión peligrosa</th><th>Por qué</th><th>Mejor alternativa</th></tr>
+<tr><td>Carpetas enteras de usuario (Descargas, AppData, Temp)</td><td>Es justo donde cae el malware</td><td>Excluir el ejecutable concreto o su hash</td></tr>
+<tr><td>Por extensión (*.exe, *.ps1)</td><td>Excluye todo lo de ese tipo en cualquier lugar</td><td>Ruta completa y específica</td></tr>
+<tr><td>Procesos genéricos (powershell.exe)</td><td>El atacante los usa a diario</td><td>Revisar con el fabricante del software</td></tr>
+<tr><td>Exclusiones "temporales" que nunca se quitan</td><td>Se olvidan</td><td>Fecha de revisión documentada</td></tr></table></div>`},
+F4:{t:'Investigar un incidente en GravityZone',h:`
+<p>Con EDR o XDR, la sección <b>Incidentes</b> agrupa las detecciones relacionadas en un solo caso con un <b>gráfico</b> que muestra la cadena: qué proceso lanzó a cuál, qué archivos tocó, a qué IP se conectó y qué técnicas de MITRE ATT&amp;CK se vieron.</p>
+<h4>Cómo leer el gráfico</h4>
+<ol><li><b>Busca el nodo de origen:</b> ¿empezó en Outlook, en el navegador, en un USB, en un servicio?</li><li><b>Sigue la cadena de procesos:</b> por ejemplo <code>outlook.exe → winword.exe → powershell.exe → rundll32.exe</code>.</li>
+<li><b>Mira las conexiones de red:</b> IP y dominios de destino, que luego buscas en FortiGate y en reputación.</li><li><b>Revisa las técnicas ATT&amp;CK:</b> ¿hay acceso a credenciales o movimiento lateral?</li>
+<li><b>Comprueba el alcance:</b> ¿el mismo hash o dominio aparece en otros equipos?</li></ol>
+<h4>Acciones de respuesta (según licencia y tu rol)</h4>
+<ul><li><b>Aislar el endpoint:</b> lo corta de la red, pero mantiene la comunicación con la consola.</li><li><b>Matar el proceso y poner el archivo en cuarentena.</b></li>
+<li><b>Agregar a la lista de bloqueo</b> el hash para toda la empresa.</li><li><b>Enviar al Sandbox Analyzer</b> para conocer su comportamiento.</li><li><b>Análisis completo</b> y comprobación posterior.</li></ul>
+<div class="box wa"><b>Cuidado</b><p>Antes de cerrar un incidente como "bloqueado", confirma que no hubo actividad posterior: un bloqueo del archivo inicial no garantiza que el atacante no haya dejado otra cosa.</p></div>`},
+F5:{t:'Cobertura, vulnerabilidades y parches',h:`
+<p>Un equipo sin agente es invisible. Un equipo con agente pero sin parches es vulnerable. Ambos son trabajo de N1 vigilarlos.</p>
+<h4>Ronda diaria de cobertura</h4>
+<ul><li>Red › filtrar por <b>no administrados</b>: equipos descubiertos sin agente.</li><li>Equipos <b>desconectados</b> más de 7 días: ¿apagados, dados de baja o con el agente roto?</li>
+<li>Equipos <b>desactualizados</b> o con <b>reinicio pendiente</b>.</li><li>Equipos con <b>módulos desactivados</b> respecto a su política.</li></ul>
+<h4>Risk Management</h4>
+<p>Muestra los riesgos de cada equipo y de toda la empresa: configuraciones débiles del sistema (por ejemplo SMBv1 activo o UAC apagado), aplicaciones con vulnerabilidades conocidas (CVE) y riesgo humano. Úsalo para priorizar: primero lo explotado activamente y en equipos expuestos o críticos.</p>
+<h4>Patch Management (si está licenciado)</h4>
+<p>Permite ver y desplegar parches de Windows y de aplicaciones de terceros. Como N1, revisas los informes de parches faltantes y escalas los equipos críticos atrasados.</p>
+<div class="box pr"><b>En la práctica</b><p>Prepara un informe semanal programado con el estado de protección y de actualización. Revisarlo cada lunes te da una foto clara de la cobertura y es muy valorado por los equipos de seguridad.</p></div>`},
+G2:{t:'Eventos de seguridad de Windows para el analista',h:`
+<p>Los eventos son la caja negra del equipo. Estos son los que más usarás para investigar:</p>
+<div class="tw"><table><tr><th>ID</th><th>Significado</th><th>Cuándo es sospechoso</th></tr>
+<tr><td>4624</td><td>Inicio de sesión correcto (mira el tipo)</td><td>Tipo 10 (RDP) o tipo 3 (red) desde equipos o IP inusuales</td></tr>
+<tr><td>4625</td><td>Inicio de sesión fallido</td><td>Muchos seguidos; código 0xC0000064 (usuario inexistente)</td></tr>
+<tr><td>4648</td><td>Inicio con credenciales explícitas</td><td>Uso de runas o herramientas de movimiento lateral</td></tr>
+<tr><td>4672</td><td>Sesión con privilegios especiales</td><td>Cuentas que no deberían ser administradoras</td></tr>
+<tr><td>4688</td><td>Proceso creado (requiere auditoría)</td><td>Office lanzando cmd o PowerShell</td></tr>
+<tr><td>4697 / 7045</td><td>Servicio instalado</td><td>Nombres aleatorios o rutas en Temp (típico de PsExec)</td></tr>
+<tr><td>4698</td><td>Tarea programada creada</td><td>Persistencia</td></tr>
+<tr><td>4720 / 4728 / 4732</td><td>Usuario creado / agregado a grupo</td><td>Altas fuera de proceso, grupos de administradores</td></tr>
+<tr><td>4740</td><td>Cuenta bloqueada</td><td>Muchas cuentas a la vez: spraying</td></tr>
+<tr><td>1102</td><td>Registro de seguridad borrado</td><td>Casi siempre malicioso: el atacante borra huellas</td></tr>
+<tr><td>4104</td><td>Bloque de script de PowerShell (registro Microsoft-Windows-PowerShell/Operational)</td><td>Comandos ofuscados, descargas, base64</td></tr></table></div>
+<h4>Tipos de inicio de sesión (4624)</h4>
+<div class="tw"><table><tr><th>Tipo</th><th>Significado</th></tr><tr><td>2</td><td>Interactivo, en el teclado</td></tr><tr><td>3</td><td>Red (carpetas compartidas, PsExec)</td></tr><tr><td>4 / 5</td><td>Tarea programada / servicio</td></tr><tr><td>10</td><td>Escritorio remoto (RDP)</td></tr></table></div>
+<div class="cb"><pre><span class="c"># ¿Alguien borró el registro de seguridad en los últimos 7 días?</span>
+Get-WinEvent -FilterHashtable @{LogName='Security';Id=1102;StartTime=(Get-Date).AddDays(-7)}
+<span class="c"># Servicios instalados recientemente</span>
+Get-WinEvent -FilterHashtable @{LogName='System';Id=7045} -MaxEvents 20 | Format-List TimeCreated,Message</pre></div>`},
+G3:{t:'Hardening de Windows y Active Directory',h:`
+<p>Prevenir es más barato que responder. Estas medidas cortan las técnicas más usadas; tu papel es detectar su ausencia y proponerlas:</p>
+<div class="tw"><table><tr><th>Medida</th><th>Qué previene</th></tr>
+<tr><td>LAPS (contraseña de administrador local única por equipo)</td><td>Movimiento lateral con una misma contraseña</td></tr>
+<tr><td>Usuarios sin derechos de administrador local</td><td>Instalación de malware y persistencia</td></tr>
+<tr><td>Deshabilitar SMBv1</td><td>Exploits tipo EternalBlue / WannaCry</td></tr>
+<tr><td>Bloquear macros de internet en Office</td><td>Documentos maliciosos</td></tr>
+<tr><td>Protección de LSASS y Credential Guard</td><td>Robo de credenciales con Mimikatz</td></tr>
+<tr><td>Registro de PowerShell (script block logging) y auditoría de procesos con línea de comandos</td><td>Ataques invisibles: sin esto no hay evidencia</td></tr>
+<tr><td>Cuentas de administración separadas por niveles</td><td>Que un PC comprometido entregue el dominio</td></tr>
+<tr><td>Bloqueo de cuentas y contraseñas largas</td><td>Fuerza bruta y spraying</td></tr>
+<tr><td>Deshabilitar cuentas inactivas</td><td>Uso de cuentas olvidadas</td></tr></table></div>
+<div class="cb"><pre><span class="c"># ¿SMBv1 está activo en este equipo?</span>
+Get-SmbServerConfiguration | Select-Object EnableSMB1Protocol
+<span class="c"># ¿Quién es administrador local?</span>
+Get-LocalGroupMember -Group Administradores
+<span class="c"># Cuentas habilitadas sin login en 90 días (módulo AD)</span>
+Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly | Where-Object Enabled</pre></div>
+<p class="sub">En Windows en inglés el grupo se llama Administrators.</p>`},
+G4:{t:'Linux para el analista de seguridad',h:`
+<p>En servidores Linux y appliances, el ataque más común es la <b>fuerza bruta por SSH</b> y la explotación de servicios web.</p>
+<div class="cb"><pre><span class="c"># Intentos de login SSH fallidos (Debian/Ubuntu)</span>
+sudo grep "Failed password" /var/log/auth.log | tail -20
+<span class="c"># IP que más fallan</span>
+sudo grep "Failed password" /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -nr | head
+<span class="c"># Logins correctos recientes</span>
+last -a | head
+<span class="c"># Quién usó sudo</span>
+sudo grep sudo /var/log/auth.log | tail
+<span class="c"># Conexiones activas hacia afuera</span>
+ss -tnp state established
+<span class="c"># Tareas programadas (persistencia)</span>
+crontab -l ; ls -la /etc/cron.*</pre></div>
+<p>En RHEL, Rocky o Alma los logins se registran en <code>/var/log/secure</code>.</p>
+<h4>Señales de compromiso</h4>
+<ul><li>"Accepted password" después de muchos "Failed password" desde la misma IP.</li><li>Usuarios nuevos en <code>/etc/passwd</code> o claves nuevas en <code>~/.ssh/authorized_keys</code>.</li>
+<li>Procesos con nombres raros consumiendo CPU (minería de criptomonedas).</li><li>Archivos ejecutables en <code>/tmp</code> o <code>/dev/shm</code>.</li></ul>
+<div class="box pr"><b>Prevención</b><p>SSH solo con llave, sin login de root, accesible solo desde la red de gestión, fail2ban y el agente de GravityZone para Linux instalado.</p></div>`},
+H2:{t:'Analizar un phishing paso a paso',h:`
+<p>Un usuario reporta un correo sospechoso. Este es el flujo profesional:</p>
+<ol><li><b>No hagas clic</b> ni abras adjuntos en tu equipo. Pide el correo como adjunto (.eml/.msg) o búscalo en la plataforma.</li>
+<li><b>Cabeceras:</b> compara el <code>From</code> visible con <code>Return-Path</code> y <code>Reply-To</code>; revisa <code>Authentication-Results</code> (SPF, DKIM, DMARC) y el primer <code>Received</code> externo.</li>
+<li><b>Enlaces:</b> copia la URL sin abrirla (pasa el mouse o mira el código), analízala en URLScan.io o VirusTotal.</li>
+<li><b>Adjuntos:</b> calcula el hash (<code>Get-FileHash archivo -Algorithm SHA256</code>) y búscalo en VirusTotal; si no hay resultados, envíalo al sandbox autorizado (Sandbox Analyzer de GravityZone, FortiSandbox).</li>
+<li><b>Alcance:</b> Message Trace por remitente y asunto: ¿cuántos lo recibieron? ¿Alguien hizo clic? Cruza con el filtro web del FortiGate.</li>
+<li><b>Respuesta</b> según runbook: purgar el correo de todos los buzones, bloquear remitente, dominio y URL, restablecer contraseñas de quien ingresó credenciales y revisar sus inicios de sesión.</li>
+<li><b>Responde al usuario:</b> agradece el reporte. Así seguirán reportando.</li></ol>
+<div class="box ex"><b>Ejercicio</b><p>Busca en tu propia bandeja de spam un correo sospechoso, abre "Mostrar original" y localiza los resultados de SPF, DKIM y DMARC.</p></div>`},
+I1:{t:'Playbooks: ransomware, cuenta comprometida y phishing',h:`
+<h4>Ransomware o actividad previa (P1)</h4>
+<ol><li>Aislar el equipo desde GravityZone (o desconectar el cable). <b>No apagar.</b></li><li>Escalar de inmediato a N2 y al responsable de seguridad.</li>
+<li>Identificar la cuenta usada y si es privilegiada.</li><li>Buscar el mismo indicador (hash, proceso, IP) en otros equipos.</li><li>Registrar cada acción con hora exacta.</li></ol>
+<h4>Cuenta comprometida</h4>
+<ol><li>Confirmar con el usuario por otro canal (teléfono).</li><li>Escalar para: restablecer contraseña, <b>revocar sesiones activas</b> y revisar métodos MFA registrados.</li>
+<li>Revisar reglas de bandeja de entrada y reenvíos creados (típico en BEC).</li><li>Revisar qué hizo la cuenta: correos enviados, accesos VPN, archivos.</li><li>Buscar cómo se robó: phishing previo, reutilización de contraseña.</li></ol>
+<h4>Phishing recibido por varios usuarios</h4>
+<ol><li>Analizar el correo (lección del módulo de correo).</li><li>Message Trace para el alcance completo.</li><li>Purgar, bloquear remitente, dominio y URL en antispam y FortiGate.</li>
+<li>Identificar quién hizo clic o ingresó datos y aplicar el playbook de cuenta comprometida.</li><li>Avisar a los usuarios si corresponde.</li></ol>
+<div class="box pr"><b>En la práctica</b><p>Un playbook no reemplaza al runbook de tu operación: úsalos para entender el porqué de cada paso y para proponer mejoras.</p></div>`},
+I2:{t:'Inteligencia de amenazas: tus herramientas gratuitas',h:`
+<div class="tw"><table><tr><th>Herramienta</th><th>Para qué</th></tr>
+<tr><td>VirusTotal</td><td>Reputación de hashes, URL, dominios e IP según decenas de motores</td></tr>
+<tr><td>AbuseIPDB</td><td>Reportes de IP que atacan (fuerza bruta, escaneos)</td></tr>
+<tr><td>URLScan.io</td><td>Ver una página sospechosa sin abrirla: captura, redirecciones, dominios</td></tr>
+<tr><td>Cisco Talos Intelligence</td><td>Reputación de IP y dominios de correo</td></tr>
+<tr><td>MXToolbox</td><td>Revisar registros MX, SPF, DMARC y listas negras</td></tr>
+<tr><td>FortiGuard Labs</td><td>Avisos, búsqueda de firmas IPS y antivirus, PSIRT de Fortinet</td></tr>
+<tr><td>CISA KEV</td><td>Vulnerabilidades que se están explotando ahora</td></tr>
+<tr><td>MITRE ATT&amp;CK</td><td>Entender técnicas y cómo detectarlas</td></tr></table></div>
+<div class="box wa"><b>Regla de oro</b><p>Nunca subas archivos internos de la empresa a servicios públicos: busca solo el <b>hash</b>. Al subir un documento, cualquiera con acceso al servicio podría verlo. Para detonar archivos usa el sandbox corporativo.</p></div>
+<div class="box pr"><b>En la práctica</b><p>Un hash con 0 detecciones no significa que sea seguro: puede ser nuevo. Combina reputación con comportamiento (EDR) y contexto (de dónde vino).</p></div>`}
+};
+
+/* ---- Ejercicios de lecciones nuevas ---- */
+Object.assign(X,{
+A0:[
+{k:'c',q:'¿Qué hace diferente a un analista N1 de ciberseguridad frente a un técnico de soporte?',o:['Instala impresoras','Es la primera línea de detección y contención','Solo cambia contraseñas','Programa aplicaciones'],a:1},
+{k:'m',q:'Une cada actor con su objetivo',p:[['Ransomware','Cifrar y extorsionar'],['BEC','Desviar pagos'],['Hacktivista','Ruido y DDoS'],['APT','Espionaje silencioso']]},
+{k:'tf',q:'La mayoría de los ataques que verás usan técnicas muy sofisticadas.',a:false,e:'Predominan credenciales robadas, phishing y equipos sin parchear.'},
+{k:'o',q:'Ordena las tres preguntas del analista',t:['¿Qué está pasando realmente?','¿Qué tan lejos llegó?','¿Qué hago ahora y a quién aviso?'],v:1}],
+A1:[
+{k:'o',q:'Ordena las etapas de la Cyber Kill Chain',t:['Reconocimiento','Preparación','Entrega','Explotación','Instalación','Comando y control','Acciones sobre el objetivo'],v:1},
+{k:'m',q:'Une cada etapa con lo que la frena',p:[['Entrega','Antispam y filtro web'],['Explotación','Anti-exploit y parches'],['Comando y control','Filtro DNS de botnet'],['Instalación','EDR de GravityZone']]},
+{k:'c',q:'¿Dónde es mejor detener un ataque?',o:['Lo antes posible en la cadena','Cuando ya cifró','Da igual la etapa','Solo en el impacto'],a:0},
+{k:'c',q:'Un equipo crea un servicio nuevo con un nombre aleatorio tras abrir un adjunto. ¿En qué etapa está?',o:['Reconocimiento','Instalación (persistencia)','Entrega','Preparación'],a:1}],
+A2:[
+{k:'m',q:'Une cada código ATT&CK',p:[['T1566','Phishing'],['T1190','Explotar app expuesta'],['T1003','Robo de credenciales'],['T1486','Cifrado de datos']]},
+{k:'c',q:'GravityZone marca una alerta con T1490 (borrar copias de sombra). ¿Qué indica?',o:['Mantenimiento normal','Probable ransomware a punto de cifrar','Un falso positivo seguro','Un problema de disco'],a:1},
+{k:'tf',q:'ATT&CK organiza el conocimiento en tácticas (el objetivo) y técnicas (el cómo).',a:true},
+{k:'f',q:'¿Qué código ATT&CK corresponde a "cuentas válidas"?',a:['t1078'],ph:'T....'}],
+A3:[
+{k:'m',q:'Clasifica cada indicador',p:[['Hash SHA-256','IOC'],['Word lanzando PowerShell','IOA'],['IP de C2 conocida','IOC'],['Lectura de memoria de LSASS','IOA']]},
+{k:'o',q:'Ordena la pirámide del dolor de más fácil a más difícil de cambiar para el atacante',t:['Hashes','Direcciones IP','Dominios','Artefactos','Herramientas','TTP'],v:1},
+{k:'c',q:'¿Qué defensa le cuesta más esquivar al atacante?',o:['Bloquear un hash','Bloquear una IP','Detectar su comportamiento (TTP)','Bloquear un dominio'],a:2},
+{k:'tf',q:'Cambiar un solo byte de un archivo cambia su hash.',a:true}],
+A4:[
+{k:'m',q:'Une cada capa con tu herramienta',p:[['Perímetro','FortiGate'],['Endpoint','GravityZone'],['Aplicaciones web','WAF'],['Correo','Antispam y DMARC']]},
+{k:'c',q:'¿Qué es parte de la superficie de ataque?',o:['Una VPN expuesta sin MFA','Un equipo apagado y desconectado en bodega','Una impresora sin red','Un manual impreso'],a:0},
+{k:'tf',q:'Reportar equipos sin agente de GravityZone ayuda a reducir la superficie de ataque.',a:true},
+{k:'c',q:'Encuentras una cuenta activa de alguien que dejó la empresa hace 3 meses. Tú…',o:['La ignoras','La reportas para deshabilitarla','La usas para pruebas','La borras sin avisar'],a:1}],
+C8:[
+{k:'m',q:'Une cada patrón con su posible causa',p:[['Cientos de puertos en segundos','Escaneo'],['Conexión cada 60 s exactos','Beaconing C2'],['Subdominios largos aleatorios','Túnel DNS'],['Gigas subidos de noche','Exfiltración']]},
+{k:'c',q:'Un PC de usuario conecta por SMB (445) a 40 equipos en 5 minutos. Sospechas de…',o:['Actualización de Windows','Movimiento lateral','Impresión','Backup normal'],a:1},
+{k:'tf',q:'Sin conocer la línea base de la red no puedes identificar bien lo anómalo.',a:true},
+{k:'c',q:'¿Qué perfil del FortiGate detecta AnyDesk no autorizado?',o:['Application Control','DNS Filter','Antivirus','Traffic Shaping'],a:0}],
+D0:[
+{k:'m',q:'Une cada variante con su descripción',p:[['BEC','Fraude sin malware para desviar pagos'],['Fatiga de MFA','Bombardeo de notificaciones push'],['Callback','Te hacen llamar a un falso soporte'],['Adjunto .iso/.lnk','Ejecuta malware al abrirse']]},
+{k:'c',q:'¿Qué categoría del filtro web ayuda mucho contra phishing nuevo?',o:['Newly Registered Domains','Deportes','Noticias','Streaming'],a:0},
+{k:'c',q:'¿Qué MFA resiste mejor la fatiga de notificaciones?',o:['Aprobar o rechazar simple','Número coincidente o llave FIDO2','SMS','Ninguno'],a:1},
+{k:'tf',q:'Un BEC puede no contener ni enlaces ni adjuntos.',a:true,e:'Por eso el antivirus no lo detecta: el engaño es el texto.'}],
+D1:[
+{k:'o',q:'Ordena la anatomía típica de un ransomware',t:['Acceso inicial','Reconocimiento interno','Robo de credenciales','Movimiento lateral','Exfiltración','Cifrado'],v:1},
+{k:'t',sh:PS,q:'Escribe el comando que usan los atacantes para borrar las copias de sombra (para reconocerlo)',a:['vssadmin delete shadows /all /quiet','vssadmin.exe delete shadows /all /quiet'],out:'[GravityZone] Advanced Threat Control: proceso bloqueado\nT1490 - Inhibit System Recovery\nAcción: proceso terminado · Severidad: crítica',e:'Si ves este comando en una alerta, es P1.'},
+{k:'c',q:'¿Cuál de estas es señal de alarma máxima?',o:['Un usuario cambia su fondo de pantalla','Intentos de desinstalar el agente de GravityZone','Una actualización de Chrome','Un ping al gateway'],a:1},
+{k:'m',q:'Une cada herramienta con la etapa',p:[['Advanced IP Scanner','Reconocimiento interno'],['Mimikatz','Robo de credenciales'],['PsExec','Movimiento lateral'],['rclone','Exfiltración']]}],
+D2:[
+{k:'m',q:'Une cada técnica con su firma',p:[['Fuerza bruta','Muchos fallos en una cuenta'],['Password spraying','Pocos fallos en muchas cuentas'],['Credential stuffing','Logins correctos desde IP nuevas'],['Fatiga de MFA','Muchos push rechazados y uno aprobado']]},
+{k:'m',q:'Une cada código del evento 4625',p:[['0xC000006A','Contraseña incorrecta'],['0xC0000064','Usuario no existe'],['0xC0000234','Cuenta bloqueada'],['0xC0000072','Cuenta deshabilitada']]},
+{k:'c',q:'200 cuentas distintas fallan una vez cada una desde la misma IP en 1 hora. Es…',o:['Fuerza bruta','Password spraying','Normal','Fatiga de MFA'],a:1},
+{k:'c',q:'¿Dónde ves fallos de login de la SSL VPN en el FortiGate?',o:['Log & Report › Events › VPN Events','Network › Interfaces','Policy & Objects','System › Settings'],a:0}],
+D3:[
+{k:'c',q:'¿Por qué los firewalls y VPN son objetivos prioritarios?',o:['Porque son baratos','Porque están expuestos a internet y dan acceso a la red','Porque no tienen logs','Porque no se actualizan nunca'],a:1},
+{k:'t',sh:FG,q:'Muestra la versión de firmas de FortiGuard instaladas',a:['diagnose autoupdate versions','diag autoupdate versions'],out:'IPS Attack Engine\n---------\nVersion: 7.00xxx (ejemplo)\nLast Updated using scheduled update on Fri Dec  4 06:12:33 2026\n\nAV Engine\n---------\nVersion: 7.00xxx (ejemplo)\nLast Updated using scheduled update on Fri Dec  4 06:12:35 2026'},
+{k:'c',q:'¿Dónde consultas las vulnerabilidades que se están explotando activamente?',o:['Catálogo CISA KEV y Fortinet PSIRT','Redes sociales','Wikipedia','El manual del usuario'],a:0},
+{k:'tf',q:'Si las reglas del firewall están perfectas, no importa que el firmware esté desactualizado.',a:false}],
+D4:[
+{k:'m',q:'Une cada técnica con su rastro',p:[['PsExec','Servicio nuevo 7045'],['RDP','Logon tipo 10'],['Mimikatz','Acceso a LSASS'],['Kerberoasting','Muchos 4769 con RC4']]},
+{k:'c',q:'¿Qué medida evita que una sola contraseña de administrador local sirva en todos los equipos?',o:['LAPS','SMBv1','Más RAM','Un fondo de pantalla'],a:0},
+{k:'c',q:'¿Qué es un LOLBin?',o:['Un malware nuevo','Una herramienta legítima del sistema usada con fines maliciosos','Un tipo de firewall','Un parche'],a:1},
+{k:'tf',q:'El RDP entre equipos de usuarios normalmente debería estar bloqueado.',a:true}],
+D5:[
+{k:'c',q:'El FortiGate detecta "Botnet C&C" desde 10.1.20.57. Lo correcto es…',o:['Solo bloquear y olvidar','Abrir incidente, identificar el equipo y revisarlo en GravityZone','Reiniciar el firewall','Ignorar'],a:1},
+{k:'m',q:'Une cada técnica de C2 o exfiltración',p:[['Beaconing','Conexiones periódicas'],['DNS tunneling','Datos en subdominios'],['Servicio legítimo abusado','Telegram o almacenamiento en la nube'],['DGA','Dominios generados al azar']]},
+{k:'c',q:'¿Qué perfil del FortiGate bloquea dominios de botnet con muy poco costo de rendimiento?',o:['DNS Filter','Traffic Shaping','SD-WAN','Virtual IP'],a:0},
+{k:'tf',q:'El tráfico de C2 pasa por el FortiGate, por eso es una gran oportunidad de detección.',a:true}],
+E2:[
+{k:'m',q:'Une cada perfil con su función',p:[['IPS','Ataques y exploits conocidos'],['DNS Filter','Dominios maliciosos y botnet'],['Web Filter','Categorías como phishing'],['Application Control','Apps no aprobadas']]},
+{k:'c',q:'Sin inspección SSL profunda…',o:['El IPS y el antivirus no ven dentro de HTTPS','Todo funciona igual','No hay internet','La VPN se cae'],a:0},
+{k:'t',sh:FG,q:'Revisa la configuración de la política 11',a:['show firewall policy 11'],out:'config firewall policy\n    edit 11\n        set srcintf "lan"\n        set dstintf "wan1"\n        set action accept\n        set utm-status enable\n        set ips-sensor "default"\n        set av-profile "default"\n        set webfilter-profile "default"\n        set ssl-ssh-profile "certificate-inspection"\n        set nat enable\n    next\nend'},
+{k:'c',ctx:'<pre>set utm-status enable\nset ips-sensor "default"\nset av-profile "default"\nset ssl-ssh-profile "certificate-inspection"</pre>',q:'¿Qué mejora podrías proponer para esta política?',o:['Quitar el IPS','Evaluar inspección profunda (deep-inspection) con excepciones','Desactivar el antivirus','Quitar el NAT'],a:1,e:'Con certificate-inspection el antivirus no ve el contenido cifrado.'}],
+E3:[
+{k:'c',q:'¿Qué hallazgo es más grave?',o:['allowaccess https ssh en la interfaz WAN','Un nombre de host largo','Un banner de login','Zona horaria correcta'],a:0},
+{k:'t',sh:FG,q:'Revisa qué accesos de administración tiene la interfaz wan1',a:['show system interface wan1 | grep allowaccess','show sys interface wan1 | grep allowaccess'],out:'        set allowaccess ping https ssh',e:'HTTPS y SSH expuestos a internet: hallazgo para N2.'},
+{k:'m',q:'Une cada medida con su objetivo',p:[['Trusted hosts','Gestión solo desde red interna'],['admin-lockout-threshold','Frenar fuerza bruta'],['admintimeout','Cerrar sesiones inactivas'],['FortiToken','MFA para administradores']]},
+{k:'tf',q:'Si no se usa la SSL VPN, lo recomendable es desactivarla.',a:true}],
+E4:[
+{k:'m',q:'Une cada evento con su significado',p:[['Fallos de login de admin','Ataque a la gestión'],['Nuevo admin fuera de ventana','Posible compromiso'],['Botnet C&C','Equipo interno infectado'],['FortiGuard vencido','Firmas sin actualizar']]},
+{k:'c',q:'¿Qué une un disparador con acciones automáticas en el FortiGate?',o:['Automation stitches','VIP','SD-WAN','Zonas'],a:0},
+{k:'c',q:'¿Dónde ves rápido los equipos internos con más amenazas?',o:['FortiView › Threats / Compromised Hosts','Network › DNS','System › Firmware','VPN › Tunnels'],a:0},
+{k:'tf',q:'Un cambio de configuración fuera de una ventana de cambios debe investigarse.',a:true}],
+E5:[
+{k:'o',q:'Ordena la investigación de un login VPN sospechoso',t:['Confirmar con el usuario por otro canal','Revisar país y proveedor de la IP','Revisar fallos previos y MFA','Escalar si no lo reconoce'],v:1},
+{k:'t',sh:FG,q:'Lista los usuarios conectados por SSL VPN',a:['get vpn ssl monitor'],out:'SSL-VPN Login Users:\n Index   User    Group     Auth Type  Timeout  From             HTTP in/out  HTTPS in/out\n 0       aperez  VPN-FIN   1(1)       295      190.85.x.x       0/0          0/0\n 1       jgomez  VPN-TI    1(1)       300      185.220.101.x    0/0          0/0'},
+{k:'c',q:'jgomez conecta desde una IP de un nodo de salida de Tor y él dice que está en la oficina. Tú…',o:['Lo ignoras','Lo tratas como cuenta comprometida y escalas','Le pides la contraseña','Reinicias la VPN'],a:1},
+{k:'m',q:'Une cada control de VPN',p:[['MFA','Inutiliza la contraseña robada'],['Geo-IP','Solo países autorizados'],['Posture check','Solo equipos corporativos sanos'],['Firmware al día','Cierra vulnerabilidades']]}],
+F2:[
+{k:'m',q:'Une cada módulo de GravityZone',p:[['ATC','Comportamiento de procesos'],['HyperDetect','Aprendizaje automático previo a ejecución'],['Network Attack Defense','Ataques de red'],['Device Control','USB y dispositivos']]},
+{k:'c',q:'¿Qué módulo detecta cifrado masivo y ayuda a recuperar archivos?',o:['Ransomware Mitigation','Device Control','Firewall','Patch Management'],a:0},
+{k:'c',q:'¿Qué módulo ayuda a encontrar configuraciones débiles y CVE en los equipos?',o:['Risk Management','Content Control','Sandbox Analyzer','Antimalware'],a:0},
+{k:'tf',q:'Todos los módulos están incluidos en cualquier licencia de GravityZone.',a:false}],
+F3:[
+{k:'c',q:'¿Qué evita que un atacante con acceso desinstale el agente?',o:['Contraseña de desinstalación y antitamper','Un fondo de pantalla','Más RAM','El firewall de Windows'],a:0},
+{k:'m',q:'Une cada exclusión con su problema',p:[['Carpeta Descargas','Es donde cae el malware'],['*.exe','Excluye todos los ejecutables'],['powershell.exe','Lo usan los atacantes'],['Temporal sin fecha','Se queda para siempre']]},
+{k:'c',q:'ATC configurado solo en "reportar" significa…',o:['Detecta pero no detiene','Bloquea todo','Está apagado','Es lo ideal'],a:0},
+{k:'tf',q:'Los usuarios normales deberían tener el modo Power User desactivado.',a:true}],
+F4:[
+{k:'o',q:'Ordena la lectura de un incidente EDR',t:['Buscar el nodo de origen','Seguir la cadena de procesos','Revisar conexiones de red','Revisar técnicas ATT&CK','Comprobar el alcance'],v:1},
+{k:'c',ctx:'<pre>outlook.exe → winword.exe → powershell.exe -enc JABzAD0A… → rundll32.exe</pre>',q:'¿Qué indica esta cadena de procesos?',o:['Uso normal de Office','Documento malicioso que ejecutó PowerShell ofuscado','Actualización de Windows','Impresión'],a:1},
+{k:'m',q:'Une cada acción de respuesta',p:[['Aislar endpoint','Cortar la red y mantener la consola'],['Lista de bloqueo','Bloquear el hash en toda la empresa'],['Sandbox Analyzer','Ver el comportamiento del archivo'],['Análisis completo','Confirmar limpieza']]},
+{k:'tf',q:'Si el archivo inicial fue bloqueado, puedes cerrar el incidente sin revisar más.',a:false}],
+F5:[
+{k:'c',q:'¿Por qué es crítico un equipo sin agente?',o:['Es invisible para la defensa','Consume más energía','Es más rápido','No importa'],a:0},
+{k:'o',q:'Ordena la ronda diaria de cobertura',t:['Equipos no administrados','Desconectados más de 7 días','Desactualizados o con reinicio pendiente','Módulos desactivados'],v:1},
+{k:'c',q:'Para priorizar vulnerabilidades, ¿qué va primero?',o:['Las explotadas activamente en equipos expuestos o críticos','Las más antiguas','Las de impresoras','Al azar'],a:0},
+{k:'tf',q:'Un informe semanal programado de estado de protección es una buena práctica.',a:true}],
+G2:[
+{k:'m',q:'Une cada evento',p:[['1102','Registro de seguridad borrado'],['7045','Servicio instalado'],['4698','Tarea programada creada'],['4104','Script de PowerShell'],['4648','Credenciales explícitas']]},
+{k:'m',q:'Une cada tipo de logon (4624)',p:[['Tipo 2','Interactivo'],['Tipo 3','Red'],['Tipo 10','RDP'],['Tipo 5','Servicio']]},
+{k:'c',q:'¿Qué evento es casi siempre malicioso?',o:['4624','1102','7036','4672'],a:1},
+{k:'f',q:'¿Qué ID de evento registra la instalación de un servicio en el registro System?',a:['7045'],ph:'número'}],
+G3:[
+{k:'m',q:'Une cada medida con lo que previene',p:[['LAPS','Contraseña local repetida'],['Sin SMBv1','EternalBlue'],['Bloquear macros','Documentos maliciosos'],['Credential Guard','Mimikatz']]},
+{k:'t',sh:PS,q:'Comprueba si SMBv1 está activo',a:['get-smbserverconfiguration | select-object enablesmb1protocol','get-smbserverconfiguration | select enablesmb1protocol','get-smbserverconfiguration'],out:'EnableSMB1Protocol\n------------------\n             False'},
+{k:'c',q:'¿Por qué es clave el registro de PowerShell?',o:['Sin él, muchos ataques no dejan evidencia','Hace más rápido el equipo','Es obligatorio por licencia','Para jugar'],a:0},
+{k:'tf',q:'Los usuarios normales deberían ser administradores locales para trabajar cómodos.',a:false}],
+G4:[
+{k:'t',sh:LX,q:'Muestra los últimos intentos SSH fallidos en Ubuntu',a:['sudo grep "failed password" /var/log/auth.log | tail -20','grep "failed password" /var/log/auth.log','sudo grep "failed password" /var/log/auth.log',"sudo grep 'failed password' /var/log/auth.log"],out:'Dec  4 03:12:01 srv-web sshd[2211]: Failed password for invalid user admin from 45.95.x.x port 51122 ssh2\nDec  4 03:12:03 srv-web sshd[2213]: Failed password for root from 45.95.x.x port 51130 ssh2'},
+{k:'c',q:'Tras 300 "Failed password" de una IP aparece "Accepted password" de la misma IP. Es…',o:['Normal','Probable compromiso por fuerza bruta','Un error del log','Una actualización'],a:1},
+{k:'m',q:'Une cada señal de compromiso',p:[['authorized_keys nueva','Acceso persistente del atacante'],['Ejecutable en /tmp','Malware descargado'],['CPU al 100% con proceso raro','Minería'],['Usuario nuevo en /etc/passwd','Cuenta del atacante']]},
+{k:'c',q:'¿Dónde se registran los logins en RHEL o Rocky?',o:['/var/log/secure','/var/log/auth.log','/etc/passwd','/tmp'],a:0}],
+H2:[
+{k:'o',q:'Ordena el análisis de un phishing',t:['No hacer clic, obtener el correo','Revisar cabeceras','Analizar enlaces sin abrirlos','Revisar adjuntos por hash','Medir el alcance','Responder según runbook'],v:1},
+{k:'t',sh:PS,q:'Calcula el hash SHA256 de factura.zip',a:['get-filehash factura.zip -algorithm sha256','get-filehash factura.zip','get-filehash .\\factura.zip -algorithm sha256','get-filehash -path factura.zip -algorithm sha256'],out:'Algorithm Hash                                                             Path\n--------- ----                                                             ----\nSHA256    9F2B6C0E4A1D…(ejemplo)                                           C:\\Casos\\factura.zip'},
+{k:'c',q:'From: soporte@micr0soft-login.com, Reply-To: otra dirección, dmarc=fail. ¿Conclusión?',o:['Legítimo','Phishing probable','Error de DNS propio','Spam inofensivo'],a:1},
+{k:'tf',q:'Es buena práctica agradecer al usuario que reporta un phishing.',a:true}],
+I1:[
+{k:'o',q:'Ordena el playbook de cuenta comprometida',t:['Confirmar con el usuario por otro canal','Restablecer contraseña y revocar sesiones','Revisar reglas de bandeja y reenvíos','Revisar qué hizo la cuenta','Buscar cómo se robó'],v:1},
+{k:'c',q:'Primer paso ante sospecha de ransomware en un equipo',o:['Apagarlo','Aislarlo desde GravityZone','Esperar','Formatearlo'],a:1},
+{k:'c',q:'En un BEC, ¿qué revisas siempre en el buzón?',o:['El tamaño','Reglas de bandeja de entrada y reenvíos','La firma','El idioma'],a:1},
+{k:'tf',q:'Después de un phishing masivo, también hay que identificar quién hizo clic o ingresó datos.',a:true}],
+I2:[
+{k:'m',q:'Une cada herramienta con su uso',p:[['VirusTotal','Reputación de hashes y URL'],['AbuseIPDB','IP que atacan'],['URLScan.io','Ver una web sin abrirla'],['CISA KEV','Vulnerabilidades explotadas']]},
+{k:'c',q:'¿Qué envías a VirusTotal de un documento interno sospechoso?',o:['El documento','Solo el hash','La contraseña','Nada nunca'],a:1},
+{k:'tf',q:'Un hash con 0 detecciones en VirusTotal es seguro con total certeza.',a:false,e:'Puede ser malware nuevo o dirigido.'},
+{k:'c',q:'¿Dónde buscas una firma IPS de Fortinet?',o:['FortiGuard Labs','MXToolbox','AbuseIPDB','Google Maps'],a:0}]
+});
+
+/* ---- Casos nuevos ---- */
+S.push(
+{id:'s5',n:'Password spraying contra la VPN',d:'07:55. FortiGate: 1.240 fallos de login en la SSL VPN en 2 horas.',c:'Los fallos se reparten en 310 usuarios distintos, 3 o 4 intentos cada uno, desde 6 IP de un mismo proveedor extranjero. A las 07:41 hubo un login correcto del usuario cperez desde una de esas IP.',Q:[
+{q:'¿Qué técnica es?',o:['Fuerza bruta a una cuenta','Password spraying','DDoS','Phishing'],a:1,e:'Pocos intentos en muchas cuentas para no disparar bloqueos.'},
+{q:'¿Qué es lo más urgente?',o:['Los 310 usuarios con fallos','El login correcto de cperez desde esas IP','Reiniciar el firewall','Nada, el firewall lo bloqueó todo'],a:1,e:'Un login correcto significa que la contraseña de cperez está en manos del atacante.'},
+{q:'¿Qué haces con cperez?',o:['Le preguntas por correo','Aplicas el playbook de cuenta comprometida: confirmar por teléfono y escalar para cortar sesión y restablecer','Lo ignoras','Le cambias tú la contraseña y se la envías'],a:1},
+{q:'¿Qué mejora propones a N2 para la VPN?',o:['Quitar logs','MFA obligatorio y geo-IP restringido','Abrir más puertos','Desactivar el bloqueo de cuentas'],a:1}]},
+{id:'s6',n:'Precursores de ransomware',d:'02:47. GravityZone: incidente crítico en SRV-FILES-01.',c:'Gráfico del incidente: inicio de sesión RDP con la cuenta adm_backup desde PC-VENTAS-03, ejecución de AdvancedIPScanner.exe, intento de acceso a lsass.exe bloqueado por ATC y comando "vssadmin delete shadows /all /quiet" terminado por el agente.',Q:[
+{q:'¿Qué está pasando?',o:['Mantenimiento del backup','Un ataque de ransomware en fase previa al cifrado','Un falso positivo','Una actualización'],a:1},
+{q:'¿Qué haces primero?',o:['Apagar el servidor','Aislar los equipos afectados según runbook y escalar como P1','Esperar a la mañana','Cerrar el incidente porque se bloqueó'],a:1,e:'Que el agente bloqueara pasos no detiene al humano detrás: intentará otro camino.'},
+{q:'¿Por qué también aíslas o revisas PC-VENTAS-03?',o:['Por costumbre','Es el origen del RDP: probablemente el primer equipo comprometido','No hace falta','Porque es de ventas'],a:1},
+{q:'¿Qué pasa con la cuenta adm_backup?',o:['Nada','Se escala para deshabilitarla o cambiar su contraseña y revisar dónde más se usó','Se comparte con N2 por chat','Se borra el log'],a:1}]}
+);
+
+/* ---- Módulos ---- */
+const M=[
+{id:'A',n:'Amenazas',lv:'Módulo 1 · Fundamentos de seguridad',t:'Panorama de amenazas y mentalidad del analista',g:'Entender quién ataca, cómo avanza un ataque y cómo hablar el idioma de los equipos de seguridad.',
+ L:['A0','A1','A2','A3','A4'].map(k=>Object.assign({x:k},NL[k])),
+ Q:[{q:'¿Cuál es la principal vía de acceso inicial en la mayoría de los ataques?',o:['Ataques físicos','Phishing y credenciales robadas','Satélites','Bluetooth'],a:1,e:'Junto con la explotación de equipos sin parche.'},
+ {q:'¿En qué etapa de la kill chain actúa el filtro DNS contra botnet?',o:['Reconocimiento','Comando y control','Preparación','Entrega'],a:1,e:'Corta la comunicación del equipo infectado con el atacante.'},
+ {q:'T1003.001 corresponde a…',o:['Phishing','Volcado de memoria de LSASS','Cifrado','Escaneo'],a:1,e:'Robo de credenciales: señal de ataque humano.'},
+ {q:'¿Cuál es un IOA?',o:['Un hash','Una IP','Excel lanzando PowerShell','Un dominio'],a:2,e:'Es un comportamiento, no un artefacto.'},
+ {q:'¿Qué defensa es más difícil de esquivar?',o:['Bloqueo de hash','Detección por comportamiento','Bloqueo de IP','Lista de dominios'],a:1,e:'Cambiar el comportamiento es lo más costoso para el atacante.'},
+ {q:'¿Qué es parte de la superficie de ataque?',o:['Cuenta de ex empleado activa','Un equipo destruido','Una red apagada','Un manual'],a:0,e:'Una cuenta olvidada es una entrada válida.'}]},
+{id:'B',n:'Operación N1',lv:'Módulo 2 · Operación',t:'Operación de mesa de servicio y monitoreo 24/7',g:'Atender, documentar, priorizar, clasificar alertas y escalar con el rigor de un equipo de operaciones de seguridad.',
+ L:['m1-0','m1-1','m1-2','m1-3','m1-4','m5-1','m5-0','m5-3'].map(OL),
+ Q:OQ('m1',[0,1,2,3,4,5]).concat(OQ('m5',[1,2,4]))},
+{id:'C',n:'Redes',lv:'Módulo 3 · Redes desde la defensa',t:'Redes desde la defensa: reglas, VPN y tráfico anómalo',g:'Leer reglas, diagnosticar VPN y reconocer el tráfico que delata a un atacante.',
+ L:['m0-2','m0-3','m0-4','m3-0','m3-1','m3-2','m3-3'].map(OL).concat([Object.assign({x:'C8'},NL.C8)]),
+ Q:OQ('m3',[0,1,2,3,4]).concat([{q:'Conexiones al mismo destino cada 60 segundos exactos sugieren…',o:['Navegación normal','Beaconing de C2','Backup','DNS'],a:1,e:'La regularidad es típica de malware.'},{q:'¿Qué puerto usa SMB, clave en movimiento lateral?',o:['445','25','123','53'],a:0,e:'SMB usa TCP 445.'}])},
+{id:'D',n:'Ataques',lv:'Módulo 4 · Ataques reales',t:'Ataques reales: cómo funcionan, cómo se ven y cómo se previenen',g:'Reconocer phishing, ransomware, ataques a credenciales, explotación, movimiento lateral y C2 en tus propias herramientas.',
+ L:['D0','D1','D2','D3','D4','D5'].map(k=>Object.assign({x:k},NL[k])),
+ Q:[{q:'Un correo pide cambiar la cuenta bancaria de un proveedor, sin adjuntos ni enlaces. Es probable…',o:['BEC','Spam inofensivo','DDoS','Ransomware'],a:0,e:'Fraude por correo comercial.'},
+ {q:'¿Cuál es el último paso de un ransomware moderno?',o:['Phishing','Cifrado','Reconocimiento','Robo de credenciales'],a:1,e:'Todo lo anterior es oportunidad de detenerlo.'},
+ {q:'Pocos fallos en muchas cuentas desde una IP:',o:['Password spraying','Fuerza bruta','Stuffing','Fatiga MFA'],a:0,e:'Evita disparar el bloqueo de cuentas.'},
+ {q:'El código 4625 0xC0000064 indica…',o:['Contraseña errónea','Usuario inexistente','Cuenta bloqueada','Éxito'],a:1,e:'Alguien adivina nombres de usuario.'},
+ {q:'Un servicio nuevo con nombre aleatorio en un servidor tras un logon de red desde un PC de usuario sugiere…',o:['PsExec / movimiento lateral','Actualización','Impresión','Backup'],a:0,e:'Patrón típico de ejecución remota.'},
+ {q:'¿Qué hace prioritaria una vulnerabilidad del firewall?',o:['Que esté en CISA KEV o con explotación activa','Que sea antigua','Que tenga nombre','Nada'],a:0,e:'Explotación activa = parchear ya.'},
+ {q:'Detección "Botnet C&C" en el FortiGate desde un PC interno:',o:['Se ignora','Equipo probablemente infectado: incidente y revisión en GravityZone','Falla del ISP','Actualización'],a:1,e:'El bloqueo no limpia el equipo.'}]},
+{id:'E',n:'FortiGate',lv:'Módulo 5 · Tu firewall',t:'FortiGate a fondo: diagnóstico, protección y hardening',g:'Operar, diagnosticar y sacarle el máximo provecho de seguridad a tu FortiGate.',
+ L:['m4-0','m4-1'].map(OL).concat(['E2','E3','E4','E5'].map(k=>Object.assign({x:k},NL[k]))),
+ Q:OQ('m4',[0,1]).concat([{q:'¿Qué ves en allowaccess de la WAN que debes reportar?',o:['ping','https y ssh','nada','fgfm'],a:1,e:'Administración expuesta a internet.'},{q:'Sin inspección SSL profunda, el IPS…',o:['No ve el contenido cifrado','Ve todo','Se apaga','Bloquea todo'],a:0,e:'Solo ve metadatos del certificado.'},{q:'Comando para ver la versión de firmas FortiGuard',o:['diagnose autoupdate versions','get system status','show firewall policy','execute ping'],a:0,e:'Muestra versión y fecha de cada motor.'},{q:'Control que inutiliza una contraseña VPN robada',o:['MFA','Más ancho de banda','SD-WAN','NAT'],a:0,e:'Sin el segundo factor no entran.'}])},
+{id:'F',n:'GravityZone',lv:'Módulo 6 · Tu EDR',t:'Bitdefender GravityZone a fondo',g:'Conocer cada módulo, endurecer las políticas, investigar incidentes y cuidar la cobertura.',
+ L:['m4-2','m4-3'].map(OL).concat(['F2','F3','F4','F5'].map(k=>Object.assign({x:k},NL[k]))),
+ Q:[OLDM.find(m=>m.id==='m4').Q[2],OLDM.find(m=>m.id==='m4').Q[6],
+ {q:'¿Qué módulo vigila el comportamiento de los procesos en ejecución?',o:['Advanced Threat Control','Device Control','Patch Management','Content Control'],a:0,e:'ATC detecta comportamiento malicioso en tiempo real.'},
+ {q:'¿Cuál es una exclusión peligrosa?',o:['Ruta completa de un ejecutable concreto','La carpeta Descargas completa','Un hash específico revisado','Ninguna'],a:1,e:'Es donde cae el malware.'},
+ {q:'Aislar un endpoint en GravityZone…',o:['Lo apaga','Lo corta de la red pero mantiene la consola','Lo formatea','Lo borra de la consola'],a:1,e:'Permite seguir investigando y respondiendo.'},
+ {q:'Cadena outlook.exe → winword.exe → powershell.exe -enc… indica',o:['Uso normal','Documento malicioso','Backup','Impresión'],a:1,e:'Office no debería lanzar PowerShell ofuscado.'},
+ {q:'¿Qué revisas en la ronda de cobertura?',o:['Equipos no administrados y desconectados','Fondos de pantalla','Impresoras','Correos'],a:0,e:'Lo que no tiene agente es invisible.'}]},
+{id:'G',n:'Windows y Linux',lv:'Módulo 7 · Sistemas',t:'Windows, Active Directory y Linux en clave de seguridad',g:'Investigar con comandos y eventos, y saber qué hardening frena las técnicas más usadas.',
+ L:['m2-0','m2-1'].map(OL).concat(['G2','G3','G4'].map(k=>Object.assign({x:k},NL[k]))),
+ Q:OQ('m2',[0,1,5]).concat([{q:'Evento 1102 significa…',o:['Login correcto','Registro de seguridad borrado','Servicio iniciado','Usuario creado'],a:1,e:'Casi siempre malicioso.'},{q:'Logon tipo 10 es…',o:['RDP','Servicio','Red','Interactivo'],a:0,e:'Escritorio remoto.'},{q:'LAPS sirve para…',o:['Contraseña local única por equipo','Cifrar el disco','Bloquear USB','Actualizar Windows'],a:0,e:'Frena el movimiento lateral con una misma contraseña.'},{q:'En Ubuntu, los intentos SSH se ven en…',o:['/var/log/auth.log','/etc/hosts','/home','/opt'],a:0,e:'En RHEL es /var/log/secure.'}])},
+{id:'H',n:'Correo y web',lv:'Módulo 8 · Correo y aplicaciones web',t:'Correo seguro, análisis de phishing y WAF',g:'Rastrear correos, validar su autenticidad, analizar un phishing completo y leer eventos del WAF.',
+ L:['m4-5'].map(OL).concat([Object.assign({x:'H2'},NL.H2),OL('m4-4')]),
+ Q:OQ('m4',[3,4,5]).concat([{q:'Al analizar un enlace sospechoso, tú…',o:['Lo abres en tu equipo','Lo analizas en URLScan o VirusTotal sin abrirlo','Lo reenvías a todos','Lo ignoras'],a:1,e:'Nunca lo abras directamente.'},{q:'From visible distinto de Return-Path y DMARC fail sugiere…',o:['Suplantación','Correo interno','Error del usuario','Nada'],a:0,e:'Indicadores clásicos de spoofing.'}])},
+{id:'I',n:'Respuesta y carrera',lv:'Módulo 9 · Experto',t:'Respuesta a incidentes, inteligencia y crecimiento profesional',g:'Responder con playbooks, usar inteligencia de amenazas y planificar tu crecimiento hacia N2 y SOC.',
+ L:[OL('m5-2'),Object.assign({x:'I1'},NL.I1),Object.assign({x:'I2'},NL.I2),OL('m6-0'),OL('m6-1'),OL('m6-2'),OL('m6-3')],
+ Q:OQ('m5',[3]).concat(OQ('m6',[0,1,2,3]),[{q:'Ante ransomware en curso, el equipo se…',o:['Apaga','Aísla','Formatea','Ignora'],a:1,e:'Aislar preserva evidencia.'},{q:'En BEC revisas siempre…',o:['Reglas de reenvío del buzón','El fondo de pantalla','El idioma','La firma'],a:0,e:'El atacante suele ocultar reenvíos.'}])}
+];
+const CASEAT={C:['s1','s3'],D:['s5','s6'],F:['s2'],H:['s4']};
 
 /* ========= UTILIDADES ========= */
 const $=s=>document.querySelector(s);
@@ -1033,7 +1578,7 @@ const IC={
  on:'<path d="M4 9h4l5-4v14l-5-4H4zm12.5 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5zm-2-7.8v2.1a7 7 0 0 1 0 11.4v2.1a9 9 0 0 0 0-15.6z"/>',
  off:'<path d="M4 9h4l5-4v14l-5-4H4zm12.6.2 1.4-1.4 2 2 2-2 1.4 1.4-2 2 2 2-1.4 1.4-2-2-2 2-1.4-1.4 2-2z"/>'};
 const svg=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24">${IC[n]}</svg>`;
-const UC=['#36c5b2','#5aa8ff','#a58cf5','#4cc38a','#ff7a6b','#f2b93b','#4dd4f0'];
+const UC=['#ff7a6b','#36c5b2','#5aa8ff','#e879a6','#f2b93b','#4cc38a','#a58cf5','#4dd4f0','#ff9f5a'];
 
 /* ========= ESTADO ========= */
 const KEY='cursoN1v2';
@@ -1056,7 +1601,7 @@ function addXp(n){
 /* ========= RUTA: NODOS ========= */
 const NODES=[];
 M.forEach((m,mi)=>{
- m.L.forEach((l,li)=>NODES.push({id:m.id+'-'+li,type:'les',m,mi,li,t:l.t}));
+ m.L.forEach((l,li)=>NODES.push({id:l.x,type:'les',m,mi,li,t:l.t}));
  (CASEAT[m.id]||[]).forEach(sid=>{const s=S.find(x=>x.id===sid);NODES.push({id:sid,type:'case',m,mi,s,t:'Caso: '+s.n})});
  NODES.push({id:m.id+'-x',type:'exam',m,mi,t:'Examen: '+m.n});
 });
@@ -1088,7 +1633,7 @@ function vRuta(){
  let h=n?`<div class="hero"><div><p class="mu">${esc(n.m.lv)} · ${esc(n.m.n)}</p><b class="t">${esc(n.t)}</b><p class="mu">${n.type==='les'?'Teoría breve + práctica interactiva':n.type==='exam'?'Necesitas 80% para aprobar':'Toma decisiones en un turno real'}</p></div><button class="btn3" data-open="${n.id}">${Object.keys(st.done).length?'Continuar':'Empezar'}</button></div>`
   :`<div class="hero"><div><b class="t">Completaste toda la ruta</b><p class="mu">Sigue practicando en Repaso y Tarjetas para no perder ritmo.</p></div><button class="btn3" data-tab="repaso">Ir a Repaso</button></div>`;
  M.forEach((m,mi)=>{
-  h+=`<div class="unit" style="--uc:${UC[mi]}"><div class="num">${mi}</div><div><h3>${esc(m.n)}</h3><p>${esc(m.lv)}</p></div><span class="pc">${modPct(mi)}%</span></div><div class="path" style="--uc:${UC[mi]}">`;
+  h+=`<div class="unit" style="--uc:${UC[mi]}"><div class="num">${mi+1}</div><div><h3>${esc(m.n)}</h3><p>${esc(m.lv)}</p></div><span class="pc">${modPct(mi)}%</span></div><div class="path" style="--uc:${UC[mi]}">`;
   NODES.forEach((nd,i)=>{if(nd.mi!==mi)return;
    const dn=isDone(nd.id),ul=unlocked(i),cur=i===ni;
    const ic=!ul?'lock':dn?(nd.type==='les'?'check':'star'):nd.type==='exam'?'trophy':nd.type==='case'?'shield':'book';
@@ -1105,7 +1650,7 @@ function vRepaso(){
  <div class="grid2"><div class="panel"><b style="font-size:19px">Tus errores</b><p class="mu">${st.miss.length?st.miss.length+' ejercicios por corregir.':'No tienes errores pendientes.'}</p><button class="btn3 rd" data-rev="miss" ${st.miss.length?'':'disabled'}>Corregir errores</button></div>
  <div class="panel"><b style="font-size:19px">Práctica rápida</b><p class="mu">8 ejercicios al azar de lecciones que ya completaste.</p><button class="btn3" data-rev="quick" ${doneL.length?'':'disabled'}>Practicar</button></div></div>
  <h3 style="margin-top:28px">Biblioteca de teoría</h3><p class="mu">Relee cualquier lección desbloqueada, con sus comandos y calculadoras.</p>
- <div class="opts">${lib.map(x=>`<button class="opt" data-theory="${x.n.id}"><kbd>${x.n.mi}</kbd>${esc(x.n.t)}</button>`).join('')}</div>`;
+ <div class="opts">${lib.map(x=>`<button class="opt" data-theory="${x.n.id}"><kbd>${x.n.mi+1}</kbd>${esc(x.n.t)}</button>`).join('')}</div>`;
 }
 let fcI=0,fcOnlyNew=true;
 function vTarjetas(){
@@ -1130,7 +1675,7 @@ function vPerfil(){
  <div class="grid2"><div class="kpi" style="color:var(--yl)"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.6 3.6 5.5 6 5.5 11.2A5.5 5.5 0 0 1 6.5 13c0-2.6 1.5-4 2.3-6 .9 1.2 1.4 2.4 1.5 3.8C11.7 8.6 12.3 5.6 12 2z"/></svg><div><b>${streakNow()}</b><small>días de racha</small></div></div>
  <div class="kpi" style="color:var(--tl)"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><b>${st.xp}</b><small>XP total</small></div></div>
  <div class="kpi"><div><b>${acc}%</b><small>precisión</small></div></div><div class="kpi"><div><b>${ld}/${les.length}</b><small>lecciones</small></div></div></div>
- <h3>Avance por módulo</h3>${M.map((m,i)=>`<div class="prow"><span>${i} · ${esc(m.n)}</span><div class="track"><i style="width:${modPct(i)}%;background:${UC[i]}"></i></div><em>${modPct(i)}%</em></div>`).join('')}
+ <h3>Avance por módulo</h3>${M.map((m,i)=>`<div class="prow"><span>${i+1} · ${esc(m.n)}</span><div class="track"><i style="width:${modPct(i)}%;background:${UC[i]}"></i></div><em>${modPct(i)}%</em></div>`).join('')}
  <h3 style="margin-top:26px">Logros</h3><div class="badges">${B.map(b=>`<div class="bd ${b[2]?'':'off'}">${svg(b[2]?'star':'lock','')}<b>${b[0]}</b><span class="mu">${b[1]}</span></div>`).join('')}</div>
  <p class="mu" style="margin-top:28px">Tu progreso se guarda en este navegador y dispositivo.</p><button class="btn3 gh" id="reset">Reiniciar progreso</button>`;
 }
