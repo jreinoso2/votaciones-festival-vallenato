@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso Soporte TI N1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, serious and technical, like an operations team handbook
+   IDEA the course is a NOC/SOC route map: seven stations from zero to expert, the station light turns on as you finish it
+   PICTURE the route band at the top, a thick line with seven station rings that fill with your progress
+   COLOUR fixed night palette: graphite ground, teal from the job ad leads, signal red only for alerts and mistakes
+   TYPE IBM Plex Sans for everything, IBM Plex Mono only for commands
+   LAYOUT route band full width; below it lesson list left and lesson right on tablet/laptop; stacked under 760px */
+:root{color-scheme:dark;--bg:#0e1217;--sf:#151b22;--sf2:#1b232c;--ln:#27313c;--ink:#e8edf2;--mu:#9eabb8;--tl:#36c5b2;--tl2:#1f7f73;--rd:#ff5d52;--ok:#4cc38a;--yl:#e9c46a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--tl)}
+code,pre,kbd{font-family:"IBM Plex Mono",ui-monospace,monospace}
+code{background:var(--sf2);padding:1px 5px;border-radius:4px;font-size:.92em;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding:22px 0 6px}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance;font-weight:700}
+.sub{color:var(--mu);margin:6px 0 0;max-width:62ch}
+.tot{display:flex;align-items:center;gap:14px}
+.ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--tl) calc(var(--p)*1%),var(--ln) 0)}
+.ring b{width:58px;height:58px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:18px}
+.tot small{color:var(--mu);display:block;font-size:13px}
+.route{background:linear-gradient(180deg,#121920,#0e1217);border-block:1px solid var(--ln);margin-top:18px}
+.line{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:26px 0 18px;position:relative}
+.st{flex:1 0 118px;scroll-snap-align:start;position:relative;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;padding:0 6px;text-align:center;min-height:44px}
+.st::before{content:"";position:absolute;top:27px;left:0;right:0;height:8px;background:var(--ln)}
+.st.done::before,.st.half::before{background:var(--tl2)}
+.st:first-child::before{left:50%}.st:last-child::before{right:50%}
+.dot{position:relative;width:62px;height:62px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--tl) calc(var(--p)*1%),#2d3946 0);box-shadow:0 0 0 5px var(--bg)}
+.dot span{width:46px;height:46px;border-radius:50%;background:var(--sf);display:grid;place-items:center;font-weight:700;font-size:18px}
+.st.on .dot span{background:var(--tl);color:#06201c}
+.st em{display:block;font-style:normal;font-weight:600;font-size:14px;margin-top:10px;line-height:1.25}
+.st i{display:block;font-style:normal;color:var(--mu);font-size:13px}
+.st:focus-visible{outline:2px solid var(--tl);outline-offset:4px;border-radius:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 18px}
+.tab{background:var(--sf);border:1px solid var(--ln);color:var(--ink);font:inherit;font-size:15px;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:focus-visible,.btn:focus-visible,.ls button:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
+main{padding:28px 0 60px}
+.mh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:end;margin-bottom:22px}
+.mh h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0;letter-spacing:-.015em}
+.mh p{margin:6px 0 0;color:var(--mu);max-width:70ch}
+.lvl{font-size:14px;color:var(--tl);font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;align-items:start}
+.ls{position:sticky;top:14px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.ls button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:inherit;font-size:15px;padding:10px;border-radius:8px;cursor:pointer;min-height:44px;align-items:flex-start;line-height:1.35}
+.ls button:hover{background:var(--sf2)}
+.ls button.on{background:var(--sf2);box-shadow:inset 3px 0 0 var(--tl)}
+.ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #3a4756;display:grid;place-items:center;font-size:12px;margin-top:1px}
+.ck.y{background:var(--tl);border-color:var(--tl);color:#06201c}
+.ck.sq{border-radius:5px}
+article{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:clamp(18px,3vw,36px)}
+article h3{font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+article h4{font-size:18px;margin:26px 0 8px}
+article p,article li{max-width:72ch}
+article ul,article ol{padding-left:22px}
+article li{margin:4px 0}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--ln);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{background:var(--sf2);font-weight:600}
+tr:last-child td{border-bottom:0}
+.cb{position:relative;margin:14px 0}
+pre{background:#0a0e12;border:1px solid var(--ln);border-radius:10px;padding:14px 16px;padding-right:84px;overflow-x:auto;font-size:14px;line-height:1.55;margin:0;color:#d6e2ec}
+pre .c{color:#7d8c99}
+.cp{position:absolute;top:8px;right:8px;background:var(--sf2);color:var(--ink);border:1px solid var(--ln);border-radius:6px;font:inherit;font-size:13px;padding:5px 10px;cursor:pointer;min-height:32px}
+.box{border-radius:10px;padding:14px 16px;margin:16px 0;border:1px solid var(--ln);background:var(--sf2)}
+.box b:first-child{display:block;margin-bottom:4px}
+.box.pr{border-left:4px solid var(--tl)}
+.box.wa{border-left:4px solid var(--rd)}
+.box.ex{border-left:4px solid var(--yl)}
+.box p{margin:4px 0}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:28px;padding-top:18px;border-top:1px solid var(--ln)}
+.btn{background:var(--sf2);color:var(--ink);border:1px solid var(--ln);border-radius:8px;font:inherit;font-weight:500;padding:10px 16px;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--tl);color:#06201c;border-color:var(--tl);font-weight:600}
+.btn:disabled{opacity:.4;cursor:default}
+.q{border:1px solid var(--ln);border-radius:12px;padding:16px;margin:14px 0;background:var(--sf2)}
+.q p.t{margin:0 0 10px;font-weight:600}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;cursor:pointer;min-height:44px}
+.q label:hover{background:#222c37}
+.q input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--tl);flex:none}
+.q label.r{background:rgba(76,195,138,.14);outline:1px solid var(--ok)}
+.q label.w{background:rgba(255,93,82,.12);outline:1px solid var(--rd)}
+.q .e{display:none;margin:10px 0 0;color:var(--mu);font-size:15px}
+.q.sh .e{display:block}
+.score{font-size:20px;font-weight:600;margin:12px 0}
+.ctx{background:#0a0e12;border:1px solid var(--ln);border-radius:12px;padding:16px;margin:10px 0 6px}
+.ctx .tg{display:inline-block;background:var(--rd);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.tool{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;background:#0a0e12;border:1px solid var(--ln);border-radius:12px;padding:16px;margin:16px 0}
+.tool label{font-size:14px;color:var(--mu);display:block}
+.tool input{width:100%;font:16px "IBM Plex Mono",monospace;background:var(--sf);color:var(--ink);border:1px solid #3a4756;border-radius:8px;padding:10px;margin-top:4px}
+.tool input:focus{outline:2px solid var(--tl)}
+.out{font:15px/1.8 "IBM Plex Mono",monospace;white-space:pre-wrap}
+.out b{color:var(--tl);font-weight:500}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
+.gl div{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px 14px}
+.gl b{display:block}
+.gl span{color:var(--mu);font-size:15px}
+#gs{width:100%;max-width:440px;font:16px inherit;font-family:inherit;background:var(--sf);color:var(--ink);border:1px solid #3a4756;border-radius:8px;padding:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
+.card:hover{border-color:var(--tl)}
+.card b{display:block;font-size:17px;margin-bottom:4px}
+.card span{color:var(--mu);font-size:15px}
+.card i{display:block;font-style:normal;margin-top:10px;font-size:14px;color:var(--tl)}
+footer{border-top:1px solid var(--ln);padding:20px 0 34px;color:var(--mu);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.tst{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none}
+.tst.v{opacity:1}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.ls{position:static;display:flex;overflow-x:auto;gap:4px}.ls button{flex:0 0 auto;max-width:220px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px}pre{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div>
+   <h1>Analista de Soporte TI N1 · Ciberseguridad</h1>
+   <p class="sub">Curso de cero a experto con FortiGate, Bitdefender GravityZone, Windows Server, Linux, VPN, WAF y correo seguro.</p>
+  </div>
+  <div class="tot"><div class="ring" id="ring" style="--p:0"><b id="pct">0%</b></div><div><strong>Tu avance</strong><small id="cnt">0 de 0 lecciones</small><small id="qz">0 evaluaciones aprobadas</small></div></div>
+ </div>
+ <div class="route"><div class="wrap"><div class="line" id="line"></div><div class="tabs" id="tabs"></div></div></div>
+</header>
+<main><div class="wrap" id="view"><p>Cargando el curso…</p></div></main>
+<footer><div class="wrap"><span>Tu progreso se guarda en este navegador y en este dispositivo.</span><button class="btn" id="reset">Reiniciar progreso</button></div></footer>
+<div class="tst" id="tst"></div>
+<script>
+{
+/* ========= CONTENIDO DEL CURSO ========= */
+const M=[
+{id:'m0',n:'Fundamentos',lv:'Nivel 0 · Desde cero',t:'Fundamentos de computación, redes y seguridad',g:'Entender cómo funcionan un computador, una red y los ataques más comunes. Sin esto, nada de lo que sigue tiene sentido.',L:[
+{t:'Cómo funciona un computador',h:`
+<p>Un computador tiene <b>hardware</b> (las piezas físicas) y <b>software</b> (los programas). Entre ambos está el <b>sistema operativo</b> (Windows, Linux, macOS), que reparte la memoria, el procesador y el disco entre los programas.</p>
+<div class="tw"><table><tr><th>Pieza</th><th>Qué hace</th><th>Síntoma cuando falla o se llena</th></tr>
+<tr><td>CPU (procesador)</td><td>Ejecuta las instrucciones</td><td>Equipo lento, ventilador al máximo, CPU al 100%</td></tr>
+<tr><td>RAM (memoria)</td><td>Guarda lo que se está usando ahora</td><td>Programas que se cierran, lentitud al cambiar de ventana</td></tr>
+<tr><td>Disco (HDD/SSD)</td><td>Guarda archivos de forma permanente</td><td>Disco al 100%, errores al guardar, no actualiza</td></tr>
+<tr><td>Tarjeta de red (NIC)</td><td>Conecta el equipo a la red</td><td>Sin internet, "red no identificada"</td></tr></table></div>
+<h4>Procesos y servicios</h4>
+<p>Un <b>proceso</b> es un programa en ejecución. Un <b>servicio</b> es un proceso que corre en segundo plano, sin ventana, normalmente desde que arranca el equipo. El agente del antivirus, el cliente VPN o el servidor web son servicios. En soporte vas a revisar mucho si un servicio está <i>iniciado</i> o <i>detenido</i>.</p>
+<div class="box pr"><b>En la práctica</b><p>Cuando un usuario dice "el antivirus no funciona", lo primero es comprobar si el servicio del agente está corriendo y si el equipo aparece en línea en la consola.</p></div>
+<h4>Cliente y servidor</h4>
+<p>Un <b>cliente</b> pide algo (tu navegador). Un <b>servidor</b> lo entrega (la página web). Casi todo en una empresa funciona así: correo, archivos compartidos, autenticación, aplicaciones.</p>`},
+{t:'Qué es una red y el modelo OSI',h:`
+<p>Una <b>red</b> son equipos conectados para intercambiar datos. Una <b>LAN</b> es la red de una oficina; una <b>WAN</b> une sedes lejanas; <b>Internet</b> es la red de redes.</p>
+<div class="tw"><table><tr><th>Equipo</th><th>Función</th></tr>
+<tr><td>Switch</td><td>Conecta equipos dentro de la misma red local (usa direcciones MAC)</td></tr>
+<tr><td>Router</td><td>Conecta redes distintas entre sí y elige el camino (usa direcciones IP)</td></tr>
+<tr><td>Firewall</td><td>Router con seguridad: decide qué tráfico se permite o se bloquea</td></tr>
+<tr><td>Access point</td><td>Da acceso inalámbrico (Wi-Fi) a la red</td></tr></table></div>
+<h4>El modelo OSI en 7 capas</h4>
+<p>Es un mapa para ordenar los problemas. Cuando algo falla, se revisa de abajo hacia arriba.</p>
+<div class="tw"><table><tr><th>#</th><th>Capa</th><th>Ejemplos</th><th>Pregunta de diagnóstico</th></tr>
+<tr><td>7</td><td>Aplicación</td><td>HTTP, DNS, SMTP</td><td>¿La aplicación responde?</td></tr>
+<tr><td>6</td><td>Presentación</td><td>TLS, cifrado</td><td>¿El certificado es válido?</td></tr>
+<tr><td>5</td><td>Sesión</td><td>Sesiones, login</td><td>¿La sesión se mantiene?</td></tr>
+<tr><td>4</td><td>Transporte</td><td>TCP, UDP, puertos</td><td>¿El puerto está abierto?</td></tr>
+<tr><td>3</td><td>Red</td><td>IP, rutas, ICMP</td><td>¿Hay ping? ¿Hay ruta?</td></tr>
+<tr><td>2</td><td>Enlace</td><td>MAC, switch, VLAN</td><td>¿Está en la VLAN correcta?</td></tr>
+<tr><td>1</td><td>Física</td><td>Cable, Wi-Fi, luces</td><td>¿Está conectado el cable?</td></tr></table></div>
+<p>En la práctica se usa más el <b>modelo TCP/IP</b>, de 4 capas: Acceso a red (1+2), Internet (3), Transporte (4) y Aplicación (5+6+7).</p>
+<div class="box ex"><b>Ejercicio</b><p>Un usuario no abre una página web pero sí tiene ping a 8.8.8.8. ¿En qué capas ya no está el problema? (Respuesta: 1, 2 y 3 funcionan; revisa DNS y la aplicación).</p></div>`},
+{t:'Direcciones IP, máscara y subredes',h:`
+<p>Una <b>dirección IPv4</b> son 4 números de 0 a 255, por ejemplo <code>192.168.10.25</code>. La <b>máscara</b> indica qué parte es la red y qué parte el equipo. <code>/24</code> equivale a <code>255.255.255.0</code>: los tres primeros números son la red.</p>
+<ul><li><b>Puerta de enlace (gateway):</b> el router por el que el equipo sale de su red. Si está mal, el equipo ve su red local pero no internet.</li>
+<li><b>IP privadas:</b> 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16. No salen a internet sin NAT.</li>
+<li><b>169.254.x.x (APIPA):</b> el equipo no consiguió IP del DHCP. Señal clara de problema de red o de DHCP.</li>
+<li><b>127.0.0.1:</b> el propio equipo (localhost).</li></ul>
+<h4>Calculadora de subredes</h4>
+<p>Escribe una IP con su prefijo y mira cómo cambia la red. Prueba <code>10.20.30.40/22</code> o <code>172.16.5.130/26</code>.</p>
+<div class="tool"><div><label for="ipc">IP / prefijo</label><input id="ipc" value="192.168.10.25/24" autocomplete="off" spellcheck="false"></div><div class="out" id="ipo"></div></div>
+<div class="tw"><table><tr><th>Prefijo</th><th>Máscara</th><th>Equipos útiles</th></tr>
+<tr><td>/30</td><td>255.255.255.252</td><td>2 (enlaces punto a punto)</td></tr>
+<tr><td>/27</td><td>255.255.255.224</td><td>30</td></tr>
+<tr><td>/24</td><td>255.255.255.0</td><td>254</td></tr>
+<tr><td>/22</td><td>255.255.252.0</td><td>1.022</td></tr>
+<tr><td>/16</td><td>255.255.0.0</td><td>65.534</td></tr></table></div>
+<div class="box pr"><b>En la práctica</b><p>Dos equipos se ven directamente solo si están en la misma subred. Si no, el tráfico pasa por el gateway, y ahí suele haber un firewall con reglas.</p></div>`},
+{t:'Puertos y protocolos',h:`
+<p>La IP lleva el paquete al equipo correcto; el <b>puerto</b> lo lleva al servicio correcto dentro del equipo. Hay dos protocolos de transporte:</p>
+<ul><li><b>TCP:</b> confirma cada entrega. Antes de hablar hace el saludo de 3 pasos (SYN, SYN-ACK, ACK). Lo usan la web, el correo y RDP.</li>
+<li><b>UDP:</b> envía sin confirmar. Es más rápido. Lo usan DNS, VoIP, streaming y la fase IKE de las VPN.</li></ul>
+<div class="tw"><table><tr><th>Puerto</th><th>Protocolo</th><th>Uso</th></tr>
+<tr><td>20/21</td><td>TCP</td><td>FTP</td></tr><tr><td>22</td><td>TCP</td><td>SSH (administración Linux, equipos de red)</td></tr>
+<tr><td>25 / 587</td><td>TCP</td><td>SMTP (envío de correo)</td></tr><tr><td>53</td><td>UDP/TCP</td><td>DNS</td></tr>
+<tr><td>67/68</td><td>UDP</td><td>DHCP</td></tr><tr><td>80 / 443</td><td>TCP</td><td>HTTP / HTTPS</td></tr>
+<tr><td>123</td><td>UDP</td><td>NTP (hora)</td></tr><tr><td>389 / 636</td><td>TCP</td><td>LDAP / LDAPS (Active Directory)</td></tr>
+<tr><td>445</td><td>TCP</td><td>SMB (carpetas compartidas)</td></tr><tr><td>500 / 4500</td><td>UDP</td><td>IKE e IPsec NAT-T (VPN)</td></tr>
+<tr><td>3389</td><td>TCP</td><td>RDP (escritorio remoto)</td></tr><tr><td>1812/1813</td><td>UDP</td><td>RADIUS</td></tr></table></div>
+<div class="box wa"><b>Cuidado</b><p>Que un servidor responda a ping no significa que su servicio funcione. El ping usa ICMP, no el puerto de la aplicación. Siempre prueba también el puerto.</p></div>`},
+{t:'DNS y DHCP',h:`
+<h4>DNS: la agenda de internet</h4>
+<p>Traduce nombres (<code>correo.empresa.com</code>) a direcciones IP. Si el DNS falla, "no hay internet" aunque la red funcione.</p>
+<div class="tw"><table><tr><th>Registro</th><th>Para qué sirve</th></tr>
+<tr><td>A / AAAA</td><td>Nombre a IPv4 / IPv6</td></tr><tr><td>CNAME</td><td>Alias de otro nombre</td></tr>
+<tr><td>MX</td><td>Servidor que recibe el correo del dominio</td></tr><tr><td>TXT</td><td>Texto libre: aquí viven SPF, DKIM y DMARC</td></tr>
+<tr><td>PTR</td><td>IP a nombre (DNS inverso)</td></tr></table></div>
+<h4>DHCP: entrega automática de IP</h4>
+<p>Cuando un equipo se conecta, pide configuración y el servidor DHCP le presta (<i>lease</i>) una IP, la máscara, el gateway y los DNS. El proceso se llama <b>DORA</b>: Discover, Offer, Request, Acknowledge.</p>
+<div class="cb"><pre><span class="c"># Windows: renovar IP y limpiar caché DNS</span>
+ipconfig /release
+ipconfig /renew
+ipconfig /flushdns
+nslookup correo.empresa.com</pre></div>
+<div class="box pr"><b>En la práctica</b><p>Si un equipo tiene 169.254.x.x, el DHCP no respondió: revisa cable o Wi-Fi, VLAN del puerto y si el ámbito DHCP se quedó sin direcciones.</p></div>`},
+{t:'Conceptos base de ciberseguridad',h:`
+<p>La seguridad protege tres cosas, la <b>tríada CIA</b>:</p>
+<ul><li><b>Confidencialidad:</b> solo quien debe ve la información.</li><li><b>Integridad:</b> nadie la altera sin permiso.</li><li><b>Disponibilidad:</b> está accesible cuando se necesita. Gran parte del trabajo N1 es cuidar esto.</li></ul>
+<div class="tw"><table><tr><th>Término</th><th>Significado</th><th>Ejemplo</th></tr>
+<tr><td>Vulnerabilidad</td><td>Debilidad</td><td>Windows sin parchear</td></tr>
+<tr><td>Amenaza</td><td>Lo que puede aprovecharla</td><td>Un ransomware</td></tr>
+<tr><td>Riesgo</td><td>Probabilidad × impacto</td><td>Alto si el servidor expuesto tiene datos críticos</td></tr>
+<tr><td>Incidente</td><td>Algo que ya afectó la seguridad</td><td>Equipo cifrado por ransomware</td></tr></table></div>
+<h4>Ataques que vas a ver</h4>
+<ul><li><b>Phishing:</b> correo falso para robar credenciales o instalar malware. Es la entrada número uno.</li>
+<li><b>Malware:</b> virus, troyanos, ransomware (cifra y pide rescate), spyware, keyloggers.</li>
+<li><b>Fuerza bruta:</b> muchos intentos de contraseña. Se ve como muchos eventos 4625 o fallos de login en la VPN.</li>
+<li><b>Inyección SQL y XSS:</b> ataques a aplicaciones web. Los frena el WAF.</li>
+<li><b>DDoS:</b> saturar un servicio para tumbarlo.</li></ul>
+<h4>Defensa en profundidad</h4>
+<p>Varias capas que se complementan: firewall en el perímetro, WAF delante de las webs, antispam en el correo, EDR en cada equipo, MFA en los accesos y personas capacitadas. Tú vas a vigilar varias de esas capas.</p>`}
+],Q:[
+{q:'Un equipo tiene la IP 169.254.12.8. ¿Qué indica?',o:['Que tiene IP pública','Que no obtuvo IP del servidor DHCP','Que el DNS está caído','Que está en la VPN'],a:1,e:'169.254.x.x es APIPA: el equipo se asignó una IP a sí mismo porque no recibió respuesta del DHCP.'},
+{q:'¿En qué capa OSI trabajan los puertos TCP y UDP?',o:['Capa 2','Capa 3','Capa 4','Capa 7'],a:2,e:'Los puertos pertenecen a la capa de transporte (4).'},
+{q:'Un usuario hace ping a 8.8.8.8 pero no abre ninguna web por nombre. Lo más probable:',o:['Cable dañado','Problema de DNS','Tarjeta de red sin driver','VLAN incorrecta'],a:1,e:'Si hay conectividad IP pero los nombres no resuelven, el sospechoso es el DNS.'},
+{q:'¿Cuántos equipos útiles tiene una red /24?',o:['256','254','255','128'],a:1,e:'256 direcciones menos la de red y la de broadcast: 254.'},
+{q:'¿Qué puerto usa RDP?',o:['22','443','3389','445'],a:2,e:'El escritorio remoto de Windows usa TCP 3389.'},
+{q:'Muchos intentos fallidos de contraseña sobre una misma cuenta sugieren:',o:['Phishing','Fuerza bruta','DDoS','Inyección SQL'],a:1,e:'Repetidos fallos de autenticación son la firma típica de un ataque de fuerza bruta.'}
+]},
+{id:'m1',n:'Mesa de ayuda',lv:'Nivel 1 · Básico',t:'Mesa de ayuda, ITIL y gestión de tickets',g:'Atender, diagnosticar, documentar y escalar como lo pide la oferta: con orden, con evidencias y a tiempo.',L:[
+{t:'Niveles de soporte y escalamiento',h:`
+<div class="tw"><table><tr><th>Nivel</th><th>Quién</th><th>Qué hace</th></tr>
+<tr><td>N1</td><td>Tú</td><td>Recibe, registra, clasifica, hace el diagnóstico inicial, resuelve lo conocido con runbooks, monitorea alertas y escala</td></tr>
+<tr><td>N2</td><td>Especialistas</td><td>Análisis profundo, cambios de configuración, casos complejos</td></tr>
+<tr><td>N3</td><td>Ingeniería o fabricante</td><td>Arquitectura, bugs, soporte del fabricante (Fortinet TAC, Bitdefender)</td></tr></table></div>
+<h4>Cuándo escalar</h4>
+<ul><li>El caso no tiene runbook o el runbook se agotó sin éxito.</li><li>Requiere un cambio de configuración que N1 no tiene permitido.</li>
+<li>Hay riesgo de seguridad real (malware activo, posible compromiso de cuenta).</li><li>El SLA está por vencerse.</li><li>Afecta a muchos usuarios o a un servicio crítico.</li></ul>
+<div class="box wa"><b>Cuidado</b><p>Escalar a tiempo no es un fracaso, es parte del trabajo. Lo que sí es grave es escalar sin información, o tarde. La oferta lo dice: "escalando de manera oportuna".</p></div>`},
+{t:'ITIL: incidente, solicitud, problema y cambio',h:`
+<p><b>ITIL 4</b> es el marco de buenas prácticas que usan casi todas las mesas de servicio. Las herramientas <b>ITSM</b> (ServiceNow, Jira Service Management, GLPI, Freshservice, ManageEngine) lo aplican.</p>
+<div class="tw"><table><tr><th>Tipo</th><th>Definición</th><th>Ejemplo</th></tr>
+<tr><td>Incidente</td><td>Interrupción o degradación de un servicio</td><td>La VPN no conecta</td></tr>
+<tr><td>Solicitud de servicio</td><td>Pedido de algo estándar, no hay falla</td><td>Crear usuario, dar acceso a una carpeta</td></tr>
+<tr><td>Problema</td><td>Causa raíz de uno o varios incidentes</td><td>El túnel cae todos los días a las 2 a.m.</td></tr>
+<tr><td>Cambio</td><td>Modificación controlada de la infraestructura</td><td>Agregar una regla en el firewall</td></tr></table></div>
+<h4>Prioridad = impacto × urgencia</h4>
+<div class="tw"><table><tr><th>Impacto \\ Urgencia</th><th>Alta</th><th>Media</th><th>Baja</th></tr>
+<tr><td><b>Alto</b> (muchos usuarios, servicio crítico)</td><td>P1 Crítica</td><td>P2 Alta</td><td>P3 Media</td></tr>
+<tr><td><b>Medio</b> (un área)</td><td>P2 Alta</td><td>P3 Media</td><td>P4 Baja</td></tr>
+<tr><td><b>Bajo</b> (una persona)</td><td>P3 Media</td><td>P4 Baja</td><td>P5 Planificada</td></tr></table></div>
+<p class="sub">Matriz de ejemplo: cada empresa define la suya.</p>`},
+{t:'Ciclo de vida del ticket y SLA',h:`
+<ol><li><b>Registro:</b> quién, qué, desde cuándo, cómo contactarlo.</li><li><b>Clasificación:</b> tipo, categoría, servicio afectado.</li>
+<li><b>Priorización:</b> impacto × urgencia.</li><li><b>Diagnóstico inicial:</b> preguntas y pruebas del runbook.</li>
+<li><b>Resolución o escalamiento.</b></li><li><b>Confirmación con el usuario.</b></li><li><b>Cierre</b> con solución documentada.</li></ol>
+<h4>SLA, OLA y tiempos</h4>
+<ul><li><b>SLA:</b> acuerdo con el cliente (por ejemplo, P1: respuesta en 15 minutos, solución en 4 horas).</li>
+<li><b>OLA:</b> acuerdo interno entre equipos (N1 con N2).</li><li><b>Tiempo de respuesta:</b> hasta que alguien toma el caso.</li>
+<li><b>Tiempo de resolución:</b> hasta que el servicio vuelve.</li><li><b>MTTR:</b> tiempo medio de reparación.</li></ul>
+<div class="box pr"><b>En la práctica</b><p>Los estados "En espera de usuario" o "En espera de proveedor" suelen detener el reloj del SLA. Úsalos solo cuando sea verdad y deja anotado por qué.</p></div>`},
+{t:'Cómo documentar un ticket',h:`
+<p>Escribe pensando en que otra persona, a las 3 a.m., tiene que continuar tu caso sin llamarte. Usa siempre la misma estructura:</p>
+<div class="cb"><pre>RESUMEN: Usuario sin conexión VPN SSL desde casa
+USUARIO / SEDE: Ana Pérez, Finanzas, teletrabajo
+INICIO: 04/12 08:40 · IMPACTO: 1 usuario · PRIORIDAD: P4
+SÍNTOMA: FortiClient se queda en 98% y muestra "credential or ssl vpn configuration is wrong (-7200)"
+PRUEBAS REALIZADAS:
+ 1. Internet del usuario OK (navega a sitios públicos)
+ 2. Usuario activo en AD, sin bloqueo (Get-ADUser)
+ 3. Log VPN en FortiGate: fallo de autenticación a las 08:41
+ 4. Contraseña vencida el 03/12
+ACCIÓN: Se guía al usuario para cambiar contraseña según runbook RB-VPN-02
+RESULTADO: Conecta a las 09:05. Usuario confirma acceso.
+ESTADO: Resuelto · CAUSA: Contraseña expirada</pre></div>
+<div class="box wa"><b>Cuidado</b><p>Nunca escribas contraseñas, códigos MFA ni datos personales sensibles en el ticket. Adjunta capturas con la información sensible tapada.</p></div>`},
+{t:'Runbooks y procedimientos',h:`
+<p>Un <b>runbook</b> es una receta paso a paso para un caso conocido: qué revisar, en qué orden, qué hacer con cada resultado y cuándo escalar. La oferta pide aplicarlos "estrictamente": en operaciones de seguridad, improvisar cambios puede abrir huecos o cortar servicios.</p>
+<div class="cb"><pre>RB-EDR-01 · Endpoint desconectado en GravityZone
+Objetivo: recuperar la comunicación del agente con la consola
+1. Verificar en Red > equipo: última conexión y estado
+2. ¿El equipo responde a ping? NO → validar con el usuario si está encendido; documentar y cerrar si está apagado
+3. ¿El servicio EPSecurityService está en ejecución? NO → reiniciar el equipo; si persiste, ESCALAR N2
+4. ¿Hay salida a la consola en la nube por 443? NO → revisar proxy o firewall; ESCALAR N2 Redes
+5. Esperar 15 min y confirmar que aparece en línea y actualizado
+Escalar si: el agente está dañado, requiere reinstalación o el equipo tiene incidentes abiertos</pre></div>
+<div class="box ex"><b>Ejercicio</b><p>Escribe un runbook para "usuario bloqueado en Active Directory" usando la misma estructura. Lo necesitarás en el módulo de sistemas.</p></div>`},
+{t:'Comunicación con el usuario y con N2',h:`
+<ul><li><b>Escucha y repite</b> lo que entendiste: "Entonces, desde las 8:40 no conecta a la VPN, ¿correcto?".</li>
+<li><b>Preguntas clave:</b> ¿desde cuándo?, ¿qué cambió?, ¿le pasa a otros?, ¿qué mensaje exacto aparece?, ¿puede enviar una captura?</li>
+<li><b>Expectativas:</b> di qué vas a hacer y cuándo darás noticias. Nunca prometas un tiempo que no controlas.</li>
+<li><b>Lenguaje simple:</b> evita siglas con el usuario final.</li></ul>
+<h4>Plantilla de escalamiento a N2</h4>
+<div class="cb"><pre>Escalamiento P2 · Túnel IPsec Sede Norte caído
+Desde: 02:14 · Impacto: 35 usuarios sin ERP en Sede Norte
+Evidencia: get vpn ipsec tunnel summary → 'SEDE-NORTE' 0/1 selectors up
+Log IKE: "negotiation timeout" contra 203.0.113.10
+Ya revisado: internet local OK, ping a peer sin respuesta, ISP sin incidencias reportadas
+Runbook RB-VPN-05 aplicado hasta el paso 4 sin éxito
+Necesito: revisión de fase 1 / contacto con el ISP de la sede</pre></div>`}
+],Q:[
+{q:'Un usuario pide acceso a una carpeta compartida. ¿Qué tipo de ticket es?',o:['Incidente','Solicitud de servicio','Problema','Cambio'],a:1,e:'No hay nada roto: es un pedido estándar, una solicitud de servicio.'},
+{q:'El firewall de la sede principal cae y 300 personas no tienen internet. Prioridad:',o:['P1','P3','P4','P5'],a:0,e:'Impacto alto y urgencia alta: crítica, P1.'},
+{q:'Diez incidentes iguales cada lunes indican que debes abrir un:',o:['Cambio','Problema','Requerimiento','Nuevo incidente'],a:1,e:'Un problema investiga la causa raíz de incidentes repetidos.'},
+{q:'¿Qué NO debe ir nunca en un ticket?',o:['Las pruebas realizadas','La hora de inicio','La contraseña del usuario','El mensaje de error'],a:2,e:'Credenciales y códigos MFA jamás se registran.'},
+{q:'Aplicaste el runbook completo y el problema sigue. ¿Qué haces?',o:['Pruebo cambios en el firewall','Escalo a N2 con la evidencia','Cierro el ticket','Espero al día siguiente'],a:1,e:'Agotado el runbook, se escala con todo lo realizado documentado.'},
+{q:'¿Qué mide el tiempo de respuesta del SLA?',o:['Hasta que se resuelve','Hasta que alguien toma el caso','Hasta que el usuario confirma','El tiempo de cierre'],a:1,e:'Respuesta es la primera atención; resolución es la restauración del servicio.'}
+]},
+{id:'m2',n:'Sistemas',lv:'Nivel 2 · Intermedio',t:'Windows, Windows Server y Linux para soporte',g:'Manejar los sistemas que vas a diagnosticar todos los días: comandos, Active Directory, eventos y logs.',L:[
+{t:'Comandos de diagnóstico en Windows',h:`
+<p>Abre <b>PowerShell</b> (o CMD) y practica cada uno de estos. Son tu caja de herramientas diaria.</p>
+<div class="cb"><pre><span class="c"># Configuración de red completa</span>
+ipconfig /all
+<span class="c"># Conectividad y ruta</span>
+ping 10.0.0.1 -n 4
+tracert 8.8.8.8
+<span class="c"># Resolución de nombres</span>
+nslookup intranet.empresa.local
+<span class="c"># Probar un puerto concreto (mejor que ping)</span>
+Test-NetConnection srv-erp -Port 443
+<span class="c"># Conexiones y puertos en escucha, con el proceso</span>
+netstat -ano | findstr :3389
+<span class="c"># Información del equipo</span>
+systeminfo
+hostname
+whoami /all</pre></div>
+<div class="cb"><pre><span class="c"># Servicios</span>
+Get-Service | Where-Object Status -eq 'Stopped'
+Get-Service -Name EPSecurityService
+Restart-Service -Name Spooler
+<span class="c"># Procesos que más CPU usan</span>
+Get-Process | Sort-Object CPU -Descending | Select-Object -First 10
+<span class="c"># Espacio en disco</span>
+Get-PSDrive -PSProvider FileSystem</pre></div>
+<div class="box pr"><b>En la práctica</b><p><code>Test-NetConnection</code> responde "TcpTestSucceeded: True/False". Es la forma más rápida de saber si un firewall bloquea un puerto entre el equipo y el servidor.</p></div>`},
+{t:'Windows Server y Active Directory',h:`
+<p><b>Active Directory (AD)</b> es el directorio central de usuarios, equipos y grupos. El servidor que lo aloja es el <b>controlador de dominio (DC)</b>. Casi todo (correo, VPN, Wi-Fi corporativo) se autentica contra AD.</p>
+<ul><li><b>Usuarios y grupos:</b> los permisos se dan a grupos, no a personas.</li><li><b>Unidades organizativas (OU):</b> carpetas para ordenar objetos y aplicar políticas.</li>
+<li><b>GPO:</b> políticas que configuran equipos y usuarios en masa (fondo de pantalla, bloqueo de USB, mapeo de unidades).</li></ul>
+<div class="cb"><pre><span class="c"># Requiere el módulo ActiveDirectory (RSAT)</span>
+Get-ADUser jperez -Properties LockedOut,Enabled,PasswordExpired,LastLogonDate,pwdLastSet
+Unlock-ADAccount -Identity jperez
+Search-ADAccount -LockedOut | Select-Object Name,SamAccountName
+Get-ADPrincipalGroupMembership jperez | Select-Object Name
+<span class="c"># Políticas aplicadas en el equipo del usuario</span>
+gpresult /r
+gpupdate /force
+<span class="c"># ¿El equipo confía en el dominio?</span>
+Test-ComputerSecureChannel -Verbose</pre></div>
+<div class="box wa"><b>Cuidado</b><p>Si una cuenta se bloquea una y otra vez, no la desbloquees sin más: puede ser un ataque de fuerza bruta o un dispositivo con la contraseña vieja guardada. Busca el origen con el evento 4740 en el DC.</p></div>
+<p>Herramientas gráficas: <b>Usuarios y equipos de Active Directory</b> (dsa.msc), <b>Administración de directivas de grupo</b> (gpmc.msc), <b>DNS</b> (dnsmgmt.msc), <b>DHCP</b> (dhcpmgmt.msc) y <b>Administrador del servidor</b>.</p>`},
+{t:'Visor de eventos: los IDs que importan',h:`
+<p>Abre <code>eventvwr.msc</code>. Los registros principales son <b>Sistema</b>, <b>Aplicación</b> y <b>Seguridad</b>. Filtra por ID para encontrar rápido.</p>
+<div class="tw"><table><tr><th>ID</th><th>Registro</th><th>Significado</th></tr>
+<tr><td>4624</td><td>Seguridad</td><td>Inicio de sesión correcto</td></tr><tr><td>4625</td><td>Seguridad</td><td>Inicio de sesión fallido</td></tr>
+<tr><td>4740</td><td>Seguridad (DC)</td><td>Cuenta bloqueada: indica el equipo de origen</td></tr><tr><td>4720</td><td>Seguridad</td><td>Cuenta de usuario creada</td></tr>
+<tr><td>4728 / 4732</td><td>Seguridad</td><td>Usuario agregado a un grupo (vigilar grupos de administradores)</td></tr>
+<tr><td>4672</td><td>Seguridad</td><td>Inicio de sesión con privilegios especiales</td></tr>
+<tr><td>7036</td><td>Sistema</td><td>Un servicio cambió de estado</td></tr><tr><td>1074</td><td>Sistema</td><td>Apagado o reinicio iniciado por un usuario o proceso</td></tr>
+<tr><td>6008 / 41</td><td>Sistema</td><td>Apagado inesperado / pérdida de energía</td></tr></table></div>
+<div class="cb"><pre><span class="c"># Últimos 20 bloqueos de cuenta (ejecutar en el DC)</span>
+Get-WinEvent -FilterHashtable @{LogName='Security';Id=4740} -MaxEvents 20 |
+  Select-Object TimeCreated,@{n='Detalle';e={$_.Message.Split([char]10)[0]}}
+<span class="c"># Logins fallidos de la última hora</span>
+Get-WinEvent -FilterHashtable @{LogName='Security';Id=4625;StartTime=(Get-Date).AddHours(-1)}</pre></div>`},
+{t:'Linux desde cero',h:`
+<p>Muchos servidores, appliances y herramientas de monitoreo usan Linux. Te conectas por <b>SSH</b>: <code>ssh usuario@10.0.0.20</code>.</p>
+<div class="cb"><pre>pwd                 <span class="c"># dónde estoy</span>
+ls -lah             <span class="c"># listar con permisos y ocultos</span>
+cd /var/log         <span class="c"># cambiar de carpeta</span>
+cat archivo.txt     <span class="c"># ver un archivo</span>
+less archivo.log    <span class="c"># ver un archivo largo (q para salir)</span>
+grep -i error app.log   <span class="c"># buscar texto</span>
+sudo comando        <span class="c"># ejecutar como administrador</span>
+whoami ; id         <span class="c"># usuario actual y grupos</span></pre></div>
+<h4>Permisos</h4>
+<p><code>-rwxr-x---</code> se lee en tres grupos: dueño (rwx), grupo (r-x) y otros (---). r = leer (4), w = escribir (2), x = ejecutar (1). Por eso <code>chmod 750</code> deja ese mismo resultado.</p>
+<h4>Estructura que debes conocer</h4>
+<div class="tw"><table><tr><th>Ruta</th><th>Contenido</th></tr><tr><td>/etc</td><td>Configuración</td></tr><tr><td>/var/log</td><td>Logs</td></tr>
+<tr><td>/home</td><td>Carpetas de usuarios</td></tr><tr><td>/opt</td><td>Software de terceros (por ejemplo, agentes de seguridad)</td></tr><tr><td>/tmp</td><td>Temporales</td></tr></table></div>`},
+{t:'Diagnóstico en servidores Linux',h:`
+<div class="cb"><pre><span class="c"># Servicios (systemd)</span>
+systemctl status nginx
+sudo systemctl restart nginx
+systemctl --failed
+<span class="c"># Logs</span>
+journalctl -u nginx --since "1 hour ago"
+sudo tail -f /var/log/syslog        <span class="c"># Debian/Ubuntu</span>
+sudo tail -f /var/log/messages      <span class="c"># RHEL/Rocky</span>
+<span class="c"># Red</span>
+ip a                    <span class="c"># interfaces e IP</span>
+ip r                    <span class="c"># tabla de rutas</span>
+ss -tulpn               <span class="c"># puertos en escucha y proceso</span>
+dig empresa.com MX +short
+curl -I https://intranet.empresa.com
+<span class="c"># Recursos</span>
+df -h ; free -h ; uptime ; top</pre></div>
+<div class="box pr"><b>En la práctica</b><p>Un servicio "caído" muchas veces es un disco lleno. Antes de reiniciar nada, mira <code>df -h</code>. Si / está al 100%, el servicio no puede escribir sus logs y se detiene.</p></div>
+<div class="box ex"><b>Ejercicio</b><p>Instala Ubuntu Server en VirtualBox, instala nginx (<code>sudo apt install nginx</code>), detén el servicio y diagnostica con <code>systemctl</code>, <code>ss</code> y <code>curl</code> como si no supieras qué pasó.</p></div>`}
+],Q:[
+{q:'¿Qué comando prueba si el puerto 443 de un servidor responde desde Windows?',o:['ping srv -t','Test-NetConnection srv -Port 443','ipconfig /all','tracert srv'],a:1,e:'Test-NetConnection con -Port hace una conexión TCP real al puerto.'},
+{q:'¿Qué evento indica que una cuenta de AD quedó bloqueada?',o:['4624','4625','4740','7036'],a:2,e:'El 4740 se registra en el controlador de dominio y muestra el equipo de origen.'},
+{q:'Un servicio en Linux no arranca. ¿Qué revisas primero?',o:['systemctl status y journalctl','Reinstalar el sistema','Cambiar la IP','Reiniciar el switch'],a:0,e:'El estado del servicio y su log dicen el motivo.'},
+{q:'¿Qué comando muestra los puertos en escucha en Linux?',o:['ls -la','ss -tulpn','df -h','chmod 755'],a:1,e:'ss -tulpn lista sockets TCP/UDP en escucha con su proceso.'},
+{q:'Los permisos 750 significan:',o:['Todos pueden todo','Dueño todo, grupo leer y ejecutar, otros nada','Solo lectura','Dueño nada'],a:1,e:'7=rwx, 5=r-x, 0=---.'},
+{q:'Para forzar la aplicación de GPO en un equipo:',o:['gpresult /r','gpupdate /force','ipconfig /renew','sfc /scannow'],a:1,e:'gpupdate /force reaplica las políticas; gpresult /r solo las muestra.'}
+]},
+{id:'m3',n:'Redes',lv:'Nivel 3 · Intermedio',t:'Redes en la práctica: reglas, NAT y VPN',g:'Revisar conexiones, reglas de red y túneles VPN con un método, no a ciegas.',L:[
+{t:'Método de diagnóstico de red',h:`
+<p>Sigue siempre el mismo orden. Te ahorra horas y deja una evidencia limpia para escalar.</p>
+<ol><li><b>Alcance:</b> ¿un usuario, un área, una sede o todos? ¿Desde cuándo? ¿Qué cambió?</li>
+<li><b>Capa 1-2:</b> cable, Wi-Fi, luces del puerto, VLAN.</li><li><b>Capa 3:</b> IP, máscara, gateway. <code>ping</code> al gateway, luego a una IP externa.</li>
+<li><b>DNS:</b> <code>nslookup</code> del nombre del servicio.</li><li><b>Capa 4:</b> <code>Test-NetConnection</code> al puerto del servicio.</li>
+<li><b>Ruta:</b> <code>tracert</code> para ver dónde se corta.</li><li><b>Firewall:</b> buscar en los logs si el tráfico se permite o se deniega.</li>
+<li><b>Aplicación:</b> ¿responde? ¿Certificado? ¿Credenciales?</li></ol>
+<div class="box pr"><b>En la práctica</b><p>Si solo falla para un usuario, el problema casi siempre está en su equipo o su cuenta. Si falla para todos, mira la red, el firewall o el servicio.</p></div>`},
+{t:'Cómo leer una regla de firewall',h:`
+<p>Toda regla responde: <b>de dónde</b>, <b>hacia dónde</b>, <b>qué servicio</b>, <b>cuándo</b> y <b>qué hacer</b>.</p>
+<div class="tw"><table><tr><th>ID</th><th>Entrada → Salida</th><th>Origen</th><th>Destino</th><th>Servicio</th><th>Acción</th><th>NAT</th></tr>
+<tr><td>10</td><td>LAN → WAN</td><td>Red_Usuarios</td><td>all</td><td>HTTP, HTTPS, DNS</td><td>ACCEPT</td><td>Sí</td></tr>
+<tr><td>11</td><td>LAN → DMZ</td><td>Red_Usuarios</td><td>SRV_ERP</td><td>TCP_8443</td><td>ACCEPT</td><td>No</td></tr>
+<tr><td>12</td><td>WAN → DMZ</td><td>all</td><td>VIP_Web</td><td>HTTPS</td><td>ACCEPT</td><td>-</td></tr>
+<tr><td>0</td><td>any</td><td>all</td><td>all</td><td>ALL</td><td>DENY implícito</td><td>-</td></tr></table></div>
+<ul><li>Las reglas se evalúan <b>de arriba hacia abajo</b>; gana la primera que coincide.</li><li>Al final existe una <b>denegación implícita</b>: lo que no se permite, se bloquea.</li>
+<li><b>NAT de origen (SNAT):</b> traduce IP privadas a la IP pública para salir a internet.</li><li><b>NAT de destino (DNAT / VIP):</b> publica un servidor interno hacia internet.</li></ul>
+<div class="box wa"><b>Cuidado</b><p>Como N1 tu función es <b>verificar</b> reglas, no crearlas ni cambiarlas. Un cambio en firewall siempre pasa por gestión de cambios.</p></div>`},
+{t:'VPN: IPsec y acceso remoto',h:`
+<p>Una VPN crea un túnel cifrado sobre internet. Hay dos tipos que vas a vigilar:</p>
+<ul><li><b>Sitio a sitio (IPsec):</b> une dos sedes o la empresa con un proveedor. Siempre activa.</li>
+<li><b>Acceso remoto:</b> el teletrabajador se conecta con <b>FortiClient</b>, por IPsec o por SSL VPN.</li></ul>
+<h4>Cómo se levanta un túnel IPsec</h4>
+<ol><li><b>Fase 1 (IKE):</b> los dos equipos se autentican (clave precompartida o certificado) y acuerdan cifrado. Usa UDP 500, y UDP 4500 si hay NAT.</li>
+<li><b>Fase 2 (IPsec SA):</b> acuerdan qué redes viajan por el túnel (<i>selectores</i>, por ejemplo 10.1.0.0/16 ↔ 10.2.0.0/16) y su cifrado.</li></ol>
+<div class="tw"><table><tr><th>Síntoma</th><th>Causa probable</th></tr>
+<tr><td>Fase 1 no sube</td><td>IP del peer, clave precompartida o propuestas de cifrado distintas, UDP 500/4500 bloqueado, internet caído en una sede</td></tr>
+<tr><td>Fase 1 arriba, fase 2 abajo</td><td>Selectores de red que no coinciden, PFS distinto</td></tr>
+<tr><td>Túnel arriba pero no hay tráfico</td><td>Falta ruta o regla de firewall hacia el túnel</td></tr>
+<tr><td>Se cae cada cierto tiempo</td><td>Tiempos de vida distintos, DPD, inestabilidad del ISP</td></tr>
+<tr><td>FortiClient: error -7200 / credenciales</td><td>Contraseña vencida o errónea, usuario fuera del grupo VPN</td></tr>
+<tr><td>FortiClient se queda en 98%</td><td>Problema de adaptador virtual, DNS o rutas en el cliente</td></tr></table></div>
+<div class="box pr"><b>En la práctica</b><p>Las versiones recientes de FortiOS están reemplazando el modo túnel de SSL VPN por IPsec con FortiClient. Pregunta en tu operación qué método usa cada cliente.</p></div>`},
+{t:'Herramientas de red y captura de paquetes',h:`
+<div class="cb"><pre><span class="c"># Ruta hasta el destino: ¿en qué salto se corta?</span>
+tracert -d 203.0.113.10
+<span class="c"># Resolución contra un DNS específico</span>
+nslookup portal.empresa.com 8.8.8.8
+<span class="c"># Respuesta HTTP y certificado</span>
+curl -vI https://portal.empresa.com
+<span class="c"># Tabla de rutas del equipo</span>
+route print
+<span class="c"># Caché ARP (IP ↔ MAC de la red local)</span>
+arp -a</pre></div>
+<h4>Wireshark en 5 minutos</h4>
+<p>Captura los paquetes que entran y salen de una interfaz. Filtros útiles:</p>
+<div class="cb"><pre>ip.addr == 10.1.1.50
+tcp.port == 443
+dns
+tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0
+tcp.flags.reset == 1</pre></div>
+<p>Si ves SYN repetidos sin respuesta, algo en el camino descarta el tráfico (firewall o ruta). Si ves un RST, el destino rechaza activamente la conexión (servicio no escuchando o bloqueo).</p>`}
+],Q:[
+{q:'Las reglas de firewall se evalúan…',o:['Todas a la vez','De abajo hacia arriba','De arriba hacia abajo, gana la primera que coincide','Al azar'],a:2,e:'Orden descendente y primera coincidencia.'},
+{q:'La fase 1 de IPsec está arriba y la fase 2 no. Causa típica:',o:['Clave precompartida errónea','Selectores de red que no coinciden','Cable desconectado','DNS'],a:1,e:'Si la fase 1 subió, la autenticación está bien; la fase 2 depende de los selectores.'},
+{q:'¿Qué puertos usa IKE con NAT-T?',o:['TCP 443','UDP 500 y UDP 4500','TCP 22','UDP 53'],a:1,e:'IKE usa UDP 500 y, con NAT de por medio, UDP 4500.'},
+{q:'¿Qué hace una VIP en un firewall?',o:['Bloquea virus','Publica un servidor interno hacia afuera (DNAT)','Asigna IPs','Cifra el correo'],a:1,e:'Una IP virtual traduce una IP pública hacia un servidor interno.'},
+{q:'En Wireshark ves SYN repetidos sin respuesta. Indica:',o:['El servicio respondió','Algo descarta el tráfico en el camino','DNS correcto','Conexión exitosa'],a:1,e:'Sin SYN-ACK ni RST, el paquete se pierde o se descarta, por ejemplo en un firewall.'},
+{q:'Falla una aplicación solo para un usuario. ¿Por dónde empiezas?',o:['El core de red','Su equipo y su cuenta','El ISP','El firewall perimetral'],a:1,e:'Si es un solo usuario, el problema suele ser local.'}
+]},
+{id:'m4',n:'Seguridad',lv:'Nivel 4 · Avanzado',t:'FortiGate, Bitdefender GravityZone, WAF y correo seguro',g:'Las plataformas exactas de la oferta: validar alertas, revisar agentes y hacer seguimiento de correos.',L:[
+{t:'FortiGate: arquitectura y navegación',h:`
+<p><b>FortiGate</b> es el firewall de nueva generación de Fortinet. Su sistema operativo es <b>FortiOS</b>. Se administra por web (GUI) o por consola (CLI).</p>
+<div class="tw"><table><tr><th>Menú (GUI)</th><th>Para qué lo usarás</th></tr>
+<tr><td>Dashboard</td><td>Estado, CPU, memoria, sesiones, VPN, licencias</td></tr>
+<tr><td>Network › Interfaces</td><td>Estado de puertos, IP, enlaces WAN</td></tr>
+<tr><td>Network › Static Routes / SD-WAN</td><td>Rutas y salud de los enlaces</td></tr>
+<tr><td>Policy &amp; Objects › Firewall Policy</td><td>Ver reglas, contadores y la herramienta Policy Lookup</td></tr>
+<tr><td>Security Profiles</td><td>Antivirus, filtro web, IPS, control de aplicaciones</td></tr>
+<tr><td>VPN</td><td>Túneles IPsec y SSL VPN</td></tr>
+<tr><td>Log &amp; Report</td><td>Forward Traffic, Security Events, System Events, VPN Events</td></tr></table></div>
+<p>Los <b>perfiles de seguridad</b> (UTM) se aplican sobre cada regla: <b>IPS</b> detecta ataques conocidos, <b>Web Filter</b> bloquea categorías, <b>Application Control</b> identifica aplicaciones, <b>Antivirus</b> analiza archivos en tránsito.</p>
+<p>Los logs suelen centralizarse en <b>FortiAnalyzer</b> o en un SIEM, y varios FortiGate se administran desde <b>FortiManager</b>.</p>
+<div class="box pr"><b>En la práctica</b><p>Para saber qué regla aplica a un tráfico sin tocar nada, usa <b>Policy Lookup</b>: indicas origen, destino y puerto, y te marca la regla que coincide.</p></div>`},
+{t:'FortiGate: comandos de diagnóstico',h:`
+<p>Comandos de lectura que un N1 usa a diario. Ninguno cambia la configuración.</p>
+<div class="cb"><pre><span class="c"># Estado general</span>
+get system status
+get system performance status
+get system ha status
+<span class="c"># Interfaces y rutas</span>
+get system interface physical
+get router info routing-table all
+<span class="c"># Conectividad desde el firewall</span>
+execute ping 8.8.8.8
+execute traceroute 8.8.8.8
+<span class="c"># VPN IPsec</span>
+get vpn ipsec tunnel summary
+diagnose vpn tunnel list name SEDE-NORTE
+diagnose vpn ike gateway list name SEDE-NORTE
+<span class="c"># Usuarios conectados por SSL VPN</span>
+get vpn ssl monitor</pre></div>
+<h4>Seguir un paquete: debug flow</h4>
+<p>Te dice exactamente qué hace el firewall con un tráfico: qué regla coincide, si lo acepta o lo niega, si aplica NAT.</p>
+<div class="cb"><pre>diagnose debug reset
+diagnose debug flow filter addr 10.1.1.50
+diagnose debug flow show function-name enable
+diagnose debug flow trace start 20
+diagnose debug enable
+<span class="c"># ...reproduce el problema y lee la salida...</span>
+diagnose debug disable
+diagnose debug reset</pre></div>
+<div class="cb"><pre><span class="c"># Captura de paquetes en el FortiGate</span>
+diagnose sniffer packet any 'host 10.1.1.50 and port 443' 4 20 l
+<span class="c"># Sesiones activas filtradas</span>
+diagnose sys session filter dst 10.2.0.15
+diagnose sys session list
+diagnose sys session filter clear</pre></div>
+<div class="box wa"><b>Cuidado</b><p>Los comandos <code>debug</code> consumen CPU. Pon siempre un filtro y un límite, y apágalos al terminar (<code>diagnose debug disable</code> y <code>reset</code>). La sintaxis puede variar entre versiones de FortiOS: confirma con <code>?</code> en la CLI.</p></div>
+<p>En la salida de debug flow busca frases como <code>Allowed by Policy-11</code> o <code>Denied by forward policy check (policy 0)</code>: la segunda significa que ninguna regla permite ese tráfico.</p>`},
+{t:'Bitdefender GravityZone: consola y agentes',h:`
+<p><b>GravityZone</b> es la plataforma de Bitdefender. Desde el <b>Control Center</b> (en la nube o local) gestionas el agente instalado en cada equipo: <b>BEST</b> (Bitdefender Endpoint Security Tools), que hace antivirus, antimalware, firewall de equipo, control de contenido y, según la licencia, EDR.</p>
+<div class="tw"><table><tr><th>Sección</th><th>Uso en N1</th></tr>
+<tr><td>Panel de control</td><td>Widgets de estado: equipos con problemas, amenazas, desactualizados</td></tr>
+<tr><td>Red (Network)</td><td>Inventario: estado de cada equipo, agente, políticas y tareas</td></tr>
+<tr><td>Políticas</td><td>Configuración de protección aplicada a cada grupo (solo consulta para N1)</td></tr>
+<tr><td>Incidentes</td><td>Detecciones EDR con su gráfico de eventos (en licencias con EDR/XDR)</td></tr>
+<tr><td>Cuarentena</td><td>Archivos aislados: restaurar o eliminar según procedimiento</td></tr>
+<tr><td>Informes</td><td>Estado de malware, actualización, cumplimiento</td></tr></table></div>
+<h4>Estados del endpoint que debes vigilar</h4>
+<ul><li><b>Desconectado / sin conexión:</b> el agente no se comunica hace tiempo.</li><li><b>Desactualizado:</b> firmas o producto viejos.</li>
+<li><b>Reinicio requerido:</b> tras una actualización del agente.</li><li><b>Sin agente (no administrado):</b> equipo descubierto sin protección.</li>
+<li><b>Problemas de licencia</b> o módulos desactivados.</li></ul>
+<div class="cb"><pre><span class="c"># Windows: estado del servicio del agente</span>
+sc query EPSecurityService
+Get-Service EPSecurityService,EPUpdateService
+<span class="c"># Linux: estado de protección del agente</span>
+sudo /opt/bitdefender-security-tools/bin/bduitool get ps</pre></div>
+<p class="sub">Los nombres de servicio y la herramienta de línea de comandos pueden variar con la versión del agente: verifícalos en la documentación de tu versión.</p>
+<p>Tareas que se lanzan desde <b>Red › seleccionar equipo › Tareas</b>: análisis rápido o completo, actualizar cliente, reiniciar equipo. Según la licencia y tu rol, desde un incidente puedes <b>aislar el endpoint</b> de la red.</p>`},
+{t:'GravityZone: responder alertas e incidentes',h:`
+<p>Cuando llega una alerta del EDR, como N1 la <b>validas, clasificas y contienes según runbook</b>, y escalas si corresponde.</p>
+<ol><li><b>Lee la alerta:</b> equipo, usuario, archivo o proceso, ruta, hash, acción tomada (bloqueado, en cuarentena, solo reportado).</li>
+<li><b>¿Se bloqueó?</b> Si el agente ya bloqueó y desinfectó, documenta y lanza un análisis completo.</li>
+<li><b>¿Solo se reportó?</b> El riesgo está activo: aplica la contención del runbook (análisis, aislamiento si está autorizado) y escala.</li>
+<li><b>Revisa el contexto:</b> ¿hay más equipos con el mismo hash? ¿el usuario recibió un correo sospechoso?</li>
+<li><b>Hash:</b> consulta su reputación en VirusTotal (nunca subas archivos de la empresa, solo el hash).</li>
+<li><b>Documenta y escala</b> con la evidencia.</li></ol>
+<div class="tw"><table><tr><th>Situación</th><th>Acción N1 típica</th></tr>
+<tr><td>Adware o PUA bloqueada</td><td>Documentar, análisis completo, cerrar</td></tr>
+<tr><td>Troyano bloqueado y en cuarentena</td><td>Análisis completo, revisar origen, informar a N2</td></tr>
+<tr><td>Ransomware o comportamiento sospechoso solo reportado</td><td>Aislar si el runbook lo permite y escalar como P1 inmediatamente</td></tr>
+<tr><td>Usuario pide restaurar un archivo en cuarentena</td><td>No restaurar sin aprobación de N2 o seguridad</td></tr></table></div>
+<div class="box wa"><b>Cuidado</b><p>Ante sospecha de ransomware no apagues el equipo: se pierde evidencia en memoria. Aíslalo de la red (desde la consola o desconectando el cable) y escala.</p></div>`},
+{t:'WAF: proteger aplicaciones web',h:`
+<p>Un <b>WAF</b> (Web Application Firewall, por ejemplo FortiWeb, Cloudflare, Azure WAF o AWS WAF) se pone delante de las páginas y APIs e inspecciona el contenido HTTP. El firewall normal mira IP y puertos; el WAF mira lo que viaja dentro de la petición.</p>
+<h4>OWASP Top 10: lo que el WAF intenta frenar</h4>
+<ul><li><b>Inyección SQL:</b> <code>' OR 1=1--</code> en un formulario.</li><li><b>XSS:</b> <code>&lt;script&gt;</code> inyectado en un campo.</li>
+<li><b>Path traversal:</b> <code>../../etc/passwd</code>.</li><li><b>Bots y escaneos</b>, fuerza bruta contra formularios de login.</li></ul>
+<h4>Cómo leer un evento WAF</h4>
+<div class="cb"><pre>Time: 2026-12-04 10:21:07  Action: BLOCK  Severity: High
+Client IP: 198.51.100.77 (país: --)  Host: tienda.empresa.com
+Request: GET /producto?id=10%20UNION%20SELECT%20user,pass%20FROM%20users
+Signature: SQL Injection (UNION based)   Policy: tienda-prod</pre></div>
+<p>Pregúntate: ¿está bloqueado o solo detectado? ¿Es una IP o muchas? ¿Es un usuario legítimo al que se le bloqueó algo normal (falso positivo)?</p>
+<div class="box pr"><b>En la práctica</b><p>Un falso positivo típico: un usuario escribe un comentario con comillas o palabras SQL y el WAF lo bloquea. Documenta la petición exacta y escala a N2 para que valoren una excepción; N1 no crea excepciones.</p></div>`},
+{t:'Anti-Spam y Message Tracking',h:`
+<h4>Autenticación de correo</h4>
+<div class="tw"><table><tr><th>Mecanismo</th><th>Qué valida</th><th>Dónde vive</th></tr>
+<tr><td>SPF</td><td>Qué servidores pueden enviar correo del dominio</td><td>Registro TXT <code>v=spf1 ...</code></td></tr>
+<tr><td>DKIM</td><td>Firma criptográfica: el mensaje no fue alterado</td><td>TXT en <code>selector._domainkey</code></td></tr>
+<tr><td>DMARC</td><td>Qué hacer si fallan SPF/DKIM (none, quarantine, reject)</td><td>TXT en <code>_dmarc</code></td></tr></table></div>
+<div class="cb"><pre>nslookup -type=txt empresa.com
+nslookup -type=txt _dmarc.empresa.com
+nslookup -type=mx empresa.com</pre></div>
+<h4>Seguimiento de mensajes (Message Tracking)</h4>
+<p>Cuando alguien dice "no me llegó un correo", lo rastreas en la plataforma: Exchange Online (Centro de administración de Exchange › Flujo de correo › Seguimiento de mensajes), FortiMail (Monitor › Logs › History) u otro gateway antispam.</p>
+<div class="cb"><pre><span class="c"># Exchange Online PowerShell</span>
+Connect-ExchangeOnline
+Get-MessageTraceV2 -SenderAddress proveedor@externo.com -StartDate (Get-Date).AddDays(-2) -EndDate (Get-Date) |
+  Select-Object Received,SenderAddress,RecipientAddress,Subject,Status</pre></div>
+<div class="tw"><table><tr><th>Estado</th><th>Qué significa</th><th>Siguiente paso</th></tr>
+<tr><td>Delivered</td><td>Llegó al buzón</td><td>Revisar reglas de bandeja, carpeta de correo no deseado</td></tr>
+<tr><td>FilteredAsSpam / Quarantined</td><td>Retenido por el antispam</td><td>Validar remitente; liberar solo según procedimiento</td></tr>
+<tr><td>Failed</td><td>No se entregó</td><td>Leer el código NDR (por ejemplo, 550 5.1.1 destinatario no existe)</td></tr>
+<tr><td>Sin resultados</td><td>Nunca llegó a tu plataforma</td><td>El problema está en el remitente o su servidor</td></tr></table></div>
+<p>En las cabeceras busca <code>Authentication-Results: spf=pass dkim=pass dmarc=pass</code>. Un correo que dice venir de tu banco con <code>spf=fail</code> es sospechoso.</p>
+<div class="box wa"><b>Cuidado</b><p>No liberes de cuarentena correos con adjuntos ejecutables, macros o enlaces sospechosos aunque el usuario insista. Escala a seguridad.</p></div>`}
+],Q:[
+{q:'En debug flow aparece "Denied by forward policy check (policy 0)". Significa:',o:['Una regla lo permitió','Ninguna regla permite el tráfico: lo frena la denegación implícita','El antivirus lo bloqueó','La VPN está caída'],a:1,e:'Policy 0 es la denegación implícita al final de la lista.'},
+{q:'¿Qué comando muestra el resumen de túneles IPsec en FortiGate?',o:['get vpn ipsec tunnel summary','show vpn','ipconfig /all','get system status'],a:0,e:'get vpn ipsec tunnel summary lista cada túnel y sus selectores arriba o abajo.'},
+{q:'GravityZone reporta un comportamiento de ransomware "solo reportado" en un equipo. ¿Qué haces?',o:['Cierras la alerta','Apagas el equipo','Aíslas según runbook y escalas como P1','Restauras desde cuarentena'],a:2,e:'La amenaza está activa: contención y escalamiento inmediato, sin apagar el equipo.'},
+{q:'¿Qué ataque muestra una petición con "UNION SELECT"?',o:['XSS','Inyección SQL','DDoS','Phishing'],a:1,e:'UNION SELECT es una técnica clásica de inyección SQL.'},
+{q:'Un seguimiento de mensajes no muestra ningún registro del correo esperado. Lo más probable:',o:['Está en spam','Nunca llegó a tu plataforma de correo','Fue entregado','Lo borró el usuario'],a:1,e:'Sin registros, el mensaje no llegó a tu sistema: revisa con el remitente.'},
+{q:'¿Qué registro dice qué hacer cuando fallan SPF y DKIM?',o:['MX','PTR','DMARC','CNAME'],a:2,e:'DMARC define la política: none, quarantine o reject.'},
+{q:'Un usuario pide restaurar un archivo de la cuarentena del antivirus. Tú:',o:['Lo restauras','Pides aprobación de N2 o seguridad según procedimiento','Desactivas el antivirus','Borras la cuarentena'],a:1,e:'Restaurar algo detectado como malicioso requiere validación.'}
+]},
+{id:'m5',n:'Monitoreo 24/7',lv:'Nivel 5 · Avanzado',t:'Monitoreo de disponibilidad y operación 24/7',g:'Supervisar servicios, clasificar alertas y trabajar en turnos rotativos sin que nada se pierda en el cambio.',L:[
+{t:'Disponibilidad y SLA de servicio',h:`
+<p>La <b>disponibilidad</b> se mide en porcentaje de tiempo en que el servicio funciona. Cada "nueve" extra cuesta mucho más.</p>
+<div class="tool"><div><label for="upi">Disponibilidad comprometida (%)</label><input id="upi" value="99.9" inputmode="decimal"></div><div class="out" id="upo"></div></div>
+<div class="tw"><table><tr><th>Disponibilidad</th><th>Caída permitida al mes</th><th>Caída permitida al año</th></tr>
+<tr><td>99%</td><td>≈ 7,3 h</td><td>≈ 3,65 días</td></tr><tr><td>99,9%</td><td>≈ 43,8 min</td><td>≈ 8,8 h</td></tr>
+<tr><td>99,99%</td><td>≈ 4,4 min</td><td>≈ 52,6 min</td></tr></table></div>
+<h4>Qué se monitorea</h4>
+<ul><li><b>Disponibilidad:</b> ping, puerto, respuesta HTTP, túnel VPN arriba.</li><li><b>Rendimiento:</b> CPU, memoria, disco, latencia, ancho de banda.</li>
+<li><b>Seguridad:</b> eventos de firewall, IPS, EDR, WAF, antispam, autenticación.</li><li><b>Vencimientos:</b> certificados, licencias, contratos de soporte.</li></ul>
+<p>Herramientas comunes: Zabbix, PRTG, Nagios, SolarWinds, Grafana, FortiAnalyzer, y SIEM como Microsoft Sentinel, Splunk, Wazuh o FortiSIEM.</p>`},
+{t:'Triaje de alertas',h:`
+<p>Vas a recibir muchas alertas. El valor de un N1 está en separar el ruido de lo real, rápido y con criterio.</p>
+<div class="tw"><table><tr><th>Clasificación</th><th>Significado</th></tr>
+<tr><td>Verdadero positivo</td><td>Alerta real de algo malo: actuar</td></tr><tr><td>Falso positivo</td><td>Alerta sin amenaza real: documentar y proponer ajuste</td></tr>
+<tr><td>Verdadero positivo benigno</td><td>Real pero autorizado (por ejemplo, un escaneo de vulnerabilidades programado)</td></tr>
+<tr><td>Falso negativo</td><td>Algo malo que no generó alerta: el más peligroso</td></tr></table></div>
+<h4>Checklist de validación</h4>
+<ol><li>¿Qué plataforma la generó y con qué severidad?</li><li>¿Qué activo afecta? ¿Es crítico?</li><li>¿Se bloqueó o solo se detectó?</li>
+<li>¿Es la primera vez o se repite? ¿Hay alertas relacionadas en otras plataformas al mismo tiempo?</li><li>¿Hay un cambio o mantenimiento programado que lo explique?</li>
+<li>¿Qué dice el runbook de esta alerta?</li><li>Ticket, evidencia y, si corresponde, escalamiento.</li></ol>
+<div class="box pr"><b>En la práctica</b><p>Correlaciona: un correo de phishing entregado a las 9:02, una alerta del EDR en el equipo del destinatario a las 9:10 y un inicio de sesión desde otro país a las 9:30 son un solo incidente, no tres.</p></div>`},
+{t:'Respuesta a incidentes de seguridad',h:`
+<p>El ciclo de <b>NIST SP 800-61</b> organiza la respuesta. El papel del N1 está sobre todo en detectar, contener lo inicial y escalar bien.</p>
+<div class="tw"><table><tr><th>Fase</th><th>Qué se hace</th><th>Rol N1</th></tr>
+<tr><td>Preparación</td><td>Runbooks, accesos, contactos</td><td>Conocer runbooks y la lista de escalamiento</td></tr>
+<tr><td>Detección y análisis</td><td>Identificar y confirmar</td><td>Validar alertas, recolectar evidencia</td></tr>
+<tr><td>Contención</td><td>Evitar que se extienda</td><td>Acciones autorizadas: aislar equipo, bloquear cuenta</td></tr>
+<tr><td>Erradicación y recuperación</td><td>Eliminar la causa y restaurar</td><td>Apoyar y verificar servicios</td></tr>
+<tr><td>Lecciones aprendidas</td><td>Mejorar</td><td>Aportar la línea de tiempo del ticket</td></tr></table></div>
+<div class="box wa"><b>Cuidado</b><p>Preserva la evidencia: no borres logs, no reinicies servidores comprometidos y anota la hora exacta (con zona horaria) de cada acción.</p></div>`},
+{t:'Turnos rotativos y entrega de turno',h:`
+<p>En un esquema 24/7 la información se pierde en los cambios de turno si no hay disciplina. Cada entrega debe ser escrita.</p>
+<div class="cb"><pre>ENTREGA DE TURNO · 04/12 · Noche (22:00–06:00) → Mañana
+Responsable saliente: ____  Entrante: ____
+ESTADO GENERAL: Verde, salvo Sede Norte
+ABIERTOS:
+ · INC-20431 P2 Túnel SEDE-NORTE caído desde 02:14, escalado a N2 Redes (03:05). Espera ISP, ticket ISP 88231
+ · INC-20435 P4 Endpoint PC-FIN-07 desconectado, usuario de vacaciones
+ALERTAS A VIGILAR: FortiGate CPU 78% en picos desde 04:00
+CAMBIOS PROGRAMADOS HOY: 12:00 actualización de FortiOS en FW-DMZ (CHG-1120)
+PENDIENTES: Llamar a Ana Pérez a las 09:00 para confirmar VPN</pre></div>
+<h4>Para sostener el ritmo</h4>
+<ul><li>Lleva una <b>bitácora</b> durante el turno, no al final.</li><li>Revisa los paneles en rondas fijas (por ejemplo, cada 30 minutos).</li>
+<li>En turnos de noche, haz las tareas más críticas al inicio y deja las repetitivas para las horas de menos energía.</li><li>Descansa de verdad entre turnos: la fatiga causa errores.</li></ul>`}
+],Q:[
+{q:'Un 99,9% de disponibilidad mensual permite aproximadamente:',o:['4 minutos de caída','44 minutos de caída','7 horas de caída','1 día de caída'],a:1,e:'0,1% de un mes ≈ 43,8 minutos.'},
+{q:'Un escaneo de vulnerabilidades autorizado genera alertas de IPS. Es un:',o:['Falso negativo','Verdadero positivo benigno','Falso positivo','Incidente crítico'],a:1,e:'La actividad es real, pero autorizada.'},
+{q:'¿Cuál es el resultado más peligroso?',o:['Falso positivo','Verdadero positivo','Falso negativo','Alerta informativa'],a:2,e:'Un ataque que no genera alerta pasa desapercibido.'},
+{q:'Durante un incidente, ¿qué NO debes hacer?',o:['Anotar horas','Borrar logs para limpiar','Escalar','Aislar el equipo si el runbook lo indica'],a:1,e:'Los logs son evidencia.'},
+{q:'¿Qué debe tener una buena entrega de turno?',o:['Solo lo resuelto','Casos abiertos, alertas a vigilar, cambios programados y pendientes','Opiniones personales','Nada, basta el sistema de tickets'],a:1,e:'El turno entrante debe poder continuar sin preguntar.'}
+]},
+{id:'m6',n:'Experto',lv:'Nivel 6 · Experto',t:'Inglés técnico, entrevista y ruta de certificación',g:'Cerrar el ciclo: comunicarte en inglés técnico, demostrar lo aprendido en la entrevista y seguir creciendo.',L:[
+{t:'Inglés técnico para operaciones',h:`
+<div class="tw"><table><tr><th>Inglés</th><th>Español</th></tr>
+<tr><td>The tunnel is down / flapping</td><td>El túnel está caído / cae y sube constantemente</td></tr>
+<tr><td>Root cause</td><td>Causa raíz</td></tr><tr><td>Workaround</td><td>Solución temporal</td></tr>
+<tr><td>To escalate</td><td>Escalar</td></tr><tr><td>Outage</td><td>Caída de servicio</td></tr>
+<tr><td>Troubleshooting</td><td>Diagnóstico y resolución</td></tr><tr><td>Threat / Detection / Quarantine</td><td>Amenaza / Detección / Cuarentena</td></tr>
+<tr><td>Endpoint isolation</td><td>Aislamiento del equipo</td></tr><tr><td>Handover</td><td>Entrega de turno</td></tr>
+<tr><td>Maintenance window</td><td>Ventana de mantenimiento</td></tr><tr><td>Pending customer / vendor</td><td>En espera del cliente / proveedor</td></tr></table></div>
+<h4>Frases útiles</h4>
+<div class="cb"><pre>The IPsec tunnel to the north branch has been down since 02:14 UTC-5.
+Phase 1 is up, but phase 2 fails because the selectors do not match.
+I have followed runbook RB-VPN-05 up to step 4 with no success.
+I am escalating this case to Level 2 with the logs attached.
+The endpoint was isolated according to the procedure. No further spread detected.
+Could you please confirm whether there is a maintenance window scheduled?</pre></div>
+<div class="box ex"><b>Ejercicio</b><p>Lee la salida de comandos y los mensajes de error en inglés, sin traducir. Las consolas de Fortinet y Bitdefender, los foros y la documentación están mayormente en inglés.</p></div>`},
+{t:'Preguntas de entrevista y cómo responder',h:`
+<p>Responde con el método <b>STAR</b>: Situación, Tarea, Acción, Resultado. Algunas preguntas probables para este puesto:</p>
+<div class="box"><b>¿Qué haces si un usuario no conecta a la VPN?</b><p>Confirmo alcance (¿solo él?), su internet, el mensaje exacto de FortiClient, el estado de su cuenta en AD (bloqueo o contraseña vencida), los logs de VPN en el FortiGate y, si todo está bien, aplico el runbook y escalo con evidencia.</p></div>
+<div class="box"><b>¿Diferencia entre firewall y WAF?</b><p>El firewall filtra por IP, puertos y aplicaciones en capas 3 a 7; el WAF inspecciona el contenido HTTP de aplicaciones web para frenar ataques como inyección SQL o XSS.</p></div>
+<div class="box"><b>¿Qué es un EDR y en qué se diferencia de un antivirus?</b><p>El antivirus busca archivos maliciosos conocidos; el EDR registra el comportamiento del equipo (procesos, red, registro) para detectar ataques nuevos, investigarlos y responder, por ejemplo aislando el equipo.</p></div>
+<div class="box"><b>Te llega una alerta crítica y tres tickets a la vez. ¿Qué haces?</b><p>Priorizo por impacto y urgencia: atiendo primero la alerta crítica según runbook, registro los tickets para no perderlos, aviso al equipo si necesito apoyo y escalo lo que corresponda.</p></div>
+<div class="box"><b>¿Qué significa que el túnel tiene la fase 1 arriba pero la fase 2 abajo?</b><p>La autenticación entre peers funciona, pero no coinciden las redes protegidas (selectores) o los parámetros de la fase 2. Lo documento con la salida del comando y escalo.</p></div>`},
+{t:'Certificaciones y ruta de crecimiento',h:`
+<div class="tw"><table><tr><th>Etapa</th><th>Certificación</th><th>Por qué</th></tr>
+<tr><td>Ahora</td><td>Fortinet Certified Fundamentals (FCF) y Associate (FCA)</td><td>Gratis o de bajo costo, y es tu firewall</td></tr>
+<tr><td>Ahora</td><td>Cursos de Bitdefender GravityZone (portal de capacitación de Bitdefender)</td><td>Es tu EDR</td></tr>
+<tr><td>Corto plazo</td><td>ITIL 4 Foundation</td><td>Lenguaje común de la mesa de servicio</td></tr>
+<tr><td>Corto plazo</td><td>CompTIA Network+ o Cisco CCNA</td><td>Redes sólidas</td></tr>
+<tr><td>Mediano plazo</td><td>CompTIA Security+ o ISC2 CC</td><td>Fundamentos de seguridad reconocidos</td></tr>
+<tr><td>Siguiente nivel</td><td>Fortinet FCP – FortiGate Administrator</td><td>Paso a N2</td></tr>
+<tr><td>Siguiente nivel</td><td>CompTIA CySA+ o Blue Team Level 1</td><td>Analista SOC</td></tr></table></div>
+<p class="sub">Los nombres y requisitos de las certificaciones cambian; confírmalos en el sitio de cada fabricante antes de inscribirte.</p>
+<p><b>Ruta típica:</b> Analista N1 → Analista N2 / Especialista en firewall o EDR → Analista SOC → Ingeniero de seguridad o respuesta a incidentes.</p>`},
+{t:'Tu laboratorio en casa',h:`
+<p>La práctica es lo que convierte la teoría en experiencia que puedes contar en la entrevista. Con un computador de 16 GB de RAM puedes montar:</p>
+<ul><li><b>VirtualBox o VMware Workstation</b> (gratuitos) como base.</li>
+<li><b>FortiGate VM</b> con licencia de evaluación desde el portal de soporte de Fortinet.</li>
+<li><b>Windows Server</b> en versión de evaluación de 180 días: monta un dominio, crea usuarios, bloquea uno y búscalo por el evento 4740.</li>
+<li><b>Windows 10/11</b> unido al dominio, con FortiClient VPN.</li><li><b>Ubuntu Server</b> con nginx para practicar servicios y logs.</li>
+<li><b>Wireshark</b> para capturar todo lo anterior.</li><li><b>Wazuh</b> (gratuito) como SIEM y monitoreo para practicar triaje de alertas.</li></ul>
+<h4>Retos del laboratorio</h4>
+<ol><li>Configura una regla en el FortiGate que permita solo HTTPS a la DMZ, y demuéstralo con debug flow.</li>
+<li>Crea una VPN IPsec entre dos FortiGate VM, rompe a propósito la fase 2 y diagnostícala.</li>
+<li>Bloquea una cuenta de AD con contraseñas erróneas y encuentra el equipo de origen.</li>
+<li>Detén nginx, genera una alerta en Wazuh y escribe el ticket completo.</li>
+<li>Haz la entrega de turno de tu propio laboratorio, en inglés.</li></ol>`}
+],Q:[
+{q:'"Workaround" significa:',o:['Causa raíz','Solución temporal','Caída','Escalamiento'],a:1,e:'Un workaround restaura el servicio mientras se busca la solución definitiva.'},
+{q:'La principal diferencia entre EDR y antivirus tradicional es que el EDR:',o:['Es gratuito','Analiza comportamiento y permite investigar y responder','Solo funciona en Linux','No usa agente'],a:1,e:'El EDR registra telemetría de comportamiento y ofrece respuesta.'},
+{q:'¿Qué método se recomienda para responder preguntas de experiencia en una entrevista?',o:['STAR','OSI','DORA','CIA'],a:0,e:'Situación, Tarea, Acción, Resultado.'},
+{q:'¿Qué certificación está más ligada al firewall de este puesto?',o:['AWS Cloud Practitioner','Fortinet FCA / FCP','PMP','Scrum Master'],a:1,e:'El firewall es FortiGate: la ruta Fortinet aplica directo.'}
+]}
+];
+
+/* ========= SIMULADOR ========= */
+const S=[
+{id:'s1',n:'Teletrabajador sin VPN',d:'Lunes 08:40. Ana, de Finanzas, llama: FortiClient no conecta desde su casa.',c:'Error en FortiClient: "Credential or SSL VPN configuration is wrong (-7200)". Ana dice que el viernes todo funcionaba. Ningún otro usuario ha reportado problemas.',Q:[
+{q:'¿Cuál es tu primera acción?',o:['Escalar a N2 Redes de inmediato','Registrar el ticket y confirmar el alcance y el mensaje exacto','Reiniciar el FortiGate','Pedirle que reinstale FortiClient'],a:1,e:'Siempre registrar y confirmar alcance. Como es un solo usuario, el problema probablemente es local o de su cuenta.'},
+{q:'El error -7200 apunta a credenciales. ¿Qué revisas?',o:['El cable de la oficina','La cuenta en AD: bloqueo, habilitada y contraseña vencida','El WAF','La cuarentena de GravityZone'],a:1,e:'Get-ADUser con LockedOut, Enabled y PasswordExpired lo responde en segundos.'},
+{q:'La contraseña venció el domingo. ¿Qué haces?',o:['Le cambias tú la contraseña y se la dices por teléfono','Aplicas el runbook de cambio de contraseña con verificación de identidad','Desactivas la expiración de contraseñas','Cierras el ticket'],a:1,e:'Verificar identidad y seguir el procedimiento; nunca compartir contraseñas por teléfono.'},
+{q:'Ana conecta. ¿Cómo cierras?',o:['Cierras sin más','Confirmas con ella, documentas causa y solución, y cierras','Lo dejas abierto por si acaso','Escalas a N2'],a:1,e:'Confirmación del usuario y documentación completa.'}]},
+{id:'s2',n:'Alerta de malware en GravityZone',d:'14:12. GravityZone: "Trojan.GenericKD detectado" en PC-VENTAS-03.',c:'Acción del agente: "Movido a cuarentena". Ruta: C:\\Users\\lgomez\\Downloads\\Factura_0931.pdf.exe. Origen probable: adjunto de correo.',Q:[
+{q:'¿Qué te dice la doble extensión .pdf.exe?',o:['Es un PDF normal','Es un ejecutable disfrazado de PDF: típico de phishing','Es un archivo dañado','Es un falso positivo seguro'],a:1,e:'La doble extensión es una técnica clásica para engañar al usuario.'},
+{q:'El agente ya lo puso en cuarentena. ¿Qué haces?',o:['Cerrar la alerta','Lanzar análisis completo del equipo y buscar el correo de origen','Restaurar el archivo para revisarlo','Formatear el equipo'],a:1,e:'Confirmar que no queda nada y rastrear el origen para frenar a otros destinatarios.'},
+{q:'Message Trace muestra que el mismo correo llegó a 12 personas. Tú:',o:['No es tu problema','Escalas a seguridad con remitente, asunto y destinatarios para purgar el correo y bloquear al remitente','Avisas por chat informal','Borras los correos tú mismo sin registro'],a:1,e:'Es una campaña: requiere acción coordinada con evidencia.'},
+{q:'¿Revisas si hay más equipos con detecciones del mismo hash?',o:['Sí, en la consola y en los informes','No hace falta','Solo si el usuario lo pide','Solo al final del turno'],a:0,e:'Buscar el alcance real del incidente es parte de la validación.'}]},
+{id:'s3',n:'Túnel IPsec caído',d:'02:14. Monitoreo: túnel SEDE-NORTE caído. 35 usuarios del turno noche usan el ERP.',c:'get vpn ipsec tunnel summary → SEDE-NORTE 0/1 selectors up. Ping a la IP pública del peer: sin respuesta. Los demás túneles funcionan.',Q:[
+{q:'¿Qué prioridad asignas?',o:['P4','P2: un servicio de negocio caído para una sede','P5','Ninguna'],a:1,e:'Afecta a toda una sede en operación: prioridad alta.'},
+{q:'Los otros túneles están arriba y el peer no responde a ping. Sospechas de:',o:['El FortiGate central','Internet o el equipo de la sede norte','El DNS','El antivirus'],a:1,e:'Si solo cae un túnel y su peer no responde, el problema está del lado de esa sede.'},
+{q:'¿Qué haces a continuación?',o:['Cambiar la clave precompartida','Aplicar el runbook: contactar a la sede o al ISP, revisar logs IKE y escalar con la evidencia','Reiniciar el firewall central','Esperar a la mañana'],a:1,e:'Runbook, evidencia y escalamiento; sin cambios de configuración.'},
+{q:'A las 03:40 el ISP restablece el enlace y el túnel sube. ¿Qué falta?',o:['Nada','Validar que los usuarios usan el ERP, documentar la línea de tiempo e incluirlo en la entrega de turno','Cerrar sin avisar','Abrir un cambio'],a:1,e:'Confirmar servicio, documentar y dejarlo en la entrega de turno.'}]},
+{id:'s4',n:'Ataque al portal web',d:'10:21. El WAF muestra 900 bloqueos de inyección SQL en 5 minutos contra tienda.empresa.com.',c:'Todos los eventos vienen de 198.51.100.77. Acción: BLOCK. El portal responde con normalidad a los clientes.',Q:[
+{q:'¿El ataque tuvo éxito?',o:['Sí, porque hay alertas','No hay indicios: las peticiones fueron bloqueadas y el servicio responde','No se puede saber nada','Sí, porque son muchas'],a:1,e:'BLOCK indica que el WAF frenó las peticiones. Aun así hay que documentar y reportar.'},
+{q:'¿Qué haces con la IP atacante?',o:['La bloqueas tú en el firewall','Documentas y escalas a N2 para que valoren bloquearla según procedimiento','La ignoras','Llamas al atacante'],a:1,e:'Los bloqueos y cambios son de N2 o de seguridad, salvo que el runbook diga otra cosa.'},
+{q:'Un cliente dice que no puede buscar "O\'Brien" en la tienda. Es probablemente:',o:['Un atacante','Un falso positivo del WAF por la comilla','Un problema de DNS','Una caída de la VPN'],a:1,e:'Las comillas activan firmas de inyección SQL: documenta la petición y escala.'}]}
+];
+
+/* ========= GLOSARIO ========= */
+const G=[['AD','Active Directory: directorio central de usuarios, equipos y grupos de Windows.'],['APIPA','IP 169.254.x.x que se asigna un equipo cuando el DHCP no responde.'],['BEST','Bitdefender Endpoint Security Tools, el agente de GravityZone.'],['CIA','Confidencialidad, integridad y disponibilidad.'],['CLI','Línea de comandos.'],['DC','Controlador de dominio.'],['DHCP','Servicio que asigna IP automáticamente.'],['DKIM','Firma digital de correos del dominio.'],['DMARC','Política para correos que fallan SPF o DKIM.'],['DMZ','Zona de red para servidores expuestos a internet.'],['DNS','Traduce nombres a direcciones IP.'],['DPD','Dead Peer Detection: detecta si el otro extremo de la VPN dejó de responder.'],['EDR','Detección y respuesta en endpoints: telemetría, investigación y respuesta.'],['Escalamiento','Pasar el caso a un nivel con más conocimiento o permisos.'],['Falso positivo','Alerta que no corresponde a una amenaza real.'],['FortiAnalyzer','Plataforma de logs y reportes de Fortinet.'],['FortiClient','Cliente VPN y de seguridad de Fortinet.'],['FortiOS','Sistema operativo del FortiGate.'],['Gateway','Puerta de enlace: router por el que se sale de la red.'],['GPO','Directiva de grupo de Windows.'],['GravityZone','Plataforma de seguridad de endpoints de Bitdefender.'],['Hash','Huella única de un archivo (MD5, SHA-256).'],['IKE','Protocolo que negocia la VPN IPsec (fase 1).'],['IPS','Sistema de prevención de intrusiones.'],['IPsec','Conjunto de protocolos para VPN cifradas.'],['ITIL','Marco de buenas prácticas de gestión de servicios TI.'],['ITSM','Gestión de servicios TI y sus herramientas de tickets.'],['MFA','Autenticación con más de un factor.'],['MTTR','Tiempo medio de reparación.'],['NAT','Traducción de direcciones IP.'],['NOC','Centro de operaciones de red.'],['NDR','Aviso de no entrega de un correo.'],['OLA','Acuerdo de nivel operativo entre equipos internos.'],['OSI','Modelo de 7 capas para entender las redes.'],['Phishing','Engaño por correo o mensaje para robar datos o instalar malware.'],['PSK','Clave precompartida de una VPN.'],['Ransomware','Malware que cifra datos y pide rescate.'],['Runbook','Procedimiento paso a paso para un caso conocido.'],['Selector','Redes que viajan por un túnel IPsec (fase 2).'],['SIEM','Plataforma que centraliza y correlaciona logs de seguridad.'],['SLA','Acuerdo de nivel de servicio con el cliente.'],['SOC','Centro de operaciones de seguridad.'],['SPF','Registro que lista los servidores autorizados a enviar correo del dominio.'],['SSL VPN','VPN de acceso remoto sobre TLS.'],['Ticket','Registro de un caso en la herramienta ITSM.'],['VIP','IP virtual que publica un servidor interno (DNAT).'],['VLAN','Red lógica separada dentro de un mismo switch.'],['WAF','Firewall de aplicaciones web.'],['XSS','Inyección de código script en una web.']];
+
+/* ========= ESTADO ========= */
+const KEY='cursoN1v1';let st={l:{},q:{},s:{},cur:{}};
+try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#tst');t.textContent=m;t.classList.add('v');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('v'),1800)};
+const PASS=.8;
+const modPct=m=>{const tot=m.L.length+1;let d=m.L.filter((_,i)=>st.l[m.id+'-'+i]).length;if((st.q[m.id]||0)>=PASS)d++;return Math.round(d/tot*100)};
+
+function header(){
+ const totL=M.reduce((a,m)=>a+m.L.length,0),doneL=Object.keys(st.l).filter(k=>st.l[k]).length;
+ const qp=M.filter(m=>(st.q[m.id]||0)>=PASS).length;
+ const p=Math.round((doneL+qp)/(totL+M.length)*100);
+ $('#ring').style.setProperty('--p',p);$('#pct').textContent=p+'%';
+ $('#cnt').textContent=doneL+' de '+totL+' lecciones';$('#qz').textContent=qp+' de '+M.length+' evaluaciones aprobadas';
+ const h=location.hash.slice(1)||'m0';
+ $('#line').innerHTML=M.map((m,i)=>{const pc=modPct(m);return `<button class="st ${pc===100?'done':pc>0?'half':''} ${h===m.id?'on':''}" data-go="${m.id}" aria-label="Módulo ${i}: ${m.n}, ${pc}%"><div class="dot" style="--p:${pc}"><span>${i}</span></div><em>${m.n}</em><i>${pc}%</i></button>`}).join('');
+ $('#tabs').innerHTML=M.map((m,i)=>`<button class="tab ${h===m.id?'on':''}" data-go="${m.id}">${i} · ${m.n}</button>`).join('')+`<button class="tab ${h.startsWith('simulador')?'on':''}" data-go="simulador">Simulador de casos</button><button class="tab ${h==='glosario'?'on':''}" data-go="glosario">Glosario</button>`;
+}
+
+function quizHTML(id,Q,saved){
+ return Q.map((x,i)=>`<div class="q" data-i="${i}"><p class="t">${i+1}. ${x.q}</p>${x.o.map((o,j)=>`<label><input type="radio" name="${id}-${i}" value="${j}">${esc(o)}</label>`).join('')}<p class="e">${x.e}</p></div>`).join('')+
+ `<div class="nav"><span class="score" id="sc">${saved!=null?'Mejor resultado: '+Math.round(saved*100)+'%':'Aprueba con 80% o más.'}</span><span><button class="btn" data-act="retry">Reintentar</button> <button class="btn pri" data-act="grade" data-id="${id}">Calificar</button></span></div>`;
+}
+function grade(id,Q,store){
+ let ok=0;document.querySelectorAll('.q[data-i]').forEach((el,i)=>{const sel=el.querySelector('input:checked');el.classList.add('sh');el.querySelectorAll('label').forEach((lb,j)=>{lb.classList.toggle('r',j===Q[i].a);lb.classList.toggle('w',!!sel&&+sel.value===j&&j!==Q[i].a)});if(sel&&+sel.value===Q[i].a)ok++});
+ const r=ok/Q.length;store[id]=Math.max(store[id]||0,r);save();header();
+ $('#sc').textContent=`Resultado: ${ok} de ${Q.length} (${Math.round(r*100)}%) · ${r>=PASS?'Aprobado':'Repasa las explicaciones e inténtalo de nuevo'}`;
+ toast(r>=PASS?'Evaluación aprobada':'Aún no: necesitas 80%');
+}
+
+function modView(m){
+ let c=st.cur[m.id]??0;const n=m.L.length;
+ const list=m.L.map((l,i)=>`<button class="${c===i?'on':''}" data-les="${i}"><span class="ck ${st.l[m.id+'-'+i]?'y':''}">${st.l[m.id+'-'+i]?'✓':''}</span>${esc(l.t)}</button>`).join('')+
+  `<button class="${c===n?'on':''}" data-les="${n}"><span class="ck sq ${(st.q[m.id]||0)>=PASS?'y':''}">${(st.q[m.id]||0)>=PASS?'✓':''}</span>Evaluación del módulo</button>`;
+ let body;
+ if(c<n){const l=m.L[c],done=st.l[m.id+'-'+c];
+  body=`<p class="lvl">Lección ${c+1} de ${n}</p><h3>${esc(l.t)}</h3>${l.h}<div class="nav"><button class="btn" data-les="${c-1}" ${c===0?'disabled':''}>← Anterior</button><span><button class="btn ${done?'':'pri'}" data-act="done">${done?'Completada ✓':'Marcar como completada'}</button> <button class="btn" data-les="${c+1}">${c===n-1?'Ir a la evaluación':'Siguiente'} →</button></span></div>`}
+ else body=`<p class="lvl">Evaluación</p><h3>Evaluación: ${esc(m.n)}</h3><p>${m.Q.length} preguntas. Necesitas 80% para aprobar el módulo. Puedes repetirla las veces que quieras.</p>`+quizHTML(m.id,m.Q,st.q[m.id]);
+ $('#view').innerHTML=`<div class="mh"><div><p class="lvl">${m.lv}</p><h2>${esc(m.t)}</h2><p>${m.g}</p></div><strong>${modPct(m)}% del módulo</strong></div><div class="grid"><nav class="ls" aria-label="Lecciones">${list}</nav><article>${body}</article></div>`;
+ decorate();
+}
+
+function simView(sid){
+ const s=S.find(x=>x.id===sid);
+ if(!s){$('#view').innerHTML=`<div class="mh"><div><p class="lvl">Práctica</p><h2>Simulador de casos reales</h2><p>Situaciones como las de un turno N1. Elige qué harías en cada paso y lee por qué. Ideal después de los módulos 3 y 4.</p></div></div><div class="cards">${S.map(x=>`<button class="card" data-go="simulador-${x.id}"><b>${esc(x.n)}</b><span>${esc(x.d)}</span><i>${st.s[x.id]!=null?'Mejor resultado: '+Math.round(st.s[x.id]*100)+'%':'Sin intentar'} →</i></button>`).join('')}</div>`;return}
+ $('#view').innerHTML=`<div class="mh"><div><p class="lvl"><a href="#simulador">← Simulador</a></p><h2>${esc(s.n)}</h2></div></div><article><div class="ctx"><span class="tg">Alerta</span><p><b>${esc(s.d)}</b></p><p>${esc(s.c)}</p></div>${quizHTML(s.id,s.Q,st.s[s.id])}</article>`;
+}
+
+function gloView(){
+ $('#view').innerHTML=`<div class="mh"><div><p class="lvl">Referencia</p><h2>Glosario</h2><p>${G.length} términos que vas a escuchar en la operación.</p></div></div><label for="gs" class="sub">Buscar término</label><br><input id="gs" type="search" placeholder="Ej.: DMARC, selector, EDR" autocomplete="off"><div class="gl" id="gll"></div>`;
+ const draw=f=>{const r=G.filter(g=>(g[0]+' '+g[1]).toLowerCase().includes(f.toLowerCase()));$('#gll').innerHTML=r.length?r.map(g=>`<div><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div>`).join(''):'<p class="sub">Sin resultados.</p>'};
+ draw('');$('#gs').addEventListener('input',e=>draw(e.target.value));
+}
+
+function decorate(){
+ document.querySelectorAll('article pre').forEach(p=>{if(p.parentNode.querySelector('.cp'))return;const b=document.createElement('button');b.className='cp';b.textContent='Copiar';b.type='button';b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(p.innerText);toast('Copiado')}catch(e){toast('No se pudo copiar')}});p.parentNode.appendChild(b)});
+ const ip=$('#ipc');if(ip){const f=()=>{$('#ipo').innerHTML=subnet(ip.value)};ip.addEventListener('input',f);f()}
+ const up=$('#upi');if(up){const f=()=>{$('#upo').innerHTML=uptime(up.value)};up.addEventListener('input',f);f()}
+}
+function subnet(v){
+ const m=v.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+ if(!m)return 'Formato: 192.168.1.10/24';
+ const o=m.slice(1,5).map(Number),p=+m[5];if(o.some(x=>x>255)||p>32)return 'Revisa los valores: octetos 0-255, prefijo 0-32';
+ const ip=((o[0]<<24)>>>0)+(o[1]<<16)+(o[2]<<8)+o[3],mask=p===0?0:(0xFFFFFFFF<<(32-p))>>>0,net=(ip&mask)>>>0,bc=(net|(~mask>>>0))>>>0;
+ const s=x=>[x>>>24,(x>>>16)&255,(x>>>8)&255,x&255].join('.');const hosts=p>=31?(p===31?2:1):Math.pow(2,32-p)-2;
+ const first=p>=31?net:net+1,last=p>=31?bc:bc-1;
+ return `Máscara:   <b>${s(mask)}</b>\nRed:       <b>${s(net)}/${p}</b>\nBroadcast: <b>${s(bc)}</b>\nRango:     <b>${s(first)} – ${s(last)}</b>\nEquipos:   <b>${hosts.toLocaleString('es')}</b>`;
+}
+function uptime(v){
+ const a=parseFloat(String(v).replace(',','.'));if(!(a>0&&a<=100))return 'Escribe un valor entre 0 y 100';
+ const d=1-a/100,mes=d*30.44*24*60,ano=d*365.25*24*60;
+ const f=x=>x>=1440?(x/1440).toFixed(2)+' días':x>=60?(x/60).toFixed(1)+' h':x.toFixed(1)+' min';
+ return `Caída máxima al mes:    <b>${f(mes)}</b>\nCaída máxima al año:    <b>${f(ano)}</b>\nCaída máxima a la semana: <b>${f(d*7*24*60)}</b>`;
+}
+
+function route(){
+ const h=location.hash.slice(1)||'m0';header();
+ const m=M.find(x=>x.id===h);
+ if(m)modView(m);else if(h.startsWith('simulador'))simView(h.split('-')[1]);else if(h==='glosario')gloView();else modView(M[0]);
+}
+
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
+ const h=location.hash.slice(1)||'m0',m=M.find(x=>x.id===h);
+ const l=e.target.closest('[data-les]');
+ if(l&&m&&!l.disabled){st.cur[m.id]=Math.max(0,Math.min(m.L.length,+l.dataset.les));save();modView(m);$('main').scrollIntoView({block:'start'});return}
+ const a=e.target.closest('[data-act]');if(!a)return;
+ if(a.dataset.act==='done'&&m){const k=m.id+'-'+(st.cur[m.id]??0);st.l[k]=!st.l[k];save();header();modView(m);if(st.l[k])toast('Lección completada')}
+ if(a.dataset.act==='grade'){if(m)grade(m.id,m.Q,st.q);else{const s=S.find(x=>x.id===a.dataset.id);if(s)grade(s.id,s.Q,st.s)}}
+ if(a.dataset.act==='retry'){document.querySelectorAll('.q[data-i]').forEach(q=>{q.classList.remove('sh');q.querySelectorAll('input').forEach(i=>i.checked=false);q.querySelectorAll('label').forEach(lb=>lb.classList.remove('r','w'))})}
+});
+$('#reset').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.c){st={l:{},q:{},s:{},cur:{}};save();route();b.textContent='Reiniciar progreso';delete b.dataset.c;toast('Progreso reiniciado')}else{b.dataset.c=1;b.textContent='Pulsa otra vez para confirmar';setTimeout(()=>{b.textContent='Reiniciar progreso';delete b.dataset.c},4000)}});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
